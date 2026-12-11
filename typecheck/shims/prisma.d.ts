@@ -6,8 +6,15 @@
  * delegates are loose. This is enough to typecheck the primitives' own logic
  * (extension shapes, `$extends` callbacks, argument threading) without
  * inventing a schema the framework doesn't own.
+ *
+ * Declared for the path ending in `generated/prisma/client` and nowhere else,
+ * on purpose. Prisma v7 generates `client.ts` with no index file beside it, so
+ * an import of `./generated/prisma` resolves to nothing in a real project. This
+ * shim used to declare both paths, which is why four primitives imported the
+ * one that does not exist and the harness stayed green. Declaring the shorter
+ * path again would re-open exactly that.
  */
-declare module "*/generated/prisma" {
+declare module "*/generated/prisma/client" {
   export type PrismaClientOptions = Record<string, unknown>;
 
   /**
@@ -78,8 +85,4 @@ declare module "*/generated/prisma" {
     function defineExtension(ext: unknown): unknown;
     function validator<T>(): (input: T) => T;
   }
-}
-
-declare module "*/generated/prisma/client" {
-  export * from "*/generated/prisma";
 }

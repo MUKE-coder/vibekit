@@ -1,3 +1,7 @@
+import { db } from "@/lib/db";
+import { sendEmail } from "@/lib/send-email";
+import { captureError, logger } from "@/lib/monitoring";
+
 /**
  * Notification digest scheduler: batches in-app notifications into a
  * single periodic email so high-volume users aren't drowned in per-event
@@ -27,10 +31,6 @@
  *   await jobs.enqueue("digest", { cadence: "daily" },  { cron: "0 8 * * *" });
  *   await jobs.enqueue("digest", { cadence: "weekly" }, { cron: "0 8 * * 1" });
  */
-
-import { db } from "@/lib/db";
-import { sendEmail } from "@/lib/send-email";
-import { captureError, logger } from "@/lib/monitoring";
 
 export type Cadence = "daily" | "weekly";
 

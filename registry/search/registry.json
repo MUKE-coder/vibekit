@@ -12,7 +12,7 @@
         {
           "path": "search-input.tsx",
           "type": "registry:component",
-          "target": "~/components/search-input.tsx"
+          "target": "components/search-input.tsx"
         }
       ]
     },
@@ -27,7 +27,7 @@
         {
           "path": "sort-dropdown.tsx",
           "type": "registry:component",
-          "target": "~/components/sort-dropdown.tsx"
+          "target": "components/sort-dropdown.tsx"
         }
       ]
     },
@@ -36,11 +36,12 @@
       "type": "registry:lib",
       "title": "buildPrismaWhere + buildPrismaOrderBy",
       "description": "Convert a typed useTableState query object (q + filters) into a Prisma `where` clause. Supports `in`, `eq`, `bool`, `dateRange`, `numRange` filter kinds plus OR-search across multiple fields. Companion `buildPrismaOrderBy` for sort.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nConvert a typed `useTableState`-shaped query object into a Prisma `where`\nclause without scattering ad-hoc `where: { ... }` blocks across routes.\n\n  const where = buildPrismaWhere({\n    q: state.q,\n    filters: state.filters,\n    schema: {\n      q: { fields: [\"name\", \"email\"], mode: \"insensitive\" },     // search\n      filters: {\n        status:     { kind: \"in\",       field: \"status\" },\n        categoryId: { kind: \"in\",       field: \"categoryId\" },\n        createdAt:  { kind: \"dateRange\", field: \"createdAt\" },   // values: [\"2026-01-01\", \"2026-02-01\"]\n        amount:     { kind: \"numRange\",  field: \"amount\" },      // values: [\"100\", \"5000\"]\n        archived:   { kind: \"bool\",      field: \"isArchived\" },  // values: [\"true\"]\n      },\n    },\n  });\n\n  const rows = await db.invoice.findMany({ where, orderBy, skip, take });\n\nStays untyped on the Prisma side (returns `Record<string, unknown>`) so\nthe same helper works across every model. Cast at the call site if you\nwant stricter typing per entity.",
       "files": [
         {
           "path": "build-prisma-where.ts",
           "type": "registry:lib",
-          "target": "~/lib/build-prisma-where.ts"
+          "target": "lib/build-prisma-where.ts"
         }
       ]
     },
@@ -53,7 +54,7 @@
         {
           "path": "use-filters.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-filters.ts"
+          "target": "hooks/use-filters.ts"
         }
       ]
     },
@@ -72,7 +73,7 @@
         {
           "path": "global-search.tsx",
           "type": "registry:component",
-          "target": "~/components/global-search.tsx"
+          "target": "components/global-search.tsx"
         }
       ]
     },
@@ -97,7 +98,7 @@
         {
           "path": "filter-bar.tsx",
           "type": "registry:component",
-          "target": "~/components/filter-bar.tsx"
+          "target": "components/filter-bar.tsx"
         }
       ]
     },
@@ -112,7 +113,7 @@
         {
           "path": "recently-viewed.tsx",
           "type": "registry:component",
-          "target": "~/components/recently-viewed.tsx"
+          "target": "components/recently-viewed.tsx"
         }
       ]
     },
@@ -132,7 +133,7 @@
         {
           "path": "saved-views.tsx",
           "type": "registry:component",
-          "target": "~/components/saved-views.tsx"
+          "target": "components/saved-views.tsx"
         }
       ]
     },
@@ -146,7 +147,7 @@
         {
           "path": "quick-filters.tsx",
           "type": "registry:component",
-          "target": "~/components/quick-filters.tsx"
+          "target": "components/quick-filters.tsx"
         }
       ]
     },
@@ -155,11 +156,12 @@
       "type": "registry:lib",
       "title": "computeFacetCounts + toSegmentCounts",
       "description": "Server-side faceted-filter count computation. For each filter, returns the number of records matching its options *given everything else the user has applied* (the canonical 'what's left to choose' trick: excludes the facet's own value from its own where clause). Single round trip via Promise.all. Pair with `FilterBar.Multi.counts` and `QuickFilters.counts`.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nServer-side faceted-filter counts. For each filter field, returns the\nnumber of records that *would* match if that filter value were\nselected: given everything else the user has applied. Powers the\nlittle numeric badges next to `FilterBar.Multi` options.\n\n  const counts = await computeFacetCounts({\n    model: db.invoice,\n    baseWhere: { orgId },\n    query,             // parsed useFilters state\n    facets: {\n      status:   { kind: \"multi\" },\n      currency: { kind: \"multi\" },\n    },\n  });\n  // counts.status === { paid: 84, due: 12, overdue: 3 }\n\nThe trick: for each facet, the where clause includes every filter\nEXCEPT that facet's own value. That way the counts reflect \"what's\nleft to choose\", not \"what's already chosen\". Single round trip via\nPromise.all.",
       "files": [
         {
           "path": "facet-counts.ts",
           "type": "registry:lib",
-          "target": "~/lib/facet-counts.ts"
+          "target": "lib/facet-counts.ts"
         }
       ]
     }

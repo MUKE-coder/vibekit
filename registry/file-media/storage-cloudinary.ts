@@ -1,3 +1,7 @@
+import { v2 as cloudinary } from "cloudinary";
+
+import { toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
+
 /**
  * Cloudinary.
  *
@@ -15,10 +19,6 @@
  *   CLOUDINARY_API_KEY
  *   CLOUDINARY_API_SECRET
  */
-
-import { v2 as cloudinary } from "cloudinary";
-
-import { toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
 
 let configured = false;
 

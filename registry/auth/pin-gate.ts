@@ -1,3 +1,14 @@
+import {
+  createHmac,
+  randomBytes,
+  scrypt as scryptCb,
+  timingSafeEqual,
+  type ScryptOptions,
+} from "node:crypto";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { db } from "@/lib/db";
+
 /**
  * A lock on the front door of a single-owner app. NOT user authentication.
  *
@@ -60,17 +71,6 @@
  * lockout at all. Upstash would also work, but the database is already there
  * and a personal app should not need a second service to lock its own door.
  */
-
-import {
-  createHmac,
-  randomBytes,
-  scrypt as scryptCb,
-  timingSafeEqual,
-  type ScryptOptions,
-} from "node:crypto";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { db } from "@/lib/db";
 
 /**
  * Promise wrapper around scrypt, written out rather than produced by

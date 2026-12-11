@@ -1,3 +1,7 @@
+import { createHash, randomBytes } from "crypto";
+import { db } from "@/lib/db";
+import { sendEmail } from "@/lib/send-email";
+
 /**
  * Email-verification flow: `sendEmailVerification(userId)` + `verifyEmailToken(token)`.
  * Issues a single-use, hashed, TTL'd token row and emails the user a
@@ -34,10 +38,6 @@
  *
  *   model User { emailVerifiedAt DateTime? ... }
  */
-
-import { createHash, randomBytes } from "crypto";
-import { db } from "@/lib/db";
-import { sendEmail } from "@/lib/send-email";
 
 const TOKEN_BYTES = 32;
 const TTL_HOURS = 24;

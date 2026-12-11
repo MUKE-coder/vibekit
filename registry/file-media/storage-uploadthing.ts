@@ -1,3 +1,7 @@
+import { UTApi } from "uploadthing/server";
+
+import { basename, toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
+
 /**
  * UploadThing. The default.
  *
@@ -10,10 +14,6 @@
  * Env:
  *   UPLOADTHING_TOKEN   from the API Keys tab at https://uploadthing.com
  */
-
-import { UTApi } from "uploadthing/server";
-
-import { basename, toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
 
 let api: UTApi | null = null;
 

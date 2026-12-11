@@ -76,16 +76,22 @@ The `schema.prisma` file is where you define every piece of data your app stores
 
 ### Basic Example
 
+Two things in this block are Prisma v7 and not v6: the generator is
+`prisma-client` with an explicit `output`, and the datasource carries no `url`.
+Prisma 7 rejects a `url` in the datasource outright (P1012) and reads the
+connection string from the client instead. `master_prompt.md` states both rules;
+this block has to match it or one of the two is wrong.
+
 ```prisma
 // prisma/schema.prisma
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {

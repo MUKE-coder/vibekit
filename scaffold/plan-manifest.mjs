@@ -43,13 +43,17 @@ export const PLAN_FILES = [
  * CLAUDE_PROMPT.md. `off` lists the values that mean "not in this project":
  * matched case-insensitively against the whole value.
  */
+/**
+ * Whether a value switches an integration off is decided by `decidedOff` below,
+ * for every key, so there is one list of off words rather than one per key.
+ */
 export const INTEGRATION_KEYS = [
-  { key: "auth", label: "Auth", off: ["none"] },
-  { key: "email", label: "Email", off: ["none"] },
-  { key: "payments", label: "Payments", off: ["none"] },
-  { key: "fileUploads", label: "File uploads", off: ["none"] },
-  { key: "aiFeatures", label: "AI features", off: ["none"] },
-  { key: "darkMode", label: "Dark mode", off: ["no"] },
+  { key: "auth", label: "Auth" },
+  { key: "email", label: "Email" },
+  { key: "payments", label: "Payments" },
+  { key: "fileUploads", label: "File uploads" },
+  { key: "aiFeatures", label: "AI features" },
+  { key: "darkMode", label: "Dark mode" },
 ];
 
 /** Sections project-description.md must have for the rest to mean anything. */
@@ -126,14 +130,70 @@ const numbered = (body) =>
     .filter((l) => l.m)
     .map((l) => ({ text: l.m[1].trim(), line: l.line }));
 
-/** `- **Name:** rest` → { name, rest }. The shape the templates use. */
-function boldLabelled(entries) {
+/**
+ * Every list in the four files, whichever shape it was written in.
+ *
+ * A human writing a plan has no reason to know that this parser once wanted
+ * bullets for the integrations and numbers for the pages. Getting it wrong used
+ * to produce an empty section and no complaint, so a plan whose pages were
+ * bulleted reported zero pages and the "page never built" check never ran.
+ */
+const listed = (body) => [...bullets(body), ...numbered(body)].sort((a, b) => a.line - b.line);
+
+/**
+ * `- **Name:** rest`, and also `- Name: rest`.
+ *
+ * The bold is what the template emits, not something the parser may insist on:
+ * requiring it meant a plan written with plain bullets declared no integrations
+ * at all, and the contradiction checks silently had nothing to compare.
+ */
+function labelled(entries) {
   const out = [];
   for (const e of entries) {
-    const m = /^\*\*(.+?):?\*\*:?\s*(.*)$/.exec(e.text);
-    if (m) out.push({ name: m[1].trim(), value: m[2].trim(), line: e.line });
+    const bold = /^\*\*(.+?):?\*\*:?\s*(.*)$/.exec(e.text);
+    if (bold) {
+      out.push({ name: bold[1].trim(), value: bold[2].trim(), line: e.line });
+      continue;
+    }
+    const plain = /^([^:*`][^:]*?):\s*(.*)$/.exec(e.text);
+    if (plain) out.push({ name: plain[1].trim(), value: plain[2].trim(), line: e.line });
   }
   return out;
+}
+
+/**
+ * Is this value a decision to switch the integration off?
+ *
+ * The test used to be an exact match against "none", so
+ * `Auth: None (single user, PIN lock)` read as a decision to BUILD auth, and
+ * the manifest an agent reads said so. A qualifier in brackets, or anything
+ * after a comma, is commentary on the decision and not the decision.
+ */
+export const OFF_VALUES = ["none", "no", "false", "off", "n/a", "na", "nil", "nope", "never", "not needed", "skip"];
+
+export function decidedOff(value) {
+  const bare = withoutCode(String(value ?? ""))
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[[\]]/g, " ")
+    .split(/[,;:]| - |\.\s|\/|$/)[0]
+    .trim()
+    .toLowerCase();
+  return OFF_VALUES.includes(bare);
+}
+
+/**
+ * The name at the head of a list entry, however it was separated from its
+ * description. "Notes: create and edit", "**Notes** - create and edit" and
+ * "Notes, create and edit" all name the same feature. Splitting on a colon
+ * alone turned the whole sentence into the name, so nothing matched it and
+ * every feature was reported as having no task.
+ */
+function headName(text) {
+  return String(text)
+    .split(/:| - | \u2013 | \u2014 /)[0]
+    .replace(/\*\*/g, "")
+    .replace(/`/g, "")
+    .trim();
 }
 
 /* ------------------------------------------------- project-description.md */
@@ -149,9 +209,9 @@ export function parseDescription(text) {
   const integrationsSection = find("Integrations");
   const integrations = {};
   if (integrationsSection) {
-    const labelled = boldLabelled(bullets(integrationsSection.body));
+    const entries = labelled(listed(integrationsSection.body));
     for (const spec of INTEGRATION_KEYS) {
-      const hit = labelled.find(
+      const hit = entries.find(
         (l) => l.name.toLowerCase() === spec.label.toLowerCase(),
       );
       const value = hit?.value ?? "";
@@ -162,7 +222,7 @@ export function parseDescription(text) {
         line: hit?.line ?? null,
         declared: Boolean(hit),
         // "[Resend / None]" unreplaced is not a decision, so it is not "on".
-        enabled: Boolean(hit) && bare.length > 0 && !spec.off.includes(bare),
+        enabled: Boolean(hit) && bare.length > 0 && !decidedOff(value),
         unresolved: Boolean(hit) && placeholdersIn(value).length > 0,
       };
     }
@@ -170,23 +230,23 @@ export function parseDescription(text) {
 
   const dataModel = find("Data Model");
   const entities = dataModel
-    ? boldLabelled(bullets(dataModel.body))
+    ? labelled(listed(dataModel.body))
         .filter((e) => e.name.toLowerCase() !== "relationships")
         .map((e) => ({ name: e.name, fields: e.value, line: e.line }))
     : [];
 
   const pagesSection = find("Pages / Screens");
   const pages = pagesSection
-    ? numbered(pagesSection.body).map((p) => {
-        const route = /`([^`]+)`/.exec(p.text)?.[1] ?? p.text.split(":")[0].trim();
+    ? listed(pagesSection.body).map((p) => {
+        const route = /`([^`]+)`/.exec(p.text)?.[1] ?? headName(p.text);
         return { route, text: p.text, line: p.line };
       })
     : [];
 
   const featuresSection = find("Features: Complete List");
   const features = featuresSection
-    ? numbered(featuresSection.body).map((f) => ({
-        name: f.text.split(":")[0].replace(/\*\*/g, "").trim(),
+    ? listed(featuresSection.body).map((f) => ({
+        name: headName(f.text),
         text: f.text,
         line: f.line,
       }))
@@ -194,8 +254,8 @@ export function parseDescription(text) {
 
   const jbSection = find("JB Components to Install");
   const jbComponents = jbSection
-    ? bullets(jbSection.body).map((b) => {
-        const name = b.text.split(":")[0].replace(/\*\*/g, "").trim();
+    ? listed(jbSection.body).map((b) => {
+        const name = headName(b.text);
         const command = /`([^`]+)`/.exec(b.text)?.[1] ?? null;
         return { name, command, text: b.text, line: b.line };
       })
@@ -203,7 +263,7 @@ export function parseDescription(text) {
 
   const rolesSection = find("User Roles & Permissions");
   const roles = rolesSection
-    ? boldLabelled(bullets(rolesSection.body)).map((r) => ({
+    ? labelled(listed(rolesSection.body)).map((r) => ({
         name: r.name,
         can: r.value,
         line: r.line,

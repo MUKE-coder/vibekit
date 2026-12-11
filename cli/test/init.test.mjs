@@ -485,4 +485,110 @@ describe("vibekit CLI", () => {
       await rmQuiet(d);
     }
   });
+
+  it("the plan checks do not fail open on a plan written in plain markdown", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-plan-plain-"));
+    try {
+      await vibekit(["init", "--dir", d, "--agent", "claude", "--yes", "--no-mcp"]);
+
+      // The same contradictions, in the markdown somebody writes by hand: plain
+      // labels rather than bold ones, a bulleted page list rather than a
+      // numbered one, and a qualifier after the decision. Every one of those
+      // used to make the parser read an empty section and report "ok".
+      const description = [
+        "# Demo: Project Description",
+        "",
+        "## What This App Does",
+        "A demo.",
+        "",
+        "## Features: Complete List",
+        "- Notes - write a note",
+        "",
+        "## Data Model",
+        "- Note: id, body",
+        "",
+        "## Pages / Screens",
+        "- `/notes` - the list",
+        "- `/settings` - preferences",
+        "",
+        "## Integrations",
+        "- Auth: None (single owner, PIN lock)",
+        "- Email: None",
+        "- Payments: None",
+        "- File uploads: None",
+        "- AI features: None",
+        "- Dark mode: No",
+        "",
+      ].join("\n");
+
+      const phases = [
+        "# Demo: Build Phases",
+        "",
+        "## Phase 1: Foundation",
+        "### Tasks",
+        "- [ ] Add the Note model and build `/notes`",
+        "- [ ] Send the digest email with Resend",
+        "",
+      ].join("\n");
+
+      await writeFile(path.join(d, "project-description.md"), description);
+      await writeFile(path.join(d, "project-phases.md"), phases);
+      await writeFile(path.join(d, "design-style-guide.md"), "# Demo: Style\n");
+      await writeFile(path.join(d, "prompt.md"), "# Build\n");
+
+      const env = { ...process.env, NO_COLOR: "1" };
+      const bad = await run(process.execPath, [path.join(d, "scripts", "validate-plan.mjs")], {
+        cwd: d,
+        env,
+      }).then(
+        (r) => ({ code: 0, ...r }),
+        (e) => ({ code: e.code ?? 1, stdout: e.stdout ?? "", stderr: e.stderr ?? "" }),
+      );
+
+      assert.equal(bad.code, 1, "plain markdown must not make the checks pass");
+      assert.match(bad.stderr, /Email: None/, "the Resend task contradicts Email: None");
+
+      // The plain sections have to have been read, not skipped: a parse that
+      // silently yielded nothing is what made this pass before.
+      await run(process.execPath, [path.join(d, "scripts", "plan-manifest.mjs")], {
+        cwd: d,
+        env,
+      });
+      const manifest = JSON.parse(
+        await readFile(path.join(d, ".vibekit", "plan.json"), "utf8"),
+      );
+      assert.deepEqual(manifest.entities, ["Note"], "a plain bullet list is a list");
+      assert.deepEqual(manifest.pages, ["/notes", "/settings"], "a bulleted page list is a list");
+      // "None (single owner, PIN lock)" is a decision not to build auth.
+      assert.equal(manifest.integrations.auth.enabled, false);
+      assert.equal(manifest.integrations.darkMode.enabled, false);
+    } finally {
+      await rmQuiet(d);
+    }
+  });
+
+  it("validate-plan prints the shape it expects", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-plan-tpl-"));
+    try {
+      await vibekit(["init", "--dir", d, "--agent", "claude", "--yes", "--no-mcp"]);
+      const out = await run(
+        process.execPath,
+        [path.join(d, "scripts", "validate-plan.mjs"), "--template"],
+        { cwd: d, env: { ...process.env, NO_COLOR: "1" } },
+      );
+      // Every heading the parser matches by name has to appear, or the template
+      // is not the contract it claims to be.
+      for (const heading of [
+        "## What This App Does",
+        "## Features: Complete List",
+        "## Data Model",
+        "## Pages / Screens",
+        "## Integrations",
+      ]) {
+        assert.ok(out.stdout.includes(heading), `--template is missing "${heading}"`);
+      }
+    } finally {
+      await rmQuiet(d);
+    }
+  });
 });

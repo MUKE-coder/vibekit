@@ -20,6 +20,7 @@
  *   node scripts/validate-plan.mjs             errors fail, warnings print
  *   node scripts/validate-plan.mjs --strict    warnings fail too
  *   node scripts/validate-plan.mjs --dir path  check a plan elsewhere
+ *   node scripts/validate-plan.mjs --template  print the shape it expects
  *
  * Exit code 0 when it passes, 1 when it does not.
  */
@@ -35,6 +36,56 @@ import {
 
 const argv = process.argv.slice(2);
 const STRICT = argv.includes("--strict");
+
+/**
+ * The shape this script reads, printed on request and pointed at from any
+ * error about a missing or empty section.
+ *
+ * It exists because the contract used to live nowhere a user could see: the
+ * five headings below were spelled out only in the parser's source, so a plan
+ * written with reasonable headings of its own failed with no way to find out
+ * what the right ones were.
+ */
+const TEMPLATE = `# <App name>
+
+## What This App Does
+
+One paragraph. What it is, who uses it.
+
+## Features: Complete List
+
+- **Notes**: create, edit and delete a note
+- **Tags**: attach many tags to a note
+
+## Data Model
+
+- **Note**: id, title, body, createdAt
+- **Tag**: id, name
+
+## Pages / Screens
+
+- \`/\` : the note list
+- \`/notes/[id]\` : one note
+
+## Integrations
+
+- **Auth**: None
+- **Email**: None
+- **Payments**: None
+- **File uploads**: None
+- **AI features**: None
+- **Dark mode**: No
+
+Lists may be bulleted or numbered, and a label may be bold or plain: "- Auth:
+None" reads the same as "- **Auth**: None". The five headings above are matched
+by name, so those have to be spelled as shown. Every integration needs a
+decision: "None" is a decision, a missing line is not.
+`;
+
+if (argv.includes("--template")) {
+  process.stdout.write(TEMPLATE);
+  process.exit(0);
+}
 const dirFlag = argv.indexOf("--dir");
 const DIR =
   dirFlag !== -1 && argv[dirFlag + 1]
@@ -91,7 +142,36 @@ const taskBlob = taskTexts.join("\n").toLowerCase();
 const titles = new Set(d.sections.map((s) => s.title.toLowerCase()));
 for (const required of REQUIRED_DESCRIPTION_SECTIONS) {
   if (!titles.has(required.toLowerCase())) {
-    fail(`${DESC} has no "## ${required}" section`, DESC);
+    fail(
+      `${DESC} has no "## ${required}" section. ` +
+        `Run \`node scripts/validate-plan.mjs --template\` to see the expected shape.`,
+      DESC,
+    );
+  }
+}
+
+/**
+ * A section that is present but parsed to nothing.
+ *
+ * This is the case that used to pass silently: the heading was right, the
+ * list shape was not what the parser read, so the section yielded zero items
+ * and every check downstream of it had nothing to compare. A plan that
+ * contradicted itself in three places reported "ok".
+ */
+const parsedCounts = [
+  ["Features: Complete List", d.features.length],
+  ["Data Model", d.entities.length],
+  ["Pages / Screens", d.pages.length],
+];
+
+for (const [section, count] of parsedCounts) {
+  if (titles.has(section.toLowerCase()) && count === 0) {
+    fail(
+      `${DESC} has a "## ${section}" section but nothing in it could be read as a list. ` +
+        `Nothing downstream can be checked against an empty section. ` +
+        `Run \`node scripts/validate-plan.mjs --template\` to see the expected shape.`,
+      DESC,
+    );
   }
 }
 
@@ -222,7 +302,7 @@ for (const spec of INTEGRATION_KEYS) {
 
 /* --------------------------------------------------------- the data model */
 
-if (d.entities.length === 0) {
+if (d.entities.length === 0 && !titles.has("data model")) {
   warn(`${DESC} declares no entities under ## Data Model`, DESC);
 }
 

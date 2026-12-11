@@ -10,7 +10,7 @@
         {
           "path": "empty-state.tsx",
           "type": "registry:component",
-          "target": "~/components/empty-state.tsx"
+          "target": "components/empty-state.tsx"
         }
       ]
     },
@@ -24,7 +24,7 @@
         {
           "path": "confirm-dialog.tsx",
           "type": "registry:component",
-          "target": "~/components/confirm-dialog.tsx"
+          "target": "components/confirm-dialog.tsx"
         }
       ]
     },
@@ -39,7 +39,7 @@
         {
           "path": "loading-button.tsx",
           "type": "registry:component",
-          "target": "~/components/loading-button.tsx"
+          "target": "components/loading-button.tsx"
         }
       ]
     },
@@ -54,7 +54,7 @@
         {
           "path": "copy-button.tsx",
           "type": "registry:component",
-          "target": "~/components/copy-button.tsx"
+          "target": "components/copy-button.tsx"
         }
       ]
     },
@@ -69,7 +69,7 @@
         {
           "path": "error-boundary.tsx",
           "type": "registry:component",
-          "target": "~/components/error-boundary.tsx"
+          "target": "components/error-boundary.tsx"
         }
       ]
     },
@@ -83,7 +83,7 @@
         {
           "path": "skeletons.tsx",
           "type": "registry:component",
-          "target": "~/components/skeletons.tsx"
+          "target": "components/skeletons.tsx"
         }
       ]
     },
@@ -97,7 +97,7 @@
         {
           "path": "toast.tsx",
           "type": "registry:component",
-          "target": "~/components/toast.tsx"
+          "target": "components/toast.tsx"
         }
       ]
     },
@@ -114,7 +114,7 @@
         {
           "path": "drawer.tsx",
           "type": "registry:component",
-          "target": "~/components/drawer.tsx"
+          "target": "components/drawer.tsx"
         }
       ]
     },
@@ -128,7 +128,7 @@
         {
           "path": "tooltip.tsx",
           "type": "registry:component",
-          "target": "~/components/tooltip.tsx"
+          "target": "components/tooltip.tsx"
         }
       ]
     },
@@ -142,7 +142,7 @@
         {
           "path": "modal.tsx",
           "type": "registry:component",
-          "target": "~/components/modal.tsx"
+          "target": "components/modal.tsx"
         }
       ]
     },
@@ -156,7 +156,7 @@
         {
           "path": "banner.tsx",
           "type": "registry:component",
-          "target": "~/components/banner.tsx"
+          "target": "components/banner.tsx"
         }
       ]
     },
@@ -169,7 +169,7 @@
         {
           "path": "global-loading-bar.tsx",
           "type": "registry:component",
-          "target": "~/components/global-loading-bar.tsx"
+          "target": "components/global-loading-bar.tsx"
         }
       ]
     }

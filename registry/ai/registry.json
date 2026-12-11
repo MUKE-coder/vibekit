@@ -5,14 +5,18 @@
       "name": "ai-provider",
       "type": "registry:lib",
       "title": "chatModel (gateway-agnostic)",
-      "description": "One model accessor over three AI gateways, so the project holds one key instead of one per provider. Ask for \"anthropic/claude-sonnet-4.5\" and AI_PROVIDER decides which gateway routes it. Swapping gateway never touches a call site. Install this plus the adapter you want.",
+      "description": "One model accessor over three AI gateways, so the project holds one key instead of one per provider. Ask for \"anthropic/claude-sonnet-4.5\" and AI_PROVIDER decides which gateway routes it. Swapping gateway never touches a call site. All three adapters are declared dependencies because the switch imports all three: the import is lazy, so only the selected gateway SDK is loaded at runtime, but all three modules have to exist or the project does not compile.",
       "dependencies": ["ai"],
-      "registryDependencies": ["MUKE-coder/vibekit/ai-gateway"],
+      "registryDependencies": [
+        "MUKE-coder/vibekit/ai-gateway",
+        "MUKE-coder/vibekit/ai-openrouter",
+        "MUKE-coder/vibekit/ai-cloudflare"
+      ],
       "files": [
         {
           "path": "ai-provider.ts",
           "type": "registry:lib",
-          "target": "~/lib/ai.ts"
+          "target": "lib/ai.ts"
         }
       ]
     },
@@ -26,7 +30,7 @@
         {
           "path": "gateway.ts",
           "type": "registry:lib",
-          "target": "~/lib/ai-gateway.ts"
+          "target": "lib/ai-gateway.ts"
         }
       ]
     },
@@ -40,7 +44,7 @@
         {
           "path": "openrouter.ts",
           "type": "registry:lib",
-          "target": "~/lib/ai-openrouter.ts"
+          "target": "lib/ai-openrouter.ts"
         }
       ]
     },
@@ -54,7 +58,7 @@
         {
           "path": "cloudflare.ts",
           "type": "registry:lib",
-          "target": "~/lib/ai-cloudflare.ts"
+          "target": "lib/ai-cloudflare.ts"
         }
       ]
     }

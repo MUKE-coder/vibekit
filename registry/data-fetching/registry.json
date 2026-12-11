@@ -6,11 +6,12 @@
       "type": "registry:lib",
       "title": "api / createApiClient + ApiError",
       "description": "Typed fetch wrapper with base URL, default headers, JSON serialisation, query-param injection, and an `ApiError` class with status/data populated from non-2xx responses. Drop-in for React Query / server actions.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nTyped fetch wrapper. Handles base URL, JSON serialisation, default\nheaders, error normalisation, and abort signals. Drop-in replacement\nfor `fetch` inside React Query / server actions.\n\n  const data = await api.get<Invoice[]>(\"/invoices\");\n  const created = await api.post<Invoice>(\"/invoices\", body);\n  await api.delete(`/invoices/${id}`);\n\nErrors are thrown as `ApiError` instances with `status`, `data`, and\n`message` populated from the response so React Query's `onError`\nreceives consistent shape.",
       "files": [
         {
           "path": "api-client.ts",
           "type": "registry:lib",
-          "target": "~/lib/api-client.ts"
+          "target": "lib/api-client.ts"
         }
       ]
     },
@@ -19,11 +20,12 @@
       "type": "registry:lib",
       "title": "entityKeys + createQueryKeys",
       "description": "Factory for consistent React Query keys per entity. Each entity gets `.all` / `.lists()` / `.list(filters)` / `.details()` / `.detail(id)` so you can invalidate by scope. Pair with createQueryKeys(['invoices','contacts'] as const) for type-safe app-wide keys.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nFactory pattern for consistent React Query keys across entities.\n\nEvery entity follows the same shape:\n  keys.invoices.all                  -> [\"invoices\"]\n  keys.invoices.lists()              -> [\"invoices\", \"list\"]\n  keys.invoices.list(filters)        -> [\"invoices\", \"list\", filters]\n  keys.invoices.details()            -> [\"invoices\", \"detail\"]\n  keys.invoices.detail(id)           -> [\"invoices\", \"detail\", id]\n\nThis shape lets you invalidate by scope with `queryClient.invalidateQueries`:\n  await qc.invalidateQueries({ queryKey: keys.invoices.lists() })  // all list views\n  await qc.invalidateQueries({ queryKey: keys.invoices.detail(id) }) // just this one\n  await qc.invalidateQueries({ queryKey: keys.invoices.all })       // everything for entity\n\nDefine your app's entities once:\n\n  import { entityKeys } from \"@/lib/query-keys\";\n\n  export const keys = {\n    invoices: entityKeys(\"invoices\"),\n    contacts: entityKeys(\"contacts\"),\n    orders:   entityKeys(\"orders\"),\n  };",
       "files": [
         {
           "path": "query-keys.ts",
           "type": "registry:lib",
-          "target": "~/lib/query-keys.ts"
+          "target": "lib/query-keys.ts"
         }
       ]
     },
@@ -37,7 +39,7 @@
         {
           "path": "use-optimistic-mutation.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-optimistic-mutation.ts"
+          "target": "hooks/use-optimistic-mutation.ts"
         }
       ]
     },
@@ -51,7 +53,7 @@
         {
           "path": "use-paginated-query.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-paginated-query.ts"
+          "target": "hooks/use-paginated-query.ts"
         }
       ]
     },
@@ -66,7 +68,7 @@
         {
           "path": "use-debounced-query.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-debounced-query.ts"
+          "target": "hooks/use-debounced-query.ts"
         }
       ]
     },
@@ -80,7 +82,7 @@
         {
           "path": "use-infinite-scroll.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-infinite-scroll.ts"
+          "target": "hooks/use-infinite-scroll.ts"
         }
       ]
     },
@@ -95,7 +97,7 @@
         {
           "path": "cache-redis.ts",
           "type": "registry:lib",
-          "target": "~/lib/cache-redis.ts"
+          "target": "lib/cache-redis.ts"
         }
       ]
     },
@@ -109,7 +111,7 @@
         {
           "path": "use-polling.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-polling.ts"
+          "target": "hooks/use-polling.ts"
         }
       ]
     },
@@ -123,7 +125,7 @@
         {
           "path": "prefetch-on-hover.tsx",
           "type": "registry:component",
-          "target": "~/components/prefetch-on-hover.tsx"
+          "target": "components/prefetch-on-hover.tsx"
         }
       ]
     },
@@ -137,7 +139,7 @@
         {
           "path": "use-swr-cache.ts",
           "type": "registry:lib",
-          "target": "~/lib/use-swr-cache.ts"
+          "target": "lib/use-swr-cache.ts"
         }
       ]
     }

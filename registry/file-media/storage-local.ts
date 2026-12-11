@@ -1,3 +1,9 @@
+import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { localPath } from "@/lib/data-mode";
+import type { PutInput, StorageAdapter, StoredObject } from "@/lib/storage-types";
+import { toBytes } from "@/lib/storage-types";
+
 /**
  * The sixth storage backend: the local filesystem, for DATA_MODE=local.
  *
@@ -26,12 +32,6 @@
  * file is gone with no error anywhere. `dataMode()` refuses local mode in a
  * production build for exactly this reason.
  */
-
-import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { localPath } from "@/lib/data-mode";
-import type { PutInput, StorageAdapter, StoredObject } from "@/lib/storage-types";
-import { toBytes } from "@/lib/storage-types";
 
 /** Where a key lives on disk. Throws for a key that escapes the directory. */
 function fileFor(key: string): string {

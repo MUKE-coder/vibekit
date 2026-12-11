@@ -143,10 +143,10 @@ These are the specific signatures an LLM reaches for when it tries to "look desi
 apply to landing pages, marketing sections, portfolios, and hero areas: NOT to product UI
 (dashboards, data tables, admin, multi-step forms), where consistent repetition is correct.
 On marketing surfaces, flag each:
-- **Em-dashes in user-facing copy.** The single most common AI tell. Scan every visible string
- , headlines, eyebrows, buttons, body, captions, alt text, for `—` (or `–` as a separator).
-  Replace with a period, comma, colon, parentheses, or a plain hyphen. (This is about the
-  rendered UI copy, not code comments or these docs.)
+- **Em-dashes in user-facing copy.** The single most common AI tell. Scan every visible
+  string: headlines, eyebrows, buttons, body, captions and alt text, for `—` (or `–` used
+  as a separator). Replace with a period, comma, colon, parentheses, or a plain hyphen.
+  (This is about the rendered UI copy, not code comments or these docs.)
 - **Section-number / status eyebrows.** `00 / INDEX`, `001 · Capabilities`, `06 · How it works`,
   `V0.6`, `BETA`, `INVITE-ONLY` above a heading. Name the topic in plain words or drop it.
 - **Eyebrow overuse.** A small uppercase `tracking-wider` label above *every* section. Cap it:

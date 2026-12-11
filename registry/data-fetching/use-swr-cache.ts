@@ -1,3 +1,5 @@
+import { Redis } from "@upstash/redis";
+
 /**
  * Stale-while-revalidate cache layer on top of Upstash Redis. Reads
  * return immediately even when the cached value is stale, and a
@@ -21,8 +23,6 @@
  * outstanding fetch via an in-process Map, so a cold cache doesn't
  * stampede the origin.
  */
-
-import { Redis } from "@upstash/redis";
 
 let redisClient: Redis | null = null;
 function getRedis(): Redis {

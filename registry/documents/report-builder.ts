@@ -1,3 +1,7 @@
+import { Buffer } from "buffer";
+import * as React from "react";
+import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+
 /**
  * Config-driven report builder. Pass a column schema + rows and get
  * back a typed PDF or Excel buffer. Used for invoice summaries,
@@ -25,10 +29,6 @@
  *     headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="pipeline.pdf"` },
  *   });
  */
-
-import { Buffer } from "buffer";
-import * as React from "react";
-import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 
 export type ReportFormat = "pdf" | "xlsx";
 

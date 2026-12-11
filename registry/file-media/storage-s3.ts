@@ -1,3 +1,7 @@
+import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+
+import { toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
+
 /**
  * Amazon S3.
  *
@@ -14,10 +18,6 @@
  *   AWS_SECRET_ACCESS_KEY
  *   S3_PUBLIC_BASE_URL      optional CDN origin, for publicUrl()
  */
-
-import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
-
-import { toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
 
 let client: S3Client | null = null;
 

@@ -1,3 +1,5 @@
+import path from "node:path";
+
 /**
  * One switch that says whether this project talks to real services yet.
  *
@@ -35,8 +37,6 @@
  * would silently route a developer who DOES have real credentials to a local
  * folder, and they would find out when a file they uploaded was not there.
  */
-
-import path from "node:path";
 
 export type DataMode = "local" | "production";
 

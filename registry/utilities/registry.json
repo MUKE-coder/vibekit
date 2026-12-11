@@ -6,11 +6,12 @@
       "type": "registry:lib",
       "title": "Formatters",
       "description": "Locale-aware Intl-backed formatters (currency, date, datetime, relative time, number, percent, bytes) plus truncate and initials helpers. One place for every consistent string format in the app.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nCentralised formatters. Locale + timezone aware. Wrap the Intl APIs so\nevery component has one place to look for currency, date, and number\nformatting: no more drift between pages.\n\n  formatCurrency(1234.5, \"USD\")           // \"$1,234.50\"\n  formatCurrency(15000, \"UGX\")            // \"USh 15,000\"\n  formatDate(new Date(), \"long\")          // \"May 18, 2026\"\n  formatRelativeTime(date)                // \"2 hours ago\"\n  formatNumber(1234567)                   // \"1,234,567\"\n  formatPercent(0.123)                    // \"12%\"\n  formatBytes(1536)                       // \"1.5 KB\"",
       "files": [
         {
           "path": "formatters.ts",
           "type": "registry:lib",
-          "target": "~/lib/formatters.ts"
+          "target": "lib/formatters.ts"
         }
       ]
     },
@@ -24,7 +25,7 @@
         {
           "path": "env.ts",
           "type": "registry:lib",
-          "target": "~/lib/env.ts"
+          "target": "lib/env.ts"
         }
       ]
     },
@@ -37,7 +38,7 @@
         {
           "path": "client-only.tsx",
           "type": "registry:component",
-          "target": "~/components/client-only.tsx"
+          "target": "components/client-only.tsx"
         }
       ]
     },
@@ -46,11 +47,12 @@
       "type": "registry:lib",
       "title": "invariant / assert / exhaustive",
       "description": "Dev-time assertion helpers with TypeScript narrowing. Replaces `if (!x) throw new Error()` boilerplate, narrows nullable values in-place, and catches missing switch cases at the type level.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nDev-time assertion helpers. Use these instead of `if (!x) throw new Error()`\nboilerplate. In production builds, the messages can be stripped by a minifier\nkeyed off the function name (the messages are descriptive: the throw still\nhappens, just with a shorter payload).\n\n  invariant(user, \"expected a user\");\n  const user = assert(maybeUser, \"user must be loaded by here\");\n\nAfter the call, TypeScript narrows the value: `invariant(x)` narrows `x` to\nbe truthy in the rest of the function.",
       "files": [
         {
           "path": "invariant.ts",
           "type": "registry:lib",
-          "target": "~/lib/invariant.ts"
+          "target": "lib/invariant.ts"
         }
       ]
     },
@@ -64,7 +66,7 @@
         {
           "path": "rate-limit.ts",
           "type": "registry:lib",
-          "target": "~/lib/rate-limit.ts"
+          "target": "lib/rate-limit.ts"
         }
       ]
     },
@@ -73,16 +75,17 @@
       "type": "registry:lib",
       "title": "defineFlags + isEnabled + FlagsProvider + useFlag",
       "description": "Lightweight feature flags. Static FEATURE_* env flags + optional dynamic evaluator for per-user/org runtime checks. Server lib `feature-flags.ts` (defineFlags / isEnabled / isEnabledSync) is RSC-safe (no React import). Companion client component `flags-provider.tsx` ships <FlagsProvider> + useFlag() for client subtrees.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nLightweight feature flags. Two layers:\n\n1. **Static env flags**: `FEATURE_<NAME>=true` in `.env.local`. Cheapest,\n   no DB round-trip. Use these for project-wide toggles.\n\n2. **Per-user / per-org runtime flags**: pass an `evaluate` callback to\n   `defineFlags` that reads from your DB or Upstash. Returns a boolean\n   given a (flag, context) pair.\n\nUSAGE\n\n  // lib/flags.ts\n  import { defineFlags } from \"@/lib/feature-flags\";\n\n  export const flags = defineFlags({\n    keys: [\"newPricing\", \"bulkExport\", \"experimentalSearch\"] as const,\n    evaluate: async (key, ctx) => {\n      // optional: read from DB / Redis / LaunchDarkly / GrowthBook\n      return false;\n    },\n  });\n\n  // Server route or server component:\n  if (await flags.isEnabled(\"newPricing\", { userId, orgId })) { ... }\n\n  // Client component:\n  const enabled = useFlag(\"newPricing\"); // reads from <FlagsProvider>",
       "files": [
         {
           "path": "feature-flags.ts",
           "type": "registry:lib",
-          "target": "~/lib/feature-flags.ts"
+          "target": "lib/feature-flags.ts"
         },
         {
           "path": "flags-provider.tsx",
           "type": "registry:component",
-          "target": "~/components/flags-provider.tsx"
+          "target": "components/flags-provider.tsx"
         }
       ]
     },
@@ -95,7 +98,7 @@
         {
           "path": "soft-delete.ts",
           "type": "registry:lib",
-          "target": "~/lib/soft-delete.ts"
+          "target": "lib/soft-delete.ts"
         }
       ]
     },
@@ -104,11 +107,12 @@
       "type": "registry:lib",
       "title": "captureError + captureMessage + logger + withErrorReporting",
       "description": "Adapter-pattern error / event monitoring shim. Defaults to a structured JSON-line console logger so it works on install; swap in Sentry / Axiom / Datadog with `setMonitoringAdapter`. Exposes captureError, captureMessage, logger.{info,warn,error,fatal,debug}, setMonitoringUser, setBaseContext, and a withErrorReporting handler wrapper.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nCentralised error + event monitoring shim. Defaults to a structured\nconsole logger so the helper works the moment it's installed; wire it\nto Sentry / Axiom / Datadog / Logtail by setting one adapter:\n\n  // app-side wiring (server):\n  import { setMonitoringAdapter } from \"@/lib/monitoring\";\n  import * as Sentry from \"@sentry/nextjs\";\n\n  setMonitoringAdapter({\n    captureException: (err, ctx) => Sentry.captureException(err, { extra: ctx }),\n    captureMessage:   (msg, level, ctx) => Sentry.captureMessage(msg, { level, extra: ctx }),\n    setUser:          (u) => Sentry.setUser(u),\n    setContext:       (k, v) => Sentry.setContext(k, v),\n  });\n\nThen call from anywhere:\n\n  import { captureError, captureMessage, logger } from \"@/lib/monitoring\";\n\n  try { await dangerous() } catch (err) {\n    captureError(err, { route: req.url, userId: session.user.id });\n  }\n\n  logger.info(\"invoice.created\", { invoiceId, amount });\n\nThe default console adapter outputs JSON lines (`{\"level\":\"info\",\n\"message\":\"\u2026\",\"ts\":\u2026}`) so they're greppable / parseable in logs.",
       "files": [
         {
           "path": "monitoring.ts",
           "type": "registry:lib",
-          "target": "~/lib/monitoring.ts"
+          "target": "lib/monitoring.ts"
         }
       ]
     },
@@ -116,12 +120,13 @@
       "name": "db",
       "type": "registry:lib",
       "title": "db (Prisma client singleton)",
-      "description": "Prisma client cached on `globalThis` so Next.js dev hot-reload doesn't open a fresh connection pool on every save. Imports from `./generated/prisma` (matching the no-src `output = '../lib/generated/prisma'` convention). One place to wire extensions (soft-delete, audit, tenantScope).",
+      "description": "Prisma client cached on `globalThis` so Next.js dev hot-reload doesn't open a fresh connection pool on every save. Built with the PrismaPg adapter, which Prisma v7 requires because the connection string lives on the client and not in a `url` inside the datasource block. Imports from `./generated/prisma/client`, the entry v7 generates, matching `output = '../lib/generated/prisma'`. One place to wire extensions (soft-delete, audit, tenantScope).",
+      "dependencies": ["@prisma/adapter-pg"],
       "files": [
         {
           "path": "db.ts",
           "type": "registry:lib",
-          "target": "~/lib/db.ts"
+          "target": "lib/db.ts"
         }
       ]
     },
@@ -130,11 +135,12 @@
       "type": "registry:lib",
       "title": "resolveDatabaseUrls + auditDatabaseConfig",
       "description": "Resolves the Postgres connection strings for Neon, Vercel Postgres, Supabase or plain Postgres, chosen by DATABASE_PROVIDER, and refuses the two configurations that break: a direct connection at runtime, which exhausts the connection limit under serverless load, and a pooled connection for migrations, which cannot hold the advisory lock so migrations half-apply. Names the variable to set and where to find it.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nResolves the database connection strings for whichever Postgres host the\nproject uses, and tells you when they are wrong.\n\nEvery host here speaks the same Postgres and uses the same Prisma client, so\nswitching between them is a connection string, not a code change. What\nactually differs is the variable names and, more importantly, the pooling,\nand that is where projects break:\n\n  A POOLED url at runtime, a DIRECT url for migrations.\n\nGet that backwards and the failure is confusing in both directions. Run\nmigrations through a transaction pooler and they fail or half-apply, because\na pooler cannot hold the advisory lock and session state a migration needs.\nServe traffic on a direct connection and the database runs out of\nconnections once there is more than a trickle of load, with errors that look\nlike the application leaking.\n\nUsage:\n  import { resolveDatabaseUrls } from \"@/lib/db-provider\";\n  const { runtimeUrl, migrationUrl, provider } = resolveDatabaseUrls();\n\nPrisma reads `env(\"DATABASE_URL\")` from schema.prisma at generate time, so\nthis does not replace that. It is the check that the right variables are set\nand the single place the per-host rules are written down.\n\nEnv:\n  DATABASE_PROVIDER   neon | vercel-postgres | supabase | postgres\n                      (default: neon)",
       "files": [
         {
           "path": "db-provider.ts",
           "type": "registry:lib",
-          "target": "~/lib/db-provider.ts"
+          "target": "lib/db-provider.ts"
         }
       ]
     },
@@ -148,7 +154,7 @@
         {
           "path": "tenant-scope.ts",
           "type": "registry:lib",
-          "target": "~/lib/tenant-scope.ts"
+          "target": "lib/tenant-scope.ts"
         }
       ]
     },
@@ -165,7 +171,7 @@
         {
           "path": "audit-log.ts",
           "type": "registry:lib",
-          "target": "~/lib/audit-log.ts"
+          "target": "lib/audit-log.ts"
         }
       ]
     },
@@ -178,7 +184,7 @@
         {
           "path": "data-mode.ts",
           "type": "registry:lib",
-          "target": "~/lib/data-mode.ts"
+          "target": "lib/data-mode.ts"
         }
       ]
     }

@@ -1,3 +1,6 @@
+import { isLocalMode } from "@/lib/data-mode";
+import type { PutInput, StorageAdapter, StoredObject } from "@/lib/storage-types";
+
 /**
  * One upload API, five backends behind it.
  *
@@ -28,9 +31,6 @@
  * automatically in local mode, which is what makes DATA_MODE a single switch
  * rather than a variable you then have to remember to pair with this one.
  */
-
-import { isLocalMode } from "@/lib/data-mode";
-import type { PutInput, StorageAdapter, StoredObject } from "@/lib/storage-types";
 
 export type { PutInput, StorageAdapter, StoredObject };
 

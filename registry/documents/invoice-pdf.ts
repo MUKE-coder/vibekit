@@ -1,3 +1,7 @@
+import { Buffer } from "buffer";
+import * as React from "react";
+import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+
 /**
  * Server-side invoice PDF generator using @react-pdf/renderer. Renders
  * a React tree directly to a PDF buffer: no headless browser needed.
@@ -30,10 +34,6 @@
  *     });
  *   }
  */
-
-import { Buffer } from "buffer";
-import * as React from "react";
-import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 
 export interface InvoiceParty {
   name: string;

@@ -21,6 +21,7 @@ const registryDir = path.join(repoRoot, "registry");
 const paths = {};
 let fileCount = 0;
 const collisions = [];
+const rootPinned = [];
 
 for (const cat of fs.readdirSync(registryDir)) {
   const registryJson = path.join(registryDir, cat, "registry.json");
@@ -32,8 +33,15 @@ for (const cat of fs.readdirSync(registryDir)) {
     for (const file of item.files) {
       if (!file.target) continue;
 
-      // "~/lib/db.ts" -> alias "@/lib/db", source "registry/utilities/db.ts"
-      const alias = "@" + file.target.slice(1).replace(/\.(tsx?|jsx?)$/, "");
+      // "lib/db.ts" -> alias "@/lib/db", source "registry/utilities/db.ts".
+      // Targets carry no leading "~/": that would pin every install to the
+      // project root, which breaks a project with a src/ directory. Without it
+      // shadcn resolves against the project's source directory instead.
+      if (file.target.startsWith("~")) {
+        rootPinned.push(`${item.name}: "${file.target}"`);
+        continue;
+      }
+      const alias = "@/" + file.target.replace(/\.(tsx?|jsx?)$/, "");
       const source = `../registry/${cat}/${file.path}`;
 
       if (paths[alias] && paths[alias][0] !== source) {
@@ -43,6 +51,17 @@ for (const cat of fs.readdirSync(registryDir)) {
       fileCount++;
     }
   }
+}
+
+if (rootPinned.length > 0) {
+  console.error(`\n\u2716 A file target starts with "~/":`);
+  for (const r of rootPinned) console.error(`    - ${r}`);
+  console.error(
+    `\nThat pins the install to the project root, so every "@/lib/..." import\n` +
+      `breaks in a project with a src/ directory. Drop the "~/" and shadcn\n` +
+      `resolves against the project's source directory instead.`,
+  );
+  process.exit(1);
 }
 
 if (collisions.length > 0) {

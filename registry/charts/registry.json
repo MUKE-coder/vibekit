@@ -12,7 +12,7 @@
         {
           "path": "sparkline.tsx",
           "type": "registry:component",
-          "target": "~/components/sparkline.tsx"
+          "target": "components/sparkline.tsx"
         }
       ]
     },
@@ -27,7 +27,7 @@
         {
           "path": "metric-grid.tsx",
           "type": "registry:component",
-          "target": "~/components/metric-grid.tsx"
+          "target": "components/metric-grid.tsx"
         }
       ]
     },
@@ -42,7 +42,7 @@
         {
           "path": "date-range-picker.tsx",
           "type": "registry:component",
-          "target": "~/components/date-range-picker.tsx"
+          "target": "components/date-range-picker.tsx"
         }
       ]
     },
@@ -57,7 +57,7 @@
         {
           "path": "donut-chart.tsx",
           "type": "registry:component",
-          "target": "~/components/donut-chart.tsx"
+          "target": "components/donut-chart.tsx"
         }
       ]
     },
@@ -72,7 +72,7 @@
         {
           "path": "funnel-chart.tsx",
           "type": "registry:component",
-          "target": "~/components/funnel-chart.tsx"
+          "target": "components/funnel-chart.tsx"
         }
       ]
     },
@@ -87,7 +87,7 @@
         {
           "path": "heatmap-calendar.tsx",
           "type": "registry:component",
-          "target": "~/components/heatmap-calendar.tsx"
+          "target": "components/heatmap-calendar.tsx"
         }
       ]
     },
@@ -102,7 +102,7 @@
         {
           "path": "chart-card.tsx",
           "type": "registry:component",
-          "target": "~/components/chart-card.tsx"
+          "target": "components/chart-card.tsx"
         }
       ]
     },
@@ -117,7 +117,7 @@
         {
           "path": "line-chart.tsx",
           "type": "registry:component",
-          "target": "~/components/line-chart.tsx"
+          "target": "components/line-chart.tsx"
         }
       ]
     },
@@ -132,7 +132,7 @@
         {
           "path": "bar-chart.tsx",
           "type": "registry:component",
-          "target": "~/components/bar-chart.tsx"
+          "target": "components/bar-chart.tsx"
         }
       ]
     },
@@ -147,7 +147,7 @@
         {
           "path": "area-chart.tsx",
           "type": "registry:component",
-          "target": "~/components/area-chart.tsx"
+          "target": "components/area-chart.tsx"
         }
       ]
     }

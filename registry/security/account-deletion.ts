@@ -1,3 +1,7 @@
+import { db } from "@/lib/db";
+import { sendEmail } from "@/lib/send-email";
+import { captureError, logger } from "@/lib/monitoring";
+
 /**
  * Account-deletion flow: soft delete → 30-day grace period → permanent
  * purge. Users can change their mind and cancel during the grace
@@ -31,10 +35,6 @@
  * Once `purgeExpiredAccounts()` runs, the user row + every model
  * declared in `cascadeModels` is hard-deleted in a single transaction.
  */
-
-import { db } from "@/lib/db";
-import { sendEmail } from "@/lib/send-email";
-import { captureError, logger } from "@/lib/monitoring";
 
 const GRACE_DAYS = 30;
 

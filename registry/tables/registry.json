@@ -11,7 +11,7 @@
         {
           "path": "use-table-state.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-table-state.ts"
+          "target": "hooks/use-table-state.ts"
         }
       ]
     },
@@ -26,7 +26,7 @@
         {
           "path": "stat-card.tsx",
           "type": "registry:component",
-          "target": "~/components/stat-card.tsx"
+          "target": "components/stat-card.tsx"
         }
       ]
     },
@@ -41,7 +41,7 @@
         {
           "path": "column-header.tsx",
           "type": "registry:component",
-          "target": "~/components/column-header.tsx"
+          "target": "components/column-header.tsx"
         }
       ]
     },
@@ -56,7 +56,7 @@
         {
           "path": "data-table-toolbar.tsx",
           "type": "registry:component",
-          "target": "~/components/data-table-toolbar.tsx"
+          "target": "components/data-table-toolbar.tsx"
         }
       ]
     },
@@ -71,7 +71,7 @@
         {
           "path": "bulk-actions-bar.tsx",
           "type": "registry:component",
-          "target": "~/components/bulk-actions-bar.tsx"
+          "target": "components/bulk-actions-bar.tsx"
         }
       ]
     },
@@ -86,7 +86,7 @@
         {
           "path": "server-table-fetcher.ts",
           "type": "registry:lib",
-          "target": "~/lib/server-table-fetcher.ts"
+          "target": "lib/server-table-fetcher.ts"
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "path": "editable-cell.tsx",
           "type": "registry:component",
-          "target": "~/components/editable-cell.tsx"
+          "target": "components/editable-cell.tsx"
         }
       ]
     },
@@ -115,7 +115,7 @@
         {
           "path": "activity-timeline.tsx",
           "type": "registry:component",
-          "target": "~/components/activity-timeline.tsx"
+          "target": "components/activity-timeline.tsx"
         }
       ]
     },
@@ -128,7 +128,7 @@
         {
           "path": "use-column-resize.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-column-resize.ts"
+          "target": "hooks/use-column-resize.ts"
         }
       ]
     },
@@ -142,7 +142,7 @@
         {
           "path": "data-grid.tsx",
           "type": "registry:component",
-          "target": "~/components/data-grid.tsx"
+          "target": "components/data-grid.tsx"
         }
       ]
     }

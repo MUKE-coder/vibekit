@@ -1,3 +1,6 @@
+import { createGateway } from "@ai-sdk/gateway";
+import type { LanguageModel } from "ai";
+
 /**
  * Vercel AI Gateway. The default.
  *
@@ -11,9 +14,6 @@
  *   AI_GATEWAY_API_KEY   from the AI Gateway tab in the Vercel dashboard.
  *                        Not required when deployed on Vercel with OIDC.
  */
-
-import { createGateway } from "@ai-sdk/gateway";
-import type { LanguageModel } from "ai";
 
 let cached: ReturnType<typeof createGateway> | null = null;
 

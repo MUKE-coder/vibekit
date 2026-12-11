@@ -1,3 +1,7 @@
+import { Prisma } from "./generated/prisma/client";
+import { db } from "@/lib/db";
+import { captureError } from "@/lib/monitoring";
+
 /**
  * Audit log system. `recordAudit(...)` writes a single typed event row;
  * `auditMiddleware` wraps any Prisma write to log it automatically;
@@ -34,10 +38,6 @@
  *
  * Pair with the `audit-log-list` component for an in-app viewer.
  */
-
-import { Prisma } from "./generated/prisma";
-import { db } from "@/lib/db";
-import { captureError } from "@/lib/monitoring";
 
 export interface AuditEvent {
   actorId?: string | null;

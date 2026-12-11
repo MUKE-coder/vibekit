@@ -67,6 +67,34 @@ for (const cat of categories) {
       }
       if (!file.type) fail(`Item "${item.name}" file "${file.path}" has no "type"`);
 
+      // 7. A target must not start with "~/". shadcn reads "~/" as the project
+      // root, so every "@/lib/..." import in the installed file misses in a
+      // project with a src/ directory. Without it, shadcn resolves against the
+      // project's own source directory and both layouts work.
+      if (typeof file.target === "string" && file.target.startsWith("~")) {
+        fail(
+          `Item "${item.name}" file "${file.path}" has target "${file.target}": the leading ` +
+            `"~/" pins the install to the project root, which breaks every "@/" import ` +
+            `in a project with a src/ directory. Drop the "~/".`,
+        );
+      }
+
+      // 8. A leading comment is deleted by shadcn on install, so a docblock at
+      // the top of a file never reaches the user. Either it sits below the
+      // first import, or the item carries the same text in "docs", which
+      // shadcn prints after installing.
+      const absForDoc = path.join(registryDir, cat, file.path);
+      if (fs.existsSync(absForDoc)) {
+        const head = fs.readFileSync(absForDoc, "utf8").trimStart();
+        if (head.startsWith("/*") && !item.docs) {
+          fail(
+            `Item "${item.name}" file "${file.path}" starts with a comment, which shadcn ` +
+              `strips on install, and the item has no "docs" field to carry it. Move the ` +
+              `docblock below the first import, or add "docs" to the item.`,
+          );
+        }
+      }
+
       const abs = path.join(registryDir, cat, file.path);
       // 4. Declared files must exist.
       if (!fs.existsSync(abs)) {
@@ -137,6 +165,59 @@ for (const [name, item] of itemsByName) {
         fail(
           `Item "${name}" imports "${pkg}" in ${file.path} but does not declare it in "dependencies": ` +
             `installing it would produce a file importing a package the user never installed`,
+        );
+      }
+    }
+  }
+}
+
+// ── 9. Every cross-primitive "@/" import must be declared ──────────────────
+// The npm check above deliberately skips "@/" specifiers, and that is the hole
+// `storage` and `ai-provider` went through: each imported five and two sibling
+// adapters it never declared, so `shadcn add storage` produced a project that
+// did not compile. The typecheck harness cannot see it, because it compiles all
+// 165 registry files into one program where every sibling is always present.
+const providerOf = new Map();
+for (const [name, item] of itemsByName) {
+  for (const file of item.files ?? []) {
+    if (!file.target) continue;
+    providerOf.set(file.target.replace(/\.(tsx?|jsx?)$/, ""), name);
+  }
+}
+
+for (const [name, item] of itemsByName) {
+  const declared = new Set(
+    (item.registryDependencies ?? []).map((d) => d.split("/").pop()),
+  );
+  const own = new Set(
+    (item.files ?? [])
+      .filter((f) => f.target)
+      .map((f) => f.target.replace(/\.(tsx?|jsx?)$/, "")),
+  );
+
+  for (const file of item.files ?? []) {
+    const abs = path.join(registryDir, item.cat, file.path);
+    if (!fs.existsSync(abs)) continue;
+
+    const src = stripComments(fs.readFileSync(abs, "utf8"));
+    const specifiers = [
+      ...[...src.matchAll(/\bfrom\s+["']@\/([^"']+)["']/g)].map((m) => m[1]),
+      ...[...src.matchAll(/\bimport\s*\(\s*["']@\/([^"']+)["']\s*\)/g)].map((m) => m[1]),
+    ];
+
+    for (const spec of new Set(specifiers)) {
+      if (own.has(spec)) continue;
+
+      const owner = providerOf.get(spec);
+      // A "@/components/ui/*" import is a shadcn primitive, and anything no
+      // item provides is the user's own file, documented in the docblock.
+      if (!owner || owner === name) continue;
+
+      if (!declared.has(owner)) {
+        fail(
+          `Item "${name}" imports "@/${spec}" in ${file.path}, which item "${owner}" provides, ` +
+            `but does not list it in "registryDependencies": installing "${name}" alone ` +
+            `leaves a file importing a module that is not there`,
         );
       }
     }

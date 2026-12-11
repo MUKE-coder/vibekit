@@ -1,3 +1,7 @@
+import { del, put as blobPut } from "@vercel/blob";
+
+import { toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
+
 /**
  * Vercel Blob.
  *
@@ -10,10 +14,6 @@
  *   BLOB_READ_WRITE_TOKEN   created for you when you add a Blob store to the
  *                           project, and present automatically on Vercel.
  */
-
-import { del, put as blobPut } from "@vercel/blob";
-
-import { toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
 
 function token(): string {
   const value = process.env.BLOB_READ_WRITE_TOKEN?.trim();
@@ -30,7 +30,13 @@ export const adapter: StorageAdapter = {
   async put(input: PutInput): Promise<StoredObject> {
     const bytes = await toBytes(input.body);
 
-    const result = await blobPut(input.key, bytes, {
+    // `put` wants a Buffer, not a bare Uint8Array. Passing the Uint8Array
+    // compiles against some resolutions of @vercel/blob's types and fails in a
+    // real app against others, so hand it a Buffer either way. This is a view
+    // over the same memory, not a copy, so a large upload is not doubled.
+    const body = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+
+    const result = await blobPut(input.key, body, {
       access: "public",
       token: token(),
       addRandomSuffix: false,

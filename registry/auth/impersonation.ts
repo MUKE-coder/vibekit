@@ -1,3 +1,8 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { cookies } from "next/headers";
+import { db } from "@/lib/db";
+import { captureMessage } from "@/lib/monitoring";
+
 /**
  * Admin "Log in as user": impersonation primitive. Lets a privileged
  * operator (support, owner) act as another user with a strict audit
@@ -30,11 +35,6 @@
  *
  * Always record both the start and stop events in your audit log.
  */
-
-import { createHmac, timingSafeEqual } from "node:crypto";
-import { cookies } from "next/headers";
-import { db } from "@/lib/db";
-import { captureMessage } from "@/lib/monitoring";
 
 const COOKIE_NAME = "impersonation";
 const MAX_AGE_SECONDS = 60 * 60 * 2; // 2-hour ceiling on any session

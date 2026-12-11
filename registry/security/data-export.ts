@@ -1,3 +1,12 @@
+import { Readable } from "stream";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
+import archiver from "archiver";
+
+import { db } from "@/lib/db";
+import { getPresignedDownloadUrl } from "@/lib/signed-url";
+import { sendEmail } from "@/lib/send-email";
+import { captureError, logger } from "@/lib/monitoring";
+
 /**
  * GDPR / "download my data" export. Bundles the user's records across
  * any number of Prisma models into a single zipped JSON archive, then
@@ -28,15 +37,6 @@
  * R2/S3 client as `signed-url`. Email step delivers a 7-day download
  * link.
  */
-
-import { Readable } from "stream";
-import { PutObjectCommand } from "@aws-sdk/client-s3";
-import archiver from "archiver";
-
-import { db } from "@/lib/db";
-import { getPresignedDownloadUrl } from "@/lib/signed-url";
-import { sendEmail } from "@/lib/send-email";
-import { captureError, logger } from "@/lib/monitoring";
 
 interface ExportOptions {
   /** Prisma model names to include. Each must support `findMany`. */

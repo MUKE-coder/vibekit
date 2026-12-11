@@ -10,7 +10,7 @@
         {
           "path": "notify.ts",
           "type": "registry:lib",
-          "target": "~/lib/notify.ts"
+          "target": "lib/notify.ts"
         }
       ]
     },
@@ -25,7 +25,7 @@
         {
           "path": "notification-preferences.tsx",
           "type": "registry:component",
-          "target": "~/components/notification-preferences.tsx"
+          "target": "components/notification-preferences.tsx"
         }
       ]
     },
@@ -42,7 +42,7 @@
         {
           "path": "email-verification.ts",
           "type": "registry:lib",
-          "target": "~/lib/email-verification.ts"
+          "target": "lib/email-verification.ts"
         }
       ]
     },
@@ -60,7 +60,7 @@
         {
           "path": "digest-scheduler.ts",
           "type": "registry:lib",
-          "target": "~/lib/digest-scheduler.ts"
+          "target": "lib/digest-scheduler.ts"
         }
       ]
     },
@@ -75,7 +75,7 @@
         {
           "path": "notification-bell.tsx",
           "type": "registry:component",
-          "target": "~/components/notification-bell.tsx"
+          "target": "components/notification-bell.tsx"
         }
       ]
     }

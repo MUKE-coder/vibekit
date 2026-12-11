@@ -6,6 +6,24 @@
 >
 > Source of truth: this file is auto-aligned with the per-category `registry.json` files. If you can't find a match here, the primitive doesn't exist yet: write it fresh under `registry/<category>/`.
 
+## When an install fails
+
+Names here are flat, so resolving one means reading every category manifest from
+GitHub. That makes an install about a minute, and makes it fragile in three
+specific ways. All three look like the registry is broken and are not.
+
+- **Install one item per command.** Six names in a single `add` multiplies the
+  GitHub reads and one timeout aborts the whole command, writing no files. Six
+  separate commands each succeed or fail on their own.
+- **`ERR_PNPM_IGNORED_BUILDS`** is pnpm refusing a dependency's build script, not
+  a registry error. shadcn sees `pnpm add` exit non-zero and writes nothing. Put
+  the package in `onlyBuiltDependencies` in `pnpm-workspace.yaml` and run the
+  `add` again.
+- **A GitHub timeout** names a category you were not installing from, because
+  every category is read. Retrying is the only lever: shadcn reads no token, so
+  there is nothing to authenticate with and nothing to raise. On a slow link,
+  install in smaller batches and expect a retry now and then.
+
 ---
 
 ## 1. Auth & Session (11 items)

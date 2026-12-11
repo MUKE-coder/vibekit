@@ -1,3 +1,6 @@
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+import type { LanguageModel } from "ai";
+
 /**
  * Cloudflare AI Gateway.
  *
@@ -17,9 +20,6 @@
  *   CLOUDFLARE_GATEWAY_TOKEN    optional, if the gateway is authenticated
  *   OPENAI_API_KEY              the upstream key the gateway forwards
  */
-
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import type { LanguageModel } from "ai";
 
 const clients = new Map<string, ReturnType<typeof createOpenAICompatible>>();
 

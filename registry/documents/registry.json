@@ -6,11 +6,12 @@
       "type": "registry:lib",
       "title": "exportToCSV + toCsvString",
       "description": "Lightweight client-side CSV export. RFC-4180 escaping (quotes, commas, newlines), configurable delimiter, UTF-8 BOM so Excel detects encoding correctly. Triggers a download or returns the string.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nLightweight CSV export. No xlsx dependency, no server round-trip: runs\nclient-side and triggers a download.\n\n  exportToCSV(invoices, {\n    filename: \"invoices.csv\",\n    columns: [\n      { key: \"id\",        header: \"ID\" },\n      { key: \"customer\",  header: \"Customer\", format: (i) => i.customer.name },\n      { key: \"total\",     header: \"Total\",    format: (i) => formatCurrency(i.total / 100, \"USD\") },\n      { key: \"createdAt\", header: \"Created\",  format: (i) => formatDate(i.createdAt) },\n    ],\n  });\n\nHandles RFC-4180 escaping (quotes, commas, newlines inside cells) so\nthe file opens cleanly in Excel / Google Sheets / Numbers without\nmangling. Adds a UTF-8 BOM so Excel detects the encoding correctly.",
       "files": [
         {
           "path": "export-to-csv.ts",
           "type": "registry:lib",
-          "target": "~/lib/export-to-csv.ts"
+          "target": "lib/export-to-csv.ts"
         }
       ]
     },
@@ -19,12 +20,13 @@
       "type": "registry:lib",
       "title": "exportToExcel (lazy-loaded xlsx)",
       "description": "Excel export that lazy-loads the xlsx library (~430KB) only when called: keeps it out of the initial bundle per the framework's LAZY LOADING rule. Column widths, type hints (string/number/date), bold header row.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nLazy-loaded Excel export: keeps the `xlsx` library (~430KB minified)\nout of your initial bundle. The dynamic import only fires when the\nuser actually clicks Export.\n\n  await exportToExcel(invoices, {\n    filename: \"invoices.xlsx\",\n    sheetName: \"Invoices\",\n    columns: [\n      { key: \"id\",        header: \"ID\",       width: 10 },\n      { key: \"customer\",  header: \"Customer\", format: (i) => i.customer.name,                  width: 24 },\n      { key: \"total\",     header: \"Total\",    format: (i) => i.total / 100, type: \"number\",   width: 12 },\n      { key: \"createdAt\", header: \"Created\",  format: (i) => i.createdAt,    type: \"date\",    width: 18 },\n    ],\n  });\n\nPair with the framework's master_prompt \u2192 LAZY LOADING rule. Don't\nimport this from a server component: it's a browser-only helper.",
       "dependencies": ["xlsx"],
       "files": [
         {
           "path": "export-to-excel.ts",
           "type": "registry:lib",
-          "target": "~/lib/export-to-excel.ts"
+          "target": "lib/export-to-excel.ts"
         }
       ]
     },
@@ -39,7 +41,7 @@
         {
           "path": "print-button.tsx",
           "type": "registry:component",
-          "target": "~/components/print-button.tsx"
+          "target": "components/print-button.tsx"
         }
       ]
     },
@@ -53,7 +55,7 @@
         {
           "path": "invoice-pdf.ts",
           "type": "registry:lib",
-          "target": "~/lib/invoice-pdf.ts"
+          "target": "lib/invoice-pdf.ts"
         }
       ]
     },
@@ -67,7 +69,7 @@
         {
           "path": "report-builder.ts",
           "type": "registry:lib",
-          "target": "~/lib/report-builder.ts"
+          "target": "lib/report-builder.ts"
         }
       ]
     }

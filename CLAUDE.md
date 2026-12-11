@@ -42,6 +42,20 @@ subscription leaks pass a typecheck. Re-read those by hand.
 - **Every import must be declared.** A bare npm import → the item's
   `dependencies`. A `@/components/ui/*` or cross-primitive `@/lib/*` import →
   `registryDependencies`. An undeclared import is a broken install for every user.
+  A lazy `import()` counts: TypeScript still resolves it, so `storage` and
+  `ai-provider` each shipped a project that would not compile. `validate-registry.mjs`
+  now checks both import forms against `registryDependencies`.
+- **No file `target` may start with `~/`.** shadcn reads `~/` as the project root,
+  so every `@/lib/...` import in the installed file misses in a project with a
+  `src/` directory: 165 of 165 files were pinned that way. Written without it, a
+  target resolves against the project's own source directory and both layouts
+  work. Drop the target entirely only where the file's name and the alias default
+  already give the right path; eight items rename their file via the target.
+- **A leading comment does not survive the install.** shadcn strips every comment
+  above the first statement, so a file-level docblock reaches nobody: five of six
+  files checked lost theirs, including `pin-gate`'s warning that one unguarded
+  route makes the database public. Put the docblock below the first import, or
+  carry the same text in the item's `docs`, which shadcn prints after installing.
 - **Names are globally unique.** shadcn installs are flat-namespaced, so two
   items sharing a `name` in different categories silently overwrite each other.
 - **`registry/INDEX.md` must stay in sync.** It is the discovery surface
@@ -53,6 +67,12 @@ subscription leaks pass a typecheck. Re-read those by hand.
 - Next 15+ made `cookies()`, `headers()`, `draftMode()`, `params` and
   `searchParams` **async**. Await them: including in docblock usage examples,
   which users copy verbatim.
+- Prisma v7 generates `client.ts` with no index beside it, so the import is
+  `./generated/prisma/client`, **with the suffix**. Four primitives imported the
+  shorter path and the harness stayed green, because `shims/prisma.d.ts` declared
+  both. It now declares only the real one. v7 also takes the connection string
+  from the client, not from a `url` in the datasource, so `new PrismaClient()`
+  needs `adapter: new PrismaPg({ connectionString })` or it does not type check.
 - `"use client"` only where it's needed, and **never** on a module that reads a
   non-`NEXT_PUBLIC_` env var: it gets inlined as `undefined` in the client
   bundle and the feature silently never runs.
@@ -126,6 +146,17 @@ subscription leaks pass a typecheck. Re-read those by hand.
   for the same reason the env pair does: two parsers drift, and then the
   validator passes a plan the manifest cannot describe. Keep `main()` behind
   its entry-module guard, or importing the parser writes a manifest.
+  **The parser must never fail open.** It used to accept one markdown shape per
+  section (bold-labelled bullets for the integrations, a numbered list for the
+  pages) and read anything else as an empty section, so a plan that said
+  "Email: None" beside a task to send email via Resend reported `ok` and exit 0.
+  Lists are now read as bullets or numbers, a label may be bold or plain, and a
+  required section that parses to zero items is an error. Whether a value
+  switches an integration off is `decidedOff()` and nothing else: the old exact
+  match on "none" read `Auth: None (single user, PIN lock)` as a decision to
+  build auth. The shape the parser expects is printed by
+  `node scaffold/validate-plan.mjs --template`, which is the only place it is
+  written down: keep the two in step.
 - Changed the T3 Code workflow? It is stated in full in TWO files by a
   deliberate decision: `agent-tooling.md` (the rationale) and
   `skill/README.md` (the install guide). Each carries a note naming the other.
@@ -151,5 +182,10 @@ it is not worth following.
 
 Never edit `typecheck/shims/**` to silence an error: the shims model a user's
 real project, so an error against them is normally a real defect in the
-primitive. And never round-trip a `registry.json` through a JSON
+primitive. Correcting a shim that models the project *wrongly* is the opposite
+and is fine: a shim declaring a module path no real project has turns the
+harness green over a broken import. The harness is also blind to anything that
+depends on how an npm package's own types resolve: `storage-vercel-blob` passed
+here and failed `pnpm build` in a stock `create-next-app`. For a change to a
+primitive that calls into an SDK, install it into a real app and build. And never round-trip a `registry.json` through a JSON
 serializer: it reformats every array and mangles em-dashes. Edit them as text.

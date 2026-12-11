@@ -1,4 +1,4 @@
-import type { PrismaClient } from "./generated/prisma";
+import type { PrismaClient } from "./generated/prisma/client";
 
 /**
  * Soft-delete helpers for Prisma. Convention: every model that supports

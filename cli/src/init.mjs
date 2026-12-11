@@ -25,7 +25,7 @@ async function wirePredev(cwd) {
   const pkgPath = path.join(cwd, "package.json");
   if (!existsSync(pkgPath)) {
     skip("package.json not here yet: the agent adds the predev hook in Phase 1");
-    return;
+    return false;
   }
 
   let pkg;
@@ -33,7 +33,7 @@ async function wirePredev(cwd) {
     pkg = JSON.parse(await readFile(pkgPath, "utf8"));
   } catch {
     warn("package.json could not be parsed, leaving it alone");
-    return;
+    return false;
   }
 
   pkg.scripts ??= {};
@@ -98,6 +98,8 @@ async function wirePredev(cwd) {
     // Two spaces and a trailing newline: what npm itself writes.
     await writeFile(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
   }
+
+  return true;
 }
 
 /**
@@ -231,7 +233,7 @@ export async function init(options) {
       skippedPaths.push(to);
     }
   }
-  await wirePredev(cwd);
+  const scriptsWired = await wirePredev(cwd);
 
   // ── 4. Agent rules ──────────────────────────────────────────────────────
   log();
@@ -332,7 +334,15 @@ export async function init(options) {
   log(bold("  Next"));
   log(`  ${dim("1.")} Add your generated ${cyan("project-description.md")}, ${cyan("project-phases.md")},`);
   log(`     ${cyan("design-style-guide.md")} and ${cyan("prompt.md")} to this folder.`);
-  log(`  ${dim("2.")} Run ${cyan("pnpm run plan:check")} to find contradictions between them.`);
+  // Naming `pnpm run plan:check` where there is no package.json to hold it
+  // sends the reader to a command that does not exist. The file is installed
+  // either way, so point at the file.
+  log(
+    scriptsWired
+      ? `  ${dim("2.")} Run ${cyan("pnpm run plan:check")} to find contradictions between them.`
+      : `  ${dim("2.")} Run ${cyan("node scripts/validate-plan.mjs")} to find contradictions between them.\n` +
+          `     ${dim("(pnpm run plan:check once this folder has a package.json)")}`,
+  );
   log(`  ${dim("3.")} Open your agent and paste ${cyan("prompt.md")} to start Phase 1.`);
   log(`  ${dim("4.")} Before deploying, run ${cyan("pre-deploy-review.md")}.`);
   log();

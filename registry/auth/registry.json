@@ -11,7 +11,7 @@
         {
           "path": "use-current-user.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-current-user.ts"
+          "target": "hooks/use-current-user.ts"
         }
       ]
     },
@@ -25,7 +25,7 @@
         {
           "path": "role-gate.tsx",
           "type": "registry:component",
-          "target": "~/components/role-gate.tsx"
+          "target": "components/role-gate.tsx"
         }
       ]
     },
@@ -38,7 +38,7 @@
         {
           "path": "require-auth.ts",
           "type": "registry:lib",
-          "target": "~/lib/require-auth.ts"
+          "target": "lib/require-auth.ts"
         }
       ]
     },
@@ -52,7 +52,7 @@
         {
           "path": "require-role.ts",
           "type": "registry:lib",
-          "target": "~/lib/require-role.ts"
+          "target": "lib/require-role.ts"
         }
       ]
     },
@@ -67,7 +67,7 @@
         {
           "path": "auth-guard.tsx",
           "type": "registry:component",
-          "target": "~/components/auth-guard.tsx"
+          "target": "components/auth-guard.tsx"
         }
       ]
     },
@@ -81,7 +81,7 @@
         {
           "path": "use-permissions.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-permissions.ts"
+          "target": "hooks/use-permissions.ts"
         }
       ]
     },
@@ -95,7 +95,7 @@
         {
           "path": "use-session-refresh.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-session-refresh.ts"
+          "target": "hooks/use-session-refresh.ts"
         }
       ]
     },
@@ -110,7 +110,7 @@
         {
           "path": "two-factor-setup.tsx",
           "type": "registry:component",
-          "target": "~/components/two-factor-setup.tsx"
+          "target": "components/two-factor-setup.tsx"
         }
       ]
     },
@@ -125,7 +125,7 @@
         {
           "path": "device-list.tsx",
           "type": "registry:component",
-          "target": "~/components/device-list.tsx"
+          "target": "components/device-list.tsx"
         }
       ]
     },
@@ -139,7 +139,7 @@
         {
           "path": "impersonation.ts",
           "type": "registry:lib",
-          "target": "~/lib/impersonation.ts"
+          "target": "lib/impersonation.ts"
         }
       ]
     },
@@ -153,7 +153,7 @@
         {
           "path": "pin-gate.ts",
           "type": "registry:lib",
-          "target": "~/lib/pin-gate.ts"
+          "target": "lib/pin-gate.ts"
         }
       ]
     }

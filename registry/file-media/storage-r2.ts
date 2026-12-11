@@ -1,3 +1,7 @@
+import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+
+import { toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
+
 /**
  * Cloudflare R2.
  *
@@ -17,10 +21,6 @@
  *   R2_SECRET_ACCESS_KEY
  *   R2_PUBLIC_BASE_URL     your custom domain or r2.dev subdomain
  */
-
-import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
-
-import { toBytes, type PutInput, type StorageAdapter, type StoredObject } from "@/lib/storage-types";
 
 let client: S3Client | null = null;
 

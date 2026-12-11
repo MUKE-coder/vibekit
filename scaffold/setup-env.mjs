@@ -88,6 +88,8 @@ export const AUTOFILL_MODES = {
   generate: "Mint it locally with crypto.randomBytes. Needs no account and no network.",
   "vercel-pull": "Read it from the linked Vercel project with `vercel env pull`.",
   neon: "Create or reuse a Neon project with the Neon CLI and take its pooled connection string.",
+  prompted:
+    "Nothing to fetch and nothing safe to invent: the user runs the command in `steps:` and pastes the result. Says there is no account to create, which is why no `account:` URL is wanted.",
 };
 
 /* ------------------------------------------------------------------ parsing */

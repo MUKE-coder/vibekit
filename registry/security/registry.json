@@ -11,7 +11,7 @@
         {
           "path": "idempotency.ts",
           "type": "registry:lib",
-          "target": "~/lib/idempotency.ts"
+          "target": "lib/idempotency.ts"
         }
       ]
     },
@@ -24,7 +24,7 @@
         {
           "path": "webhook-verifier.ts",
           "type": "registry:lib",
-          "target": "~/lib/webhook-verifier.ts"
+          "target": "lib/webhook-verifier.ts"
         }
       ]
     },
@@ -39,12 +39,12 @@
         {
           "path": "healthz.ts",
           "type": "registry:lib",
-          "target": "~/app/api/healthz/route.ts"
+          "target": "app/api/healthz/route.ts"
         },
         {
           "path": "readyz.ts",
           "type": "registry:lib",
-          "target": "~/app/api/readyz/route.ts"
+          "target": "app/api/readyz/route.ts"
         }
       ]
     },
@@ -53,11 +53,12 @@
       "type": "registry:lib",
       "title": "Seed factory pattern + helpers",
       "description": "Typed factory pattern for prisma/seed.ts. `defineFactory` produces variation across many rows; `pickN`, `oneOf`, `chance`, `range`, `aroundDate` give deterministic randomness without faker. `flushFactories` wipes models for idempotent dev seeding (production-disabled).",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nTyped factory pattern for `prisma/seed.ts`. Two pieces:\n\n  1. `defineFactory()`: declare a factory once with defaults + an\n     optional sequence counter; call it many times to produce realistic\n     rows with subtle variation.\n  2. `pick`, `pickN`, `chance`, `oneOf`, `range`: tiny deterministic\n     helpers that avoid pulling in faker for simple seed scripts.\n\n  import { defineFactory, pickN, oneOf } from \"@/lib/seed-factory\";\n  import { db } from \"@/lib/db\";\n\n  const customer = defineFactory<{\n    name: string;\n    email: string;\n    plan: \"free\" | \"pro\" | \"enterprise\";\n  }>((seq) => ({\n    name: `Customer ${seq}`,\n    email: `customer${seq}@example.com`,\n    plan: oneOf([\"free\", \"pro\", \"enterprise\"]),\n  }));\n\n  await db.customer.createMany({\n    data: pickN(50, () => customer.build()),\n  });\n\nOptional `db` flush helper: call `flushFactories()` at the top of\n`seed.ts` to wipe the database before re-seeding so the script is\nidempotent in dev. Don't run this in production.",
       "files": [
         {
           "path": "seed-factory.ts",
           "type": "registry:lib",
-          "target": "~/lib/seed-factory.ts"
+          "target": "lib/seed-factory.ts"
         }
       ]
     },
@@ -70,7 +71,7 @@
         {
           "path": "security-headers.ts",
           "type": "registry:lib",
-          "target": "~/lib/security-headers.ts"
+          "target": "lib/security-headers.ts"
         }
       ]
     },
@@ -84,7 +85,7 @@
         {
           "path": "input-sanitizer.ts",
           "type": "registry:lib",
-          "target": "~/lib/input-sanitizer.ts"
+          "target": "lib/input-sanitizer.ts"
         }
       ]
     },
@@ -98,7 +99,7 @@
         {
           "path": "background-jobs.ts",
           "type": "registry:lib",
-          "target": "~/lib/background-jobs.ts"
+          "target": "lib/background-jobs.ts"
         }
       ]
     },
@@ -107,18 +108,19 @@
       "type": "registry:component",
       "title": "MaintenanceMode + MaintenanceBanner + isInMaintenanceMode",
       "description": "Full-page lockout for maintenance windows + slim admin banner + server-safe env check. Drives off MAINTENANCE_MODE env (or wire to a feature flag). Pair with an allowlist so admins keep access. The env check ships as a separate server-only lib module so it isn't inlined as undefined in the client bundle.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\ne client\";\n\nimport * as React from \"react\";\nimport { Wrench } from \"lucide-react\";\n\nimport { cn } from \"@/lib/utils\";\n\n/**\nMaintenance-mode lockout: a full-page block screen that fades over\nthe app when the `MAINTENANCE_MODE` env var (or feature flag) is on.\nPair with an allowlist so admins can still access the dashboard\nduring a maintenance window.\n\nUSAGE (in root layout, server component):\n\n  import { isInMaintenanceMode } from \"@/lib/maintenance-mode\";\n  import { MaintenanceMode, MaintenanceBanner } from \"@/components/maintenance-mode\";\n\n  export default async function RootLayout({ children }) {\n    const session = await auth.api.getSession(...);\n    const inMaintenance = isInMaintenanceMode();\n    const isAdmin = session?.user?.role === \"OWNER\";\n\n    return (\n      <html><body>\n        {inMaintenance && !isAdmin ? (\n          <MaintenanceMode message=\"We're back at 16:00 UTC.\" />\n        ) : (\n          <>\n            {inMaintenance && isAdmin ? <MaintenanceBanner /> : null}\n            {children}\n          </>\n        )}\n      </body></html>\n    );\n  }\n\nDrives off `MAINTENANCE_MODE=true` (env), or pass `enabled` directly\nif you wire it to a feature flag.\n\nWHY the env check lives in `@/lib/maintenance-mode` and not here: this\nmodule is `\"use client\"`, so a non-`NEXT_PUBLIC_` var like\n`MAINTENANCE_MODE` would be inlined as `undefined` in the client bundle,\nand a server layout importing from here would get a client reference\nrather than a callable function: maintenance mode would never engage.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["button"],
       "files": [
         {
           "path": "maintenance-mode.tsx",
           "type": "registry:component",
-          "target": "~/components/maintenance-mode.tsx"
+          "target": "components/maintenance-mode.tsx"
         },
         {
           "path": "maintenance-mode-server.ts",
           "type": "registry:lib",
-          "target": "~/lib/maintenance-mode.ts"
+          "target": "lib/maintenance-mode.ts"
         }
       ]
     },
@@ -138,7 +140,7 @@
         {
           "path": "data-export.ts",
           "type": "registry:lib",
-          "target": "~/lib/data-export.ts"
+          "target": "lib/data-export.ts"
         }
       ]
     },
@@ -156,7 +158,7 @@
         {
           "path": "account-deletion.ts",
           "type": "registry:lib",
-          "target": "~/lib/account-deletion.ts"
+          "target": "lib/account-deletion.ts"
         }
       ]
     }

@@ -11,7 +11,7 @@
         {
           "path": "parse-form-data.ts",
           "type": "registry:lib",
-          "target": "~/lib/parse-form-data.ts"
+          "target": "lib/parse-form-data.ts"
         }
       ]
     },
@@ -26,7 +26,7 @@
         {
           "path": "field.tsx",
           "type": "registry:component",
-          "target": "~/components/field.tsx"
+          "target": "components/field.tsx"
         }
       ]
     },
@@ -46,7 +46,7 @@
         {
           "path": "form-combobox.tsx",
           "type": "registry:component",
-          "target": "~/components/form-combobox.tsx"
+          "target": "components/form-combobox.tsx"
         }
       ]
     },
@@ -66,7 +66,7 @@
         {
           "path": "form-date-picker.tsx",
           "type": "registry:component",
-          "target": "~/components/form-date-picker.tsx"
+          "target": "components/form-date-picker.tsx"
         }
       ]
     },
@@ -79,7 +79,7 @@
         {
           "path": "use-unsaved-changes.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-unsaved-changes.ts"
+          "target": "hooks/use-unsaved-changes.ts"
         }
       ]
     },
@@ -94,7 +94,7 @@
         {
           "path": "form-autosave.tsx",
           "type": "registry:component",
-          "target": "~/components/form-autosave.tsx"
+          "target": "components/form-autosave.tsx"
         }
       ]
     },
@@ -108,7 +108,7 @@
         {
           "path": "use-async-validation.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-async-validation.ts"
+          "target": "hooks/use-async-validation.ts"
         }
       ]
     },
@@ -127,7 +127,7 @@
         {
           "path": "form-file-upload.tsx",
           "type": "registry:component",
-          "target": "~/components/form-file-upload.tsx"
+          "target": "components/form-file-upload.tsx"
         }
       ]
     },
@@ -141,7 +141,7 @@
         {
           "path": "zod-schemas.ts",
           "type": "registry:lib",
-          "target": "~/lib/zod-schemas.ts"
+          "target": "lib/zod-schemas.ts"
         }
       ]
     },
@@ -156,7 +156,7 @@
         {
           "path": "tag-input.tsx",
           "type": "registry:component",
-          "target": "~/components/tag-input.tsx"
+          "target": "components/tag-input.tsx"
         }
       ]
     }

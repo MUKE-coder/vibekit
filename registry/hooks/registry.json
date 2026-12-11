@@ -10,7 +10,7 @@
         {
           "path": "use-local-storage.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-local-storage.ts"
+          "target": "hooks/use-local-storage.ts"
         }
       ]
     },
@@ -23,7 +23,7 @@
         {
           "path": "use-media-query.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-media-query.ts"
+          "target": "hooks/use-media-query.ts"
         }
       ]
     },
@@ -36,7 +36,7 @@
         {
           "path": "use-clipboard.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-clipboard.ts"
+          "target": "hooks/use-clipboard.ts"
         }
       ]
     },
@@ -49,7 +49,7 @@
         {
           "path": "use-debounce.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-debounce.ts"
+          "target": "hooks/use-debounce.ts"
         }
       ]
     },
@@ -62,7 +62,7 @@
         {
           "path": "use-throttle.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-throttle.ts"
+          "target": "hooks/use-throttle.ts"
         }
       ]
     },
@@ -75,7 +75,7 @@
         {
           "path": "use-event-listener.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-event-listener.ts"
+          "target": "hooks/use-event-listener.ts"
         }
       ]
     },
@@ -88,7 +88,7 @@
         {
           "path": "use-intersection-observer.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-intersection-observer.ts"
+          "target": "hooks/use-intersection-observer.ts"
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "path": "use-previous.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-previous.ts"
+          "target": "hooks/use-previous.ts"
         }
       ]
     },
@@ -114,7 +114,7 @@
         {
           "path": "use-keyboard-shortcuts.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-keyboard-shortcuts.ts"
+          "target": "hooks/use-keyboard-shortcuts.ts"
         }
       ]
     },
@@ -127,7 +127,7 @@
         {
           "path": "use-async.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-async.ts"
+          "target": "hooks/use-async.ts"
         }
       ]
     },
@@ -140,7 +140,7 @@
         {
           "path": "use-mounted.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-mounted.ts"
+          "target": "hooks/use-mounted.ts"
         }
       ]
     },
@@ -153,7 +153,7 @@
         {
           "path": "use-toggle.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-toggle.ts"
+          "target": "hooks/use-toggle.ts"
         }
       ]
     }

@@ -126,10 +126,15 @@ for (const spec of specs) {
   // A variable that already carries a working default is a choice, not a
   // credential: nobody signs up for STORAGE_PROVIDER=uploadthing. Only ask for
   // an `account:` where the user has to go and obtain the value.
+  //
+  // An `autofill:` mode says the same thing from the other direction: the value
+  // is minted, by this script or by the user running a command, so there is no
+  // signup page to send anybody to.
   const hasUsableDefault = !!spec.example && !looksLikePlaceholder(spec.example);
   if (
     !spec.account &&
     !hasUsableDefault &&
+    !spec.autofill &&
     !/^(NEXT_PUBLIC_)?(APP|SITE|BETTER_AUTH)_URL$/.test(spec.name)
   ) {
     warn(spec, "has no `account:` URL, so step 1 cannot tell the user where to sign up");
@@ -295,11 +300,17 @@ if (!NO_SCAN) {
         } catch {
           continue;
         }
+        // Comments first. A docblock often shows the wrong way to do something
+        // as a counter-example, and `pin-gate` documents exactly that with
+        // `process.env.PIN`: scanning the comment reported PIN as a variable
+        // the project needs, which is the opposite of what the file says.
+        const code = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+
         // Both spellings that appear in real code: the dotted one and the
         // bracketed one with a string key.
         const re = /process\.env(?:\.([A-Z0-9_]+)|\[\s*["'`]([A-Z0-9_]+)["'`]\s*\])/g;
         let m;
-        while ((m = re.exec(text)) !== null) {
+        while ((m = re.exec(code)) !== null) {
           const name = m[1] || m[2];
           if (!found.has(name)) found.set(name, rel(full));
         }

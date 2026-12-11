@@ -12,7 +12,7 @@
         {
           "path": "file-preview.tsx",
           "type": "registry:component",
-          "target": "~/components/file-preview.tsx"
+          "target": "components/file-preview.tsx"
         }
       ]
     },
@@ -30,7 +30,7 @@
         {
           "path": "signed-url.ts",
           "type": "registry:lib",
-          "target": "~/lib/signed-url.ts"
+          "target": "lib/signed-url.ts"
         }
       ]
     },
@@ -43,7 +43,7 @@
         {
           "path": "upload-file.ts",
           "type": "registry:lib",
-          "target": "~/lib/upload-file.ts"
+          "target": "lib/upload-file.ts"
         }
       ]
     },
@@ -61,7 +61,7 @@
         {
           "path": "image-upload.tsx",
           "type": "registry:component",
-          "target": "~/components/image-upload.tsx"
+          "target": "components/image-upload.tsx"
         }
       ]
     },
@@ -76,7 +76,7 @@
         {
           "path": "gallery.tsx",
           "type": "registry:component",
-          "target": "~/components/gallery.tsx"
+          "target": "components/gallery.tsx"
         }
       ]
     },
@@ -96,7 +96,7 @@
         {
           "path": "csv-import.tsx",
           "type": "registry:component",
-          "target": "~/components/csv-import.tsx"
+          "target": "components/csv-import.tsx"
         }
       ]
     },
@@ -110,7 +110,7 @@
         {
           "path": "dropzone.tsx",
           "type": "registry:component",
-          "target": "~/components/dropzone.tsx"
+          "target": "components/dropzone.tsx"
         }
       ]
     },
@@ -119,11 +119,12 @@
       "type": "registry:lib",
       "title": "Storage adapter contract",
       "description": "The types and helpers every storage adapter implements, in their own file so an adapter can import them without a cycle back through `@/lib/storage`. Installed automatically with any storage provider.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nThe contract every storage adapter implements.\n\nKept in its own file so an adapter can import the types without importing\n`@/lib/storage`, which would be a cycle: storage imports the adapters.",
       "files": [
         {
           "path": "storage-types.ts",
           "type": "registry:lib",
-          "target": "~/lib/storage-types.ts"
+          "target": "lib/storage-types.ts"
         }
       ]
     },
@@ -131,17 +132,22 @@
       "name": "storage",
       "type": "registry:lib",
       "title": "put + remove + publicUrl (provider-agnostic)",
-      "description": "One upload API over the local filesystem, UploadThing, R2, S3, Cloudinary and Vercel Blob, chosen by STORAGE_PROVIDER and defaulting to local when DATA_MODE=local. Adapters are imported lazily, so you install only the SDK you use and the others never enter the bundle. The key put() returns is authoritative: UploadThing and Cloudinary mint their own.",
+      "description": "One upload API over the local filesystem, UploadThing, R2, S3, Cloudinary and Vercel Blob, chosen by STORAGE_PROVIDER and defaulting to local when DATA_MODE=local. Every adapter is a declared dependency because the switch imports all six: the import is lazy, so only the selected provider SDK is loaded at runtime, but all six modules have to exist or the project does not compile. The key put() returns is authoritative: UploadThing and Cloudinary mint their own.",
       "registryDependencies": [
         "MUKE-coder/vibekit/storage-types",
+        "MUKE-coder/vibekit/data-mode",
+        "MUKE-coder/vibekit/storage-local",
         "MUKE-coder/vibekit/storage-uploadthing",
-        "MUKE-coder/vibekit/data-mode"
+        "MUKE-coder/vibekit/storage-r2",
+        "MUKE-coder/vibekit/storage-s3",
+        "MUKE-coder/vibekit/storage-cloudinary",
+        "MUKE-coder/vibekit/storage-vercel-blob"
       ],
       "files": [
         {
           "path": "storage.ts",
           "type": "registry:lib",
-          "target": "~/lib/storage.ts"
+          "target": "lib/storage.ts"
         }
       ]
     },
@@ -156,7 +162,7 @@
         {
           "path": "storage-uploadthing.ts",
           "type": "registry:lib",
-          "target": "~/lib/storage-uploadthing.ts"
+          "target": "lib/storage-uploadthing.ts"
         }
       ]
     },
@@ -171,7 +177,7 @@
         {
           "path": "storage-r2.ts",
           "type": "registry:lib",
-          "target": "~/lib/storage-r2.ts"
+          "target": "lib/storage-r2.ts"
         }
       ]
     },
@@ -186,7 +192,7 @@
         {
           "path": "storage-s3.ts",
           "type": "registry:lib",
-          "target": "~/lib/storage-s3.ts"
+          "target": "lib/storage-s3.ts"
         }
       ]
     },
@@ -201,7 +207,7 @@
         {
           "path": "storage-cloudinary.ts",
           "type": "registry:lib",
-          "target": "~/lib/storage-cloudinary.ts"
+          "target": "lib/storage-cloudinary.ts"
         }
       ]
     },
@@ -216,7 +222,7 @@
         {
           "path": "storage-vercel-blob.ts",
           "type": "registry:lib",
-          "target": "~/lib/storage-vercel-blob.ts"
+          "target": "lib/storage-vercel-blob.ts"
         }
       ]
     },
@@ -230,7 +236,7 @@
         {
           "path": "storage-local.ts",
           "type": "registry:lib",
-          "target": "~/lib/storage-local.ts"
+          "target": "lib/storage-local.ts"
         }
       ]
     },
@@ -244,7 +250,7 @@
         {
           "path": "local-uploads-route.ts",
           "type": "registry:lib",
-          "target": "~/app/api/local-uploads/[...key]/route.ts"
+          "target": "app/api/local-uploads/[...key]/route.ts"
         }
       ]
     }

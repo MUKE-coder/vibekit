@@ -6,16 +6,17 @@
       "type": "registry:lib",
       "title": "defineSseRoute (server) + useSseChannel (client)",
       "description": "Server-Sent Events helpers. defineSseRoute returns a route handler with heartbeat ping every 15s + cleanup on client abort. useSseChannel is the client subscriber with auto-reconnect + exponential back-off + JSON-parsing.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nServer-Sent Events helpers: a lighter-weight alternative to WebSocket\nfor one-way server \u2192 client streaming (notifications, live record\nupdates, log tails). Two halves:\n\n  1. `defineSseRoute({ subscribe })`: Server: returns the route\n     handler. `subscribe` registers callbacks with your pub/sub\n     (Upstash Pub/Sub, Redis Streams, your own queue) and returns an\n     unsubscribe fn.\n\n  2. `useSseChannel(url, onMessage)`: Client: maintains a connection,\n     auto-reconnects with exponential back-off, JSON-parses events.\n\nUSAGE (server):\n\n  // app/api/events/route.ts\n  import { defineSseRoute } from \"@/lib/sse-channel\";\n  import { subscribeToUserChannel } from \"@/lib/pubsub\"; // your impl\n\n  export const GET = defineSseRoute({\n    subscribe: (send, req) => subscribeToUserChannel(req.userId, send),\n  });\n\nUSAGE (client):\n\n  useSseChannel(\"/api/events\", (event) => {\n    if (event.type === \"invoice.updated\") qc.invalidateQueries(keys.invoices);\n  });\n\nThe server helper writes the standard `event: ping` heartbeat every\n15s so proxies (Cloudflare, nginx) don't close the connection. The\nclient filters those out automatically.",
       "files": [
         {
           "path": "sse-channel.ts",
           "type": "registry:lib",
-          "target": "~/lib/sse-channel.ts"
+          "target": "lib/sse-channel.ts"
         },
         {
           "path": "use-sse-channel.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-sse-channel.ts"
+          "target": "hooks/use-sse-channel.ts"
         }
       ]
     },
@@ -29,7 +30,7 @@
         {
           "path": "use-presence.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-presence.ts"
+          "target": "hooks/use-presence.ts"
         }
       ]
     },
@@ -43,7 +44,7 @@
         {
           "path": "use-channel.ts",
           "type": "registry:hook",
-          "target": "~/hooks/use-channel.ts"
+          "target": "hooks/use-channel.ts"
         }
       ]
     },
@@ -57,7 +58,7 @@
         {
           "path": "typing-indicator.tsx",
           "type": "registry:component",
-          "target": "~/components/typing-indicator.tsx"
+          "target": "components/typing-indicator.tsx"
         }
       ]
     },
@@ -72,7 +73,7 @@
         {
           "path": "collaborative-lock.tsx",
           "type": "registry:component",
-          "target": "~/components/collaborative-lock.tsx"
+          "target": "components/collaborative-lock.tsx"
         }
       ]
     },
@@ -81,11 +82,12 @@
       "type": "registry:lib",
       "title": "defineActivityBroadcaster (parallel-sink fanout)",
       "description": "Server-side helper. `defineActivityBroadcaster({ publish, persist, notify, onError })` returns a single `broadcast(event)` you call from any mutation. Fans the event out to SSE, the database, and the notification system in parallel via Promise.allSettled: one sink failing doesn't block the others.",
+      "docs": "shadcn strips a leading comment on install, so this is the file's docblock, reproduced here because it does not survive the copy.\n\nServer-side activity broadcaster: emit one event on every mutation\nand the rest of the system fans out (in-app notify, audit log,\nrealtime channel update). Designed to be the single funnel through\nwhich every \"something happened\" passes.\n\n  // lib/activity.ts (project-side wiring)\n  import { defineActivityBroadcaster } from \"@/lib/activity-broadcast\";\n  import { recordAudit } from \"@/lib/audit\";\n  import { notify } from \"@/lib/notify\";\n\n  export const broadcast = defineActivityBroadcaster({\n    publish: async (event) => {\n      // Push to your SSE channel route so connected clients see live updates\n      await fetch(`${appUrl}/api/channel/publish`, {\n        method: \"POST\",\n        body: JSON.stringify({ channel: `org:${event.organizationId}`, event: event.type, data: event.data }),\n      });\n    },\n    persist: async (event) => {\n      await db.activity.create({ data: { ...event } });\n      await recordAudit({ organizationId: event.organizationId, actorId: event.actorId, action: event.type, resource: event.resource });\n    },\n    notify: async (event) => {\n      // Map activity types to user notifications\n      if (event.type === \"invoice.paid\" && event.data.payeeId) {\n        await notify(event.data.payeeId, \"invoice.paid\", event.data);\n      }\n    },\n  });\n\n  // From any mutation:\n  await broadcast({\n    type: \"invoice.created\",\n    organizationId: org.id,\n    actorId: user.id,\n    resource: `invoice:${invoice.id}`,\n    data: { invoiceId: invoice.id, amount: invoice.amount },\n  });\n\nThe three sinks (publish / persist / notify) run in parallel.\nErrors from any one don't block the others: activity broadcasting\nis best-effort and never blocks the mutation it follows.",
       "files": [
         {
           "path": "activity-broadcast.ts",
           "type": "registry:lib",
-          "target": "~/lib/activity-broadcast.ts"
+          "target": "lib/activity-broadcast.ts"
         }
       ]
     },
@@ -99,7 +101,7 @@
         {
           "path": "live-cursors.tsx",
           "type": "registry:component",
-          "target": "~/components/live-cursors.tsx"
+          "target": "components/live-cursors.tsx"
         }
       ]
     },
@@ -118,7 +120,7 @@
         {
           "path": "comments-thread.tsx",
           "type": "registry:component",
-          "target": "~/components/comments-thread.tsx"
+          "target": "components/comments-thread.tsx"
         }
       ]
     }

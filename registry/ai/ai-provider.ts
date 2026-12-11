@@ -1,3 +1,9 @@
+import type { LanguageModel } from "ai";
+
+import { gatewayModel } from "@/lib/ai-gateway";
+import { openRouterModel } from "@/lib/ai-openrouter";
+import { cloudflareModel } from "@/lib/ai-cloudflare";
+
 /**
  * One model accessor, three gateways behind it.
  *
@@ -28,12 +34,6 @@
  *   AI_DEFAULT_MODEL    e.g. anthropic/claude-sonnet-4.5
  *   plus the key for whichever provider you chose; see each adapter.
  */
-
-import type { LanguageModel } from "ai";
-
-import { gatewayModel } from "@/lib/ai-gateway";
-import { openRouterModel } from "@/lib/ai-openrouter";
-import { cloudflareModel } from "@/lib/ai-cloudflare";
 
 export type AiProvider = "gateway" | "openrouter" | "cloudflare";
 

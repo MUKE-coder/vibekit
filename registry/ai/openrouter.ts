@@ -1,3 +1,6 @@
+import { createOpenRouter } from "@openrouter/ai-sdk-provider";
+import type { LanguageModel } from "ai";
+
 /**
  * OpenRouter. One key, several hundred models, including ones no first-party
  * gateway carries.
@@ -8,9 +11,6 @@
  *                        public leaderboard and uses it for attribution.
  *   OPENROUTER_APP_NAME  optional, same purpose.
  */
-
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
-import type { LanguageModel } from "ai";
 
 let cached: ReturnType<typeof createOpenRouter> | null = null;
 

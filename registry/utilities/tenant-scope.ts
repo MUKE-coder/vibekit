@@ -1,3 +1,6 @@
+import { Prisma } from "./generated/prisma/client";
+import { db } from "@/lib/db";
+
 /**
  * Multi-tenant scoped Prisma client. Wrap the global `db` once per
  * request with the current org / workspace id and every subsequent
@@ -23,9 +26,6 @@
  * `auditLog` if you keep that global). Configure the `scoped` set to
  * limit which models the wrapper rewrites.
  */
-
-import { Prisma } from "./generated/prisma";
-import { db } from "@/lib/db";
 
 // `findUnique`/`findUniqueOrThrow` MUST be scoped too: the `/things/[id]` detail
 // page is exactly the cross-tenant read this wrapper exists to stop. Prisma only

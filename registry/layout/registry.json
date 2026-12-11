@@ -11,7 +11,7 @@
         {
           "path": "avatar.tsx",
           "type": "registry:component",
-          "target": "~/components/avatar.tsx"
+          "target": "components/avatar.tsx"
         }
       ]
     },
@@ -24,7 +24,7 @@
         {
           "path": "page-header.tsx",
           "type": "registry:component",
-          "target": "~/components/page-header.tsx"
+          "target": "components/page-header.tsx"
         }
       ]
     },
@@ -38,7 +38,7 @@
         {
           "path": "breadcrumbs.tsx",
           "type": "registry:component",
-          "target": "~/components/breadcrumbs.tsx"
+          "target": "components/breadcrumbs.tsx"
         }
       ]
     },
@@ -57,7 +57,7 @@
         {
           "path": "app-shell.tsx",
           "type": "registry:component",
-          "target": "~/components/app-shell.tsx"
+          "target": "components/app-shell.tsx"
         }
       ]
     },
@@ -75,7 +75,7 @@
         {
           "path": "sidebar.tsx",
           "type": "registry:component",
-          "target": "~/components/sidebar.tsx"
+          "target": "components/sidebar.tsx"
         }
       ]
     },
@@ -88,7 +88,7 @@
         {
           "path": "tab-nav.tsx",
           "type": "registry:component",
-          "target": "~/components/tab-nav.tsx"
+          "target": "components/tab-nav.tsx"
         }
       ]
     },
@@ -103,7 +103,7 @@
         {
           "path": "theme-toggle.tsx",
           "type": "registry:component",
-          "target": "~/components/theme-toggle.tsx"
+          "target": "components/theme-toggle.tsx"
         }
       ]
     },
@@ -118,7 +118,7 @@
         {
           "path": "org-switcher.tsx",
           "type": "registry:component",
-          "target": "~/components/org-switcher.tsx"
+          "target": "components/org-switcher.tsx"
         }
       ]
     }

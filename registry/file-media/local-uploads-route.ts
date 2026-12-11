@@ -1,3 +1,6 @@
+import { isLocalMode } from "@/lib/data-mode";
+import { readStored } from "@/lib/storage-local";
+
 /**
  * Serves the files `storage-local` wrote, so an uploaded image has a URL that
  * actually renders during local development.
@@ -19,9 +22,6 @@
  * GET only. The storage family writes through `put`, not through this route,
  * so there is nothing here to POST to.
  */
-
-import { isLocalMode } from "@/lib/data-mode";
-import { readStored } from "@/lib/storage-local";
 
 export async function GET(
   _request: Request,
