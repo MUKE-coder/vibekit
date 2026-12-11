@@ -14,6 +14,7 @@ important thing to know before changing anything.
 |---|---|---|
 | Root `*.md` | **The actual product**: prompts consumed by LLM agents | Nothing automatic. Read carefully. |
 | `references/` | On-demand references the CLI installs into user projects | Nothing automatic. Bundled by `cli/scripts/bundle.mjs`. |
+| `scaffold/` | Code the CLI installs into user projects, not prompts | `node --check`, then run it. Bundled by `cli/scripts/bundle.mjs`. |
 | `registry/` | 144 shadcn-installable primitives in 17 categories | `typecheck/` + `scripts/validate-registry.mjs` |
 | `web/` | Next 16 + React 19 + Tailwind v4 marketing/docs site | `pnpm build` (must stay green) |
 | `cli/` | `npx vibekit-framework init` | `npm test` in `cli/` (17 tests) |

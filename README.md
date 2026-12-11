@@ -48,6 +48,7 @@ Every vibe coder building with AI hits the same walls. VibeKit is designed to re
 | **Tech stack chaos**              | AI picks a different stack every project: jsPDF here, Drizzle there, useEffect for data        | Master prompt locks the stack: Next.js 16 + Prisma v7 + Upstash Redis + React Query + Zod + Framer Motion + @react-pdf/renderer + xlsx: always |
 | **Prisma version drift**          | AI mixes Prisma v6 and v7 patterns, breaks the build                                            | Master prompt enforces Prisma v7 patterns exactly (generator, custom output path, adapter-pg)                                             |
 | **Deployment confusion**          | App works locally, breaks in production: env vars, DNS, SSL, email spam                        | `deployment.md` + `environment-variables.md` walk through every step with checklists                                                      |
+| **Env var paralysis**             | Twelve keys to find across six dashboards, no idea which are required or where to click   | `pnpm dev` stops and walks you through it: a form, one variable per step, accounts to create first. See [`environment-variables.md`](./environment-variables.md) |
 | **Vague prompts = vague code**    | "Make it look better" produces unpredictable changes that break other things                    | `prompt-engineering.md` teaches the 5-part formula and context-loading technique                                                          |
 | **Payment setup hell**            | Stripe keys, webhooks, feature gating, billing pages: most builds never ship monetization      | `monetization-guide.md` + JB Stripe UI component handle the full flow                                                                     |
 | **Losing track of progress**      | Mid-build, no idea what's done vs. what's left                                                  | Phase tasks in `project-phases.md` are checkboxes: Claude Code checks them off as it goes                                                |
@@ -171,6 +172,7 @@ One command installs everything you'd otherwise copy by hand:
 | [`pre-deploy-review.md`](./pre-deploy-review.md) | The pre-deploy security + performance audit prompt |
 | [`pre-design-review.md`](./pre-design-review.md) | The UI/UX design audit prompt (checks the app against your style guide) |
 | [`references/`](./references) | Nine on-demand references: token efficiency, verification, the design-skill index, git workflow, the learning loop |
+| `scripts/setup-env.mjs` | The env setup form, wired to `predev` so `pnpm dev` catches a missing key |
 | Your agent's rules file | Auto-loads the framework rules every session |
 
 It detects your agent (Claude Code, Cursor, Codex, Cline, Windsurf, Gemini CLI,
@@ -239,6 +241,9 @@ vibekit/
 │   ├── design-journal.md        ← How a correction becomes a framework rule
 │   ├── framework-feedback.md    ← Filing registry gaps and bugs while you work
 │   └── registry-laws.md         ← Catching what the typecheck cannot see
+├── scaffold/                    ← Code `init` installs into your project
+│   ├── setup-env.mjs            ← The env setup form, run by `predev`
+│   └── env.example.annotated    ← The annotation format it reads
 ├── scripts/                     ← validate-registry.mjs + token-report.py
 │
 ├── registry.json                ← Root index for the GitHub registry

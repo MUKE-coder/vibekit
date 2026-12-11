@@ -1,0 +1,578 @@
+#!/usr/bin/env node
+/**
+ * Walks the user through the environment variables this project needs.
+ *
+ * Wired as "predev", so `pnpm dev` runs it first. When nothing is missing it
+ * prints one line and gets out of the way. When something is missing it serves
+ * a short form on localhost, one variable per step, and writes .env.local.
+ *
+ * Why a standalone server rather than a page in the app: a missing DATABASE_URL
+ * makes Prisma throw at import, so by the time a Next route could render the
+ * form, the thing that would render it is already broken. This runs before Next
+ * starts and needs nothing from it.
+ *
+ * Zero dependencies, for the same reason the CLI has none: it has to work on a
+ * machine where `pnpm install` has not finished.
+ *
+ * Usage:
+ *   node scripts/setup-env.mjs            fill in what is missing
+ *   node scripts/setup-env.mjs --check    report and exit 1, for CI
+ *   node scripts/setup-env.mjs --all      revisit every variable, not just missing
+ *   node scripts/setup-env.mjs --ui       serve the form even without a TTY
+ */
+
+import { createServer } from "node:http";
+import { existsSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import path from "node:path";
+
+const CWD = process.cwd();
+const EXAMPLE = path.join(CWD, ".env.example");
+const LOCAL = path.join(CWD, ".env.local");
+const ARGS = new Set(process.argv.slice(2));
+const CHECK_ONLY = ARGS.has("--check");
+const REVISIT_ALL = ARGS.has("--all");
+const FORCE_UI = ARGS.has("--ui");
+
+// A CI runner has no browser and nobody to type into it. --ui overrides the
+// guess, for a terminal that is not a TTY but does have somebody in front of it.
+const NON_INTERACTIVE =
+  CHECK_ONLY ||
+  (!FORCE_UI && (!!process.env.CI || !!process.env.VERCEL || !process.stdout.isTTY));
+
+const c = process.env.NO_COLOR
+  ? { b: (s) => s, dim: (s) => s, red: (s) => s, green: (s) => s, cyan: (s) => s }
+  : {
+      b: (s) => `\x1b[1m${s}\x1b[0m`,
+      dim: (s) => `\x1b[2m${s}\x1b[0m`,
+      red: (s) => `\x1b[31m${s}\x1b[0m`,
+      green: (s) => `\x1b[32m${s}\x1b[0m`,
+      cyan: (s) => `\x1b[36m${s}\x1b[0m`,
+    };
+
+/* ------------------------------------------------------------------ parsing */
+
+/**
+ * Reads .env.example into a spec, one entry per variable, carrying the comment
+ * block directly above it. See scaffold/env.example.annotated for the
+ * convention; anything that does not follow it still parses, just with less to
+ * show the user.
+ */
+function parseExample(text) {
+  const vars = [];
+  let block = [];
+
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trimEnd();
+
+    if (line.startsWith("#")) {
+      block.push(line.replace(/^#\s?/, ""));
+      continue;
+    }
+    if (line.trim() === "") {
+      block = []; // a blank line ends a block, so a file header is not inherited
+      continue;
+    }
+
+    const m = line.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*)$/);
+    if (!m) {
+      block = [];
+      continue;
+    }
+
+    const [, name, rawValue] = m;
+    const spec = {
+      name,
+      example: unquote(rawValue),
+      title: "",
+      account: "",
+      accountName: "",
+      steps: [],
+      required: true,
+      secret: false,
+      match: null,
+    };
+
+    let mode = null;
+    for (const cl of block) {
+      const low = cl.toLowerCase();
+      if (low.startsWith("account:")) {
+        spec.account = cl.slice(8).trim();
+        mode = null;
+      } else if (low.startsWith("steps:")) {
+        spec.steps.push(cl.slice(6).trim());
+        mode = "steps";
+      } else if (low.startsWith("match:")) {
+        spec.match = cl.slice(6).trim();
+        mode = null;
+      } else if (low === "optional") {
+        spec.required = false;
+        mode = null;
+      } else if (low === "secret") {
+        spec.secret = true;
+        mode = null;
+      } else if (mode === "steps" && /^\s/.test(cl)) {
+        spec.steps.push(cl.trim()); // an indented comment line continues steps
+      } else if (!spec.title) {
+        spec.title = cl.trim();
+        mode = null;
+      }
+    }
+
+    // "Neon: serverless Postgres" gives the account a name for step 0.
+    spec.accountName = spec.title.includes(":")
+      ? spec.title.split(":")[0].trim()
+      : spec.title || name;
+
+    vars.push(spec);
+    block = [];
+  }
+  return vars;
+}
+
+function unquote(v) {
+  const t = v.trim();
+  if (t.length > 1 && ((t[0] === '"' && t.endsWith('"')) || (t[0] === "'" && t.endsWith("'")))) {
+    return t.slice(1, -1);
+  }
+  return t;
+}
+
+/** Parses a .env file into a plain object. Last assignment wins, as dotenv does. */
+function parseEnvFile(file) {
+  const out = {};
+  if (!existsSync(file)) return out;
+  for (const raw of readFileSync(file, "utf8").split(/\r?\n/)) {
+    if (!raw.trim() || raw.trim().startsWith("#")) continue;
+    const m = raw.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*)$/);
+    if (m) out[m[1]] = unquote(m[2]);
+  }
+  return out;
+}
+
+/**
+ * True when a value is absent, or present but obviously still the placeholder.
+ * Deliberately conservative: a real value that merely looks odd is left alone,
+ * because re-asking for something already set is worse than not asking.
+ */
+function isUnset(value, spec) {
+  if (value === undefined || value === null || value.trim() === "") return true;
+  const v = value.trim();
+  if (spec.example && v === spec.example.trim() && looksLikePlaceholder(spec.example)) return true;
+  return looksLikePlaceholder(v);
+}
+
+function looksLikePlaceholder(v) {
+  const s = v.trim().toLowerCase();
+  if (!s) return true;
+  return (
+    s.includes("your-") ||
+    s.includes("your_") ||
+    s.includes("changeme") ||
+    s.includes("replace-me") ||
+    s === "xxx" ||
+    s.startsWith("xxxx") ||
+    s.includes("<") ||
+    s.includes("...") ||
+    s.endsWith("_here")
+  );
+}
+
+/* ------------------------------------------------- writing back to .env.local */
+
+/**
+ * Writes the answers into .env.local, replacing the line for a variable it
+ * already has and appending the rest. Never reorders or drops a line it does
+ * not recognise, because the file is the user's and may hold more than this.
+ */
+function writeLocal(answers) {
+  let lines = existsSync(LOCAL) ? readFileSync(LOCAL, "utf8").split(/\r?\n/) : [];
+
+  if (!existsSync(LOCAL) && existsSync(EXAMPLE)) {
+    copyFileSync(EXAMPLE, LOCAL); // keeps the comments, so the file stays readable
+    lines = readFileSync(LOCAL, "utf8").split(/\r?\n/);
+  }
+
+  for (const [name, value] of Object.entries(answers)) {
+    const quoted = /[\s#"']/.test(value) ? JSON.stringify(value) : value;
+    const idx = lines.findIndex((l) =>
+      new RegExp(`^\\s*(?:export\\s+)?${name}\\s*=`).test(l),
+    );
+    if (idx >= 0) lines[idx] = `${name}=${quoted}`;
+    else lines.push(`${name}=${quoted}`);
+  }
+
+  if (lines.length && lines[lines.length - 1] !== "") lines.push("");
+  writeFileSync(LOCAL, lines.join("\n"), "utf8");
+}
+
+/* ------------------------------------------------------------------- the UI */
+
+const PAGE = (steps, accounts, projectName) => `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment setup</title>
+<style>
+  :root{
+    --bg:#0b0b0c; --panel:#141416; --panel-2:#1b1b1f; --border:#2a2a30;
+    --border-strong:#3a3a42; --text:#f4f4f5; --text-2:#a6a6ad; --text-3:#72727a;
+    --accent:#6366f1; --accent-fg:#fff; --ok:#22c55e; --bad:#f87171; --radius:10px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#faf9f8; --panel:#fff; --panel-2:#f4f4f5; --border:#e4e4e7;
+      --border-strong:#c8c8cf; --text:#18181b; --text-2:#52525b; --text-3:#8a8a93; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    display:flex;align-items:flex-start;justify-content:center;padding:48px 20px}
+  .wrap{width:100%;max-width:620px}
+  .eyebrow{font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+  h1{font-size:26px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--text-2);margin:0 0 28px}
+  .bar{display:flex;gap:5px;margin-bottom:28px}
+  .bar i{height:3px;flex:1;background:var(--border);border-radius:2px;transition:background .18s}
+  .bar i.done{background:var(--accent)}
+  .card{background:var(--panel);border:1px solid var(--border);
+    border-radius:var(--radius);padding:26px}
+  .card h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
+  .vname{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--accent);letter-spacing:.04em}
+  .desc{color:var(--text-2);margin:12px 0 0}
+  .steps{margin:18px 0 0;padding:16px 18px;background:var(--panel-2);
+    border:1px solid var(--border);border-radius:8px;color:var(--text-2);font-size:14px}
+  .steps code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+    background:var(--bg);border:1px solid var(--border);border-radius:5px;
+    padding:1px 5px;color:var(--text);word-break:break-all}
+  label{display:block;margin:22px 0 7px;font-weight:500;font-size:13px}
+  input[type=text],input[type=password]{width:100%;padding:11px 13px;font:14px/1.4
+    ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text);
+    background:var(--bg);border:1px solid var(--border-strong);border-radius:8px}
+  input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .err{color:var(--bad);font-size:13px;margin-top:8px;display:none}
+  .err.show{display:block}
+  .row{display:flex;gap:10px;align-items:center;margin-top:26px}
+  button{font:500 14px/1 inherit;padding:11px 20px;border-radius:999px;cursor:pointer;
+    border:1px solid transparent;transition:filter .15s,background .15s}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .primary{background:var(--accent);color:var(--accent-fg)}
+  .primary:hover{filter:brightness(1.1)}
+  .ghost{background:transparent;color:var(--text-2);border-color:var(--border-strong)}
+  .ghost:hover{background:var(--panel-2);color:var(--text)}
+  .spacer{flex:1}
+  a{color:var(--accent)}
+  ul.accts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+  ul.accts li{border:1px solid var(--border);border-radius:8px;padding:14px 16px;
+    background:var(--panel-2)}
+  ul.accts b{display:block;font-size:14px}
+  ul.accts span{color:var(--text-3);font-size:13px}
+  .provides{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--text-3);margin-top:6px;display:block}
+  .done-ico{font-size:34px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+  <div class="eyebrow">${projectName} setup</div>
+  <h1 id="h">Environment variables</h1>
+  <p class="sub" id="sub">This takes a few minutes and you only do it once.</p>
+  <div class="bar" id="bar"></div>
+  <div class="card" id="card"></div>
+</div>
+<script>
+  const STEPS = ${JSON.stringify(steps)};
+  const ACCOUNTS = ${JSON.stringify(accounts)};
+  const answers = {};
+  let i = 0;                       // 0 is the accounts step
+  const total = STEPS.length + 2;  // accounts, the variables, then review
+
+  const el = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+  // Renders \`a code span\` and bare URLs inside an instruction line.
+  function fmt(s) {
+    return esc(s)
+      .replace(/\`([^\`]+)\`/g, "<code>$1</code>")
+      .replace(/(https?:\\/\\/[^\\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  }
+
+  function bar() {
+    el("bar").innerHTML = Array.from({ length: total },
+      (_, n) => '<i class="' + (n <= i ? "done" : "") + '"></i>').join("");
+  }
+
+  function renderAccounts() {
+    el("h").textContent = "First, the accounts you need";
+    el("sub").textContent = ACCOUNTS.length
+      ? "Create these before you start, then come back. Each one gives you values the next steps ask for."
+      : "No external accounts are needed for this project.";
+    el("card").innerHTML =
+      '<h2>' + ACCOUNTS.length + ' account' + (ACCOUNTS.length === 1 ? '' : 's') + '</h2>' +
+      '<p class="desc">Open each in a new tab and sign up. You do not need to configure anything yet.</p>' +
+      '<ul class="accts">' + ACCOUNTS.map((a) =>
+        '<li><b>' + esc(a.name) + '</b>' +
+        (a.url ? '<span><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.url) + '</a></span>' : '') +
+        '<span class="provides">' + a.vars.map(esc).join("  ") + '</span></li>').join("") +
+      '</ul>' +
+      '<div class="row"><div class="spacer"></div>' +
+      '<button class="primary" id="next">I have these, continue</button></div>';
+    el("next").onclick = () => { i = 1; render(); };
+  }
+
+  function renderVar() {
+    const s = STEPS[i - 1];
+    el("h").textContent = "Step " + i + " of " + STEPS.length;
+    el("sub").textContent = s.required ? "Required." : "Optional: leave it blank to skip.";
+    el("card").innerHTML =
+      '<span class="vname">' + esc(s.name) + '</span>' +
+      '<h2 style="margin-top:8px">' + esc(s.title || s.name) + '</h2>' +
+      (s.account ? '<p class="desc">From <a href="' + esc(s.account) +
+        '" target="_blank" rel="noopener">' + esc(s.account) + '</a></p>' : '') +
+      (s.steps.length ? '<div class="steps">' + s.steps.map(fmt).join("<br>") + '</div>' : '') +
+      '<label for="v">' + esc(s.name) + '</label>' +
+      '<input id="v" type="' + (s.secret ? "password" : "text") +
+        '" autocomplete="off" spellcheck="false" value="' +
+        esc(answers[s.name] !== undefined ? answers[s.name] : (s.suggest || "")) + '">' +
+      '<p class="err" id="err"></p>' +
+      '<div class="row">' +
+      '<button class="ghost" id="back">Back</button><div class="spacer"></div>' +
+      (s.required ? '' : '<button class="ghost" id="skip">Skip</button>') +
+      '<button class="primary" id="next">Continue</button></div>';
+
+    const input = el("v");
+    input.focus();
+    const go = () => {
+      const v = input.value.trim();
+      if (!v && s.required) return bad("This one is required.");
+      if (v && s.match) {
+        let re; try { re = new RegExp(s.match); } catch (e) { re = null; }
+        if (re && !re.test(v)) return bad("That does not look right. Expected to match " + s.match);
+      }
+      if (v) answers[s.name] = v; else delete answers[s.name];
+      i++; render();
+    };
+    const bad = (m) => { const e = el("err"); e.textContent = m; e.classList.add("show"); input.focus(); };
+    el("next").onclick = go;
+    input.onkeydown = (ev) => { if (ev.key === "Enter") go(); };
+    el("back").onclick = () => { i--; render(); };
+    if (el("skip")) el("skip").onclick = () => { delete answers[s.name]; i++; render(); };
+  }
+
+  function renderReview() {
+    el("h").textContent = "Review";
+    el("sub").textContent = "These go into .env.local. Nothing is sent anywhere.";
+    const rows = STEPS.map((s) => {
+      const v = answers[s.name];
+      const shown = v === undefined ? "<em>skipped</em>"
+        : s.secret ? "&bull;".repeat(Math.min(v.length, 24))
+        : esc(v.length > 46 ? v.slice(0, 46) + "..." : v);
+      return '<li><b>' + esc(s.name) + '</b><span>' + shown + '</span></li>';
+    }).join("");
+    el("card").innerHTML = '<h2>' + Object.keys(answers).length + ' value' +
+      (Object.keys(answers).length === 1 ? '' : 's') + ' to write</h2>' +
+      '<ul class="accts">' + rows + '</ul>' +
+      '<div class="row"><button class="ghost" id="back">Back</button><div class="spacer"></div>' +
+      '<button class="primary" id="save">Write .env.local</button></div>';
+    el("back").onclick = () => { i--; render(); };
+    el("save").onclick = async () => {
+      el("save").textContent = "Writing...";
+      el("save").disabled = true;
+      try {
+        const r = await fetch("/save", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(answers),
+        });
+        if (!r.ok) throw new Error(await r.text());
+        i++; render();
+      } catch (e) {
+        el("save").disabled = false;
+        el("save").textContent = "Write .env.local";
+        alert("Could not write the file: " + e.message);
+      }
+    };
+  }
+
+  function renderDone() {
+    el("h").textContent = "Saved";
+    el("sub").textContent = "";
+    el("card").innerHTML = '<div class="done-ico">\\u2713</div>' +
+      '<h2 style="margin-top:10px">.env.local is written</h2>' +
+      '<p class="desc">You can close this tab. The dev server is starting in your terminal.</p>';
+    bar();
+  }
+
+  function render() {
+    bar();
+    if (i === 0) return renderAccounts();
+    if (i <= STEPS.length) return renderVar();
+    if (i === STEPS.length + 1) return renderReview();
+    return renderDone();
+  }
+  render();
+</script></body></html>`;
+
+/* ------------------------------------------------------------------ the flow */
+
+function openBrowser(url) {
+  const cmd =
+    process.platform === "win32" ? ["cmd", ["/c", "start", "", url]]
+    : process.platform === "darwin" ? ["open", [url]]
+    : ["xdg-open", [url]];
+  try {
+    spawn(cmd[0], cmd[1], { stdio: "ignore", detached: true }).unref();
+  } catch {
+    // Opening a browser is a convenience. The URL is printed either way.
+  }
+}
+
+function projectName() {
+  try {
+    return JSON.parse(readFileSync(path.join(CWD, "package.json"), "utf8")).name || "This project";
+  } catch {
+    return "This project";
+  }
+}
+
+async function main() {
+  if (!existsSync(EXAMPLE)) {
+    // Not a failure: a project may genuinely need no environment at all.
+    console.log(c.dim("  env: no .env.example, nothing to check."));
+    return 0;
+  }
+
+  const spec = parseExample(readFileSync(EXAMPLE, "utf8"));
+  const current = { ...parseEnvFile(path.join(CWD, ".env")), ...parseEnvFile(LOCAL) };
+
+  const missing = spec.filter((s) => {
+    const value = process.env[s.name] ?? current[s.name];
+    return REVISIT_ALL || isUnset(value, s);
+  });
+  const missingRequired = missing.filter((s) => s.required);
+
+  if (missing.length === 0) {
+    console.log(c.dim(`  env: ${spec.length} variables checked, all set.`));
+    return 0;
+  }
+
+  console.log();
+  console.log(`  ${c.b("Environment setup needed")}`);
+  for (const s of missingRequired) console.log(`    ${c.red("x")} ${s.name} ${c.dim(s.title)}`);
+  for (const s of missing.filter((s) => !s.required)) {
+    console.log(`    ${c.dim("-")} ${s.name} ${c.dim("(optional) " + s.title)}`);
+  }
+  console.log();
+
+  // Optional variables alone never block the dev server and never open the
+  // form. Nagging on every `pnpm dev` about a Stripe key the project does not
+  // use yet is worse than the problem this script exists to solve. `--all`
+  // is how you go back and fill them in deliberately.
+  if (missingRequired.length === 0 && !REVISIT_ALL) {
+    console.log(
+      c.dim(`  Optional and unset: ${missing.map((s) => s.name).join(", ")}.`),
+    );
+    console.log(c.dim("  Run `node scripts/setup-env.mjs --all` to fill them in."));
+    console.log();
+    return 0;
+  }
+
+  if (NON_INTERACTIVE) {
+    console.log(`  Set them in ${c.cyan(".env.local")}, or run ${c.cyan("node scripts/setup-env.mjs")}`);
+    console.log(`  on a machine with a browser to be walked through it.`);
+    console.log();
+    return 1;
+  }
+
+  // One account entry per service, so the first step is a single to-do list.
+  for (const s of missing) {
+    // A non-placeholder example value is a real default (BETTER_AUTH_URL), so
+    // offer it rather than making the user retype what the file already knows.
+    s.suggest = s.example && !looksLikePlaceholder(s.example) ? s.example : "";
+  }
+
+  const accounts = [];
+  for (const s of missing) {
+    if (!s.account) continue;
+    const found = accounts.find((a) => a.url === s.account);
+    if (found) found.vars.push(s.name);
+    else accounts.push({ name: s.accountName, url: s.account, vars: [s.name] });
+  }
+
+  const html = PAGE(missing, accounts, projectName());
+
+  return await new Promise((resolve) => {
+    let saved = false;
+    const server = createServer((req, res) => {
+      if (req.method === "GET" && (req.url === "/" || req.url.startsWith("/?"))) {
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+        return res.end(html);
+      }
+      if (req.method === "POST" && req.url === "/save") {
+        let body = "";
+        req.on("data", (d) => {
+          body += d;
+          if (body.length > 1e6) req.destroy(); // nothing legitimate is this big
+        });
+        req.on("end", () => {
+          try {
+            const answers = JSON.parse(body || "{}");
+            const allowed = new Set(spec.map((s) => s.name));
+            const clean = {};
+            for (const [k, v] of Object.entries(answers)) {
+              // Only ever write variables .env.example declared.
+              if (allowed.has(k) && typeof v === "string" && v.trim()) clean[k] = v.trim();
+            }
+            writeLocal(clean);
+            saved = true;
+            res.writeHead(200, { "Content-Type": "application/json" });
+            res.end(JSON.stringify({ ok: true, written: Object.keys(clean).length }));
+
+            const stillMissing = missingRequired.filter((s) => !clean[s.name]);
+            setTimeout(() => {
+              server.close();
+              console.log(`  ${c.green("Saved")} ${Object.keys(clean).length} value(s) to .env.local`);
+              if (stillMissing.length) {
+                console.log(`  ${c.red("Still unset:")} ${stillMissing.map((s) => s.name).join(", ")}`);
+                console.log();
+                return resolve(1);
+              }
+              console.log();
+              resolve(0);
+            }, 300);
+          } catch (err) {
+            res.writeHead(500, { "Content-Type": "text/plain" });
+            res.end(String(err && err.message ? err.message : err));
+          }
+        });
+        return;
+      }
+      res.writeHead(404).end();
+    });
+
+    // Loopback only: this form holds secrets and must not be reachable off-box.
+    server.listen(0, "127.0.0.1", () => {
+      const url = `http://127.0.0.1:${server.address().port}`;
+      console.log(`  Opening ${c.cyan(url)}`);
+      console.log(c.dim("  Leave this running. It closes itself when you save."));
+      console.log();
+      openBrowser(url);
+    });
+
+    process.on("SIGINT", () => {
+      server.close();
+      if (!saved) {
+        console.log();
+        console.log(`  ${c.red("Cancelled.")} Nothing was written.`);
+        console.log(`  Run ${c.cyan("pnpm dev")} again when you are ready.`);
+        console.log();
+      }
+      resolve(saved ? 0 : 1);
+    });
+  });
+}
+
+main()
+  .then((code) => process.exit(code))
+  .catch((err) => {
+    console.error(`  env setup failed: ${err && err.stack ? err.stack : err}`);
+    process.exit(1);
+  });

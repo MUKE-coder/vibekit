@@ -37,6 +37,27 @@ export const REFERENCE_FILES = [
   { name: "references/registry-laws.md", purpose: "Catching what the typecheck cannot see" },
 ];
 
+/**
+ * Code the CLI installs into the project, as opposed to prompts the agent
+ * reads. `from` is the bundled name, `to` is where it lands.
+ *
+ * setup-env.mjs runs as the project's `predev`, so a missing environment
+ * variable stops `pnpm dev` with a form rather than with a stack trace from
+ * whichever library happened to read the variable first.
+ */
+export const SCAFFOLD_FILES = [
+  {
+    from: "scaffold/setup-env.mjs",
+    to: "scripts/setup-env.mjs",
+    purpose: "Walks the user through missing env vars on `pnpm dev`",
+  },
+  {
+    from: "scaffold/env.example.annotated",
+    to: "references/env.example.annotated",
+    purpose: "The annotated .env.example the setup form reads",
+  },
+];
+
 /** Expands a leading `~` to the user's home directory. */
 export function expandHome(p) {
   if (p === "~") return homedir();

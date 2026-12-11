@@ -4,6 +4,99 @@
 
 ---
 
+## You do not have to do this by hand
+
+This guide is the reference. The fast path is that **the app asks you.**
+
+A VibeKit project wires an env check into its dev script, so the first time you
+run the dev server with something missing, it stops and walks you through it:
+
+```bash
+pnpm dev
+```
+
+```
+  Environment setup needed
+    x DATABASE_URL            Neon: serverless Postgres, the project's database
+    x BETTER_AUTH_SECRET      Better Auth: signs and encrypts session cookies
+    - RESEND_API_KEY          (optional) Resend: transactional email
+
+  Opening http://127.0.0.1:52605
+```
+
+That opens a short form in your browser:
+
+1. **First, the accounts you need.** One entry per service, with the signup
+   link and which variables it gives you. Create them all before you type
+   anything, so you are not bouncing between tabs mid-form.
+2. **Then one variable per step**, with the exact clicks to get its value, the
+   command to generate it where it is self-issued, and a check that rejects a
+   value that cannot be right. A secret is masked. An optional one can be
+   skipped.
+3. **A review**, then it writes `.env.local` and the dev server starts.
+
+The form runs on `127.0.0.1` only, so it is not reachable from anywhere else on
+the network, and it writes nothing except the variables your `.env.example`
+declares. Nothing is sent anywhere.
+
+**Once everything is set it stays out of the way**, printing one line:
+
+```
+  env: 8 variables checked, all set.
+```
+
+It never blocks the dev server over an optional variable, and never asks twice
+about one you skipped. To go back and fill those in deliberately:
+
+```bash
+node scripts/setup-env.mjs --all
+```
+
+In CI, where there is no browser and nobody to type, it prints what is missing
+and exits 1 instead of waiting:
+
+```bash
+node scripts/setup-env.mjs --check
+```
+
+### If it is not there
+
+`scripts/setup-env.mjs` is installed by `npx vibekit-framework init`. If your
+project predates it, re-run `init`: it never overwrites files you have edited.
+
+### Where the instructions come from
+
+The form has nothing hardcoded in it. Every title, link and instruction is read
+from the comments in your own `.env.example`, which means the project's
+environment is documented in exactly one place:
+
+```ini
+# Neon: serverless Postgres, the project's database
+# account: https://neon.tech
+# steps: Sign up, create a project, then open the Connect dialog and copy the
+#   pooled connection string. It begins with postgres://
+# secret
+# match: ^postgres(ql)?://
+DATABASE_URL=
+```
+
+| Annotation | What it does |
+|---|---|
+| First comment line | The step's title. `Service: what it is for`, because the text before the colon names the account in step 1 |
+| `account:` | The signup URL. Variables sharing a URL become one account to create |
+| `steps:` | How to get it, continued on indented comment lines. Backtick any command |
+| `optional` | The dev server starts without it. Omit the line and it is required |
+| `secret` | Masks the input |
+| `match:` | A regex that rejects a value that cannot be right |
+
+`references/env.example.annotated` is the full worked example, with entries for
+Neon, Better Auth, Upstash Redis, Resend and Stripe you can copy from.
+
+Add a variable to `.env.example` with these comments and the setup form picks it
+up with no other change.
+
+---
+
 ## What Are Environment Variables?
 
 Environment variables are private configuration values that your app reads at runtime. They are never stored in your code: they live in a `.env` file locally and in your deployment platform (Vercel) in production.

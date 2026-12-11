@@ -146,8 +146,39 @@ ENV FILE RULES
 
 In Phase 1, create TWO files at the project root:
 
-1. .env.example: committed to git, contains every env var with placeholder values and a one-line comment describing what each is.
+1. .env.example: committed to git, contains every env var, ANNOTATED in the format below. This file is the single source of truth for the project's environment: `scripts/setup-env.mjs` reads it to build the setup form, so a variable with no annotations gets a form step with no instructions.
 2. .env.local: gitignored, contains the same keys with empty values (or dev values where obvious, like BETTER_AUTH_URL="http://localhost:3000").
+
+ANNOTATE EVERY VARIABLE. The comments are not decoration, they are the instructions the user is shown when a variable is missing:
+
+```ini
+# Neon: serverless Postgres, the project's database
+# account: https://neon.tech
+# steps: Sign up, create a project, then open the Connect dialog and copy the
+#   pooled connection string. It begins with postgres://
+# secret
+# match: ^postgres(ql)?://
+DATABASE_URL=
+```
+
+- The first comment line is the title. Write it as `Service: what it is for`, because the text before the colon names the account in the form's first step.
+- `account:` is the signup URL. Variables sharing one URL are grouped into a single account to create.
+- `steps:` is how to get the value, continued on INDENTED comment lines. Say where to click. Backtick any command.
+- `optional` means the dev server starts without it. Omit the line and the variable is required.
+- `secret` masks the input.
+- `match:` is a regex that rejects a value that cannot be right.
+- Group variables from the same service together.
+
+ALSO IN PHASE 1, wire the env check into the dev script, so a missing variable stops `pnpm dev` with a form instead of a stack trace from whichever library read the variable first:
+
+```json
+"scripts": {
+  "predev": "node scripts/setup-env.mjs",
+  "dev": "next dev"
+}
+```
+
+`scripts/setup-env.mjs` is installed by `npx vibekit-framework init`. If it is absent, say so and do not write a replacement from scratch: tell the user to run `init`. When everything is set it prints one line and gets out of the way; when something is missing it serves a short form on localhost, one variable per step, and writes `.env.local`. It never nags about an optional variable.
 
 Include EVERY env var required by the project's integrations. Read project-description.md → "Integrations" section and jb-components.md → "Environment variables" for each installed component. Minimum:
 

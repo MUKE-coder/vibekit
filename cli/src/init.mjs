@@ -1,11 +1,58 @@
 import { existsSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { AGENTS, AGENT_KEYS, detectAgent } from "./agents.mjs";
-import { FRAMEWORK_FILES, REFERENCE_FILES, displayPath, readTemplate, writeFileSafe } from "./files.mjs";
+import { FRAMEWORK_FILES, REFERENCE_FILES, SCAFFOLD_FILES, displayPath, readTemplate, writeFileSafe } from "./files.mjs";
 import { installPlaywrightMcp } from "./mcp.mjs";
 import { installUiUxSkill, UIUX_MANUAL_CMD } from "./skills.mjs";
 import { bold, confirm, cyan, dim, fail, green, log, ok, select, skip, step, warn, isInteractive } from "./ui.mjs";
+
+/**
+* Adds `"predev": "node scripts/setup-env.mjs"` to the project's package.json,
+ * so a missing environment variable is caught by `pnpm dev` itself.
+ *
+ * Only when package.json exists: `init` is often run before the Next app is
+ * scaffolded, and writing one here would fight create-next-app. When it is
+ * absent, master_prompt.md tells the agent to add the hook in Phase 1, which is
+ * the other half of this.
+ *
+ * Never clobbers an existing predev: chaining somebody else's hook is their
+ * decision, so this reports it and leaves it.
+ */
+async function wirePredev(cwd) {
+  const pkgPath = path.join(cwd, "package.json");
+  if (!existsSync(pkgPath)) {
+    skip("package.json not here yet: the agent adds the predev hook in Phase 1");
+    return;
+  }
+
+  let pkg;
+  try {
+    pkg = JSON.parse(await readFile(pkgPath, "utf8"));
+  } catch {
+    warn("package.json could not be parsed, leaving it alone");
+    return;
+  }
+
+  const HOOK = "node scripts/setup-env.mjs";
+  pkg.scripts ??= {};
+
+  if (pkg.scripts.predev === HOOK) {
+    skip("predev already wired");
+    return;
+  }
+  if (pkg.scripts.predev) {
+    warn(`predev is already "${pkg.scripts.predev}", leaving it alone`);
+    log(dim(`     Add this yourself to enable the env form: ${HOOK}`));
+    return;
+  }
+
+  pkg.scripts.predev = HOOK;
+  // Two spaces and a trailing newline: what npm itself writes.
+  await writeFile(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
+  ok("package.json: predev runs the env check before dev");
+}
 
 /**
  * `vibekit init`: replaces quickstart step 5.
@@ -119,7 +166,24 @@ export async function init(options) {
     }
   }
 
-  // ── 3. Agent rules ──────────────────────────────────────────────────────
+  // ── 3. Project scaffolding ──────────────────────────────────
+  log();
+  step(`Env setup ${dim("\u2192 scripts/")}`);
+  for (const { from, to, purpose } of SCAFFOLD_FILES) {
+    const content = await readTemplate(from);
+    const result = await writeFileSafe(path.join(cwd, to), content, { force: options.force });
+
+    results[result]++;
+    if (result === "written") ok(`${to}${dim(`: ${purpose}`)}`);
+    else if (result === "identical") skip(`${to}: already up to date`);
+    else {
+      skip(`${to}: exists, left alone`);
+      skippedPaths.push(to);
+    }
+  }
+  await wirePredev(cwd);
+
+  // ── 4. Agent rules ──────────────────────────────────────────────────────
   log();
   step(`Agent rules`);
 
@@ -150,7 +214,7 @@ export async function init(options) {
     }
   }
 
-  // ── 4. Playwright MCP ───────────────────────────────────────────────────
+  // ── 5. Playwright MCP ───────────────────────────────────────────────────
   // Gives the agent a real browser to verify its own UI work. Pure file I/O: 
   // writes/merges the project MCP config without touching any other server.
   if (options.mcp !== false) {
@@ -170,7 +234,7 @@ export async function init(options) {
     log(dim(`     Restart your agent, then it can drive a browser via @playwright/mcp.`));
   }
 
-  // ── 5. ui-ux-pro-max skill (Claude Code) ────────────────────────────────
+  // ── 6. ui-ux-pro-max skill (Claude Code) ────────────────────────────────
   // A Claude Code skill (a git repo), so the install is a clone: the one step
   // that needs the network. Best-effort and non-fatal: skipped in CI unless
   // forced, and a failure just prints the manual command.

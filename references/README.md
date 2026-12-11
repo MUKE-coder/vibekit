@@ -21,6 +21,7 @@ Read the one you need, in full, and come back.
 | `design-journal.md` | When the user overrules you, gives a reference, or states a rule. How a correction on one project becomes a framework rule instead of being made again |
 | `framework-feedback.md` | When you hand-write something the registry should have given you, or hit a bug in the framework itself. File it while you are there |
 | `registry-laws.md` | Changing a registry primitive. The typecheck cannot see runtime behaviour; this is how you catch what it misses |
+| `env.example.annotated` | Writing the project's `.env.example`. The annotation format `scripts/setup-env.mjs` reads to build the setup form, with worked entries for Neon, Better Auth, Upstash, Resend and Stripe |
 
 ## Two rules about this folder
 
