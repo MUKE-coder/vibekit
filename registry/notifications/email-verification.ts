@@ -1,5 +1,5 @@
 /**
- * Email-verification flow — `sendEmailVerification(userId)` + `verifyEmailToken(token)`.
+ * Email-verification flow: `sendEmailVerification(userId)` + `verifyEmailToken(token)`.
  * Issues a single-use, hashed, TTL'd token row and emails the user a
  * confirmation link. The verify side checks expiry, marks the user as
  * verified, and deletes the token.
@@ -96,7 +96,7 @@ export async function verifyEmailToken(rawToken: string): Promise<VerifyResult> 
   return { ok: true, userId: row.userId };
 }
 
-/** Optional cleanup — call from a daily QStash cron. */
+/** Optional cleanup: call from a daily QStash cron. */
 export async function pruneExpiredEmailTokens(): Promise<number> {
   const result = await db.emailVerificationToken.deleteMany({
     where: { expiresAt: { lt: new Date() } },

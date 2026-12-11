@@ -2,7 +2,7 @@
  * Stale-while-revalidate cache layer on top of Upstash Redis. Reads
  * return immediately even when the cached value is stale, and a
  * background refresh fills it in. Combines the "fast first-byte" of
- * `cacheGet` with self-healing freshness — perfect for dashboard
+ * `cacheGet` with self-healing freshness: perfect for dashboard
  * aggregates, expensive Prisma queries, and slow third-party APIs.
  *
  *   import { withSwrCache } from "@/lib/use-swr-cache";
@@ -35,9 +35,9 @@ interface Entry<T> {
 }
 
 interface SwrOptions {
-  /** Seconds the value is considered fresh — served without refresh. */
+  /** Seconds the value is considered fresh: served without refresh. */
   fresh: number;
-  /** Seconds before the entry is fully expired — drops out of Redis. */
+  /** Seconds before the entry is fully expired: drops out of Redis. */
   stale: number;
 }
 
@@ -60,7 +60,7 @@ export async function withSwrCache<T>(
     // rejection here. `revalidate` rethrows (so awaited callers can handle
     // it), and an unhandled rejection crashes the process on Node 18+
     // (`--unhandled-rejections=throw` is the default). One failed background
-    // refresh must never take the server down — it's already been logged.
+    // refresh must never take the server down: it's already been logged.
     void revalidate(key, loader, stale).catch(() => {});
     return cached.value;
   }

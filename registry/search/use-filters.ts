@@ -5,7 +5,7 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 /**
  * URL-synced filter state manager with a typed schema. Complementary to
- * `useTableState` — that hook owns page/sort/q + an open-ended filters
+ * `useTableState`: that hook owns page/sort/q + an open-ended filters
  * bag; `useFilters` is the higher-level helper for richer filter inputs
  * (multi-select, date range, number range, boolean) backed by a single
  * source of truth on the URL.
@@ -59,7 +59,7 @@ type ValueOf<S extends FilterSpec> = S extends MultiSpec
 type FilterState<Schema extends FilterSchema> = { [K in keyof Schema]: ValueOf<Schema[K]> };
 
 /**
- * The union of every value a filter can hold — `ValueOf` distributes over the
+ * The union of every value a filter can hold: `ValueOf` distributes over the
  * `FilterSpec` union. Used as the accumulator's value type while decoding: the
  * decode loop walks `Object.entries(schema)`, which erases the key→kind
  * correlation, so per-key precision is impossible *inside* the loop. Typing the

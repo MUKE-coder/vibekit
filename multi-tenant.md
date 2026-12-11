@@ -1,4 +1,4 @@
-# Multi-Tenant Orgs & RBAC — VibeKit Reference
+# Multi-Tenant Orgs & RBAC: VibeKit Reference
 
 > The patterns every B2B SaaS needs but everyone re-invents: organizations, memberships, role-based access control, scoped query helpers, custom subdomains. This guide is the canonical setup for the framework's stack (Prisma v7 + Better Auth + Next.js 16).
 >
@@ -61,7 +61,7 @@ model Organization {
 enum Role {
   OWNER   // Can do everything, including delete the org
   ADMIN   // Can invite/remove members, change settings, but cannot delete the org
-  MEMBER  // Default — read + write data, no admin access
+  MEMBER  // Default: read + write data, no admin access
   VIEWER  // Read-only
 }
 
@@ -99,7 +99,7 @@ model Invite {
   @@index([token])
 }
 
-/// Every row in the audit log is hash-chained for tamper evidence — see audit-log.md
+/// Every row in the audit log is hash-chained for tamper evidence: see audit-log.md
 model AuditLog {
   id             String       @id @default(cuid())
   organizationId String
@@ -138,7 +138,7 @@ Forgetting this is how cross-tenant data leaks happen. Make it a rule reviewable
 
 ---
 
-## Routing — slug vs subdomain
+## Routing: slug vs subdomain
 
 The framework supports two patterns:
 
@@ -163,7 +163,7 @@ Simpler. Use this by default.
 
 URL: `acme.yourapp.com/dashboard`
 
-Use `middleware.ts` (Next 16 — keep `middleware.ts`, NOT `proxy.ts` — see troubleshooting.md) to rewrite:
+Use `middleware.ts` (Next 16, keep `middleware.ts`, NOT `proxy.ts`, see troubleshooting.md) to rewrite:
 
 ```ts
 // middleware.ts
@@ -225,7 +225,7 @@ export async function requireOrg(slug: string): Promise<OrgContext> {
     where: { userId_organizationId: { userId: session.user.id, organizationId: org.id } },
   });
   if (!membership) {
-    // Not a member — show a friendly access-denied, not a generic 404
+    // Not a member: show a friendly access-denied, not a generic 404
     redirect("/no-access");
   }
 
@@ -315,7 +315,7 @@ requirePermission(ctx.membership.role, "member.invite");
 ```
 
 ```tsx
-// Client component — receive role from server, gate UI
+// Client component: receive role from server, gate UI
 {can(role, "billing.manage") && <BillingTab />}
 ```
 

@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 /**
  * Stack-aware modal manager. Pair with `<ModalRoot />` at the app root,
  * then call `useModal()` from any component to open a modal whose
- * content lives where the caller wants — no centralised `<Modal>`
+ * content lives where the caller wants: no centralised `<Modal>`
  * boilerplate, no JSX gymnastics.
  *
  *   // app/layout.tsx (client component)
@@ -34,7 +34,7 @@ import { cn } from "@/lib/utils";
  *     </Modal>
  *   ), { size: "lg" });
  *
- * The stack is FIFO — opening a new modal pushes onto the top; closing
+ * The stack is FIFO: opening a new modal pushes onto the top; closing
  * pops it. Esc / backdrop click closes the topmost only.
  */
 
@@ -97,7 +97,7 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
 
 /**
  * Mount this once near the root (inside ModalProvider, beside `children`).
- * It renders the stack — each entry becomes its own Dialog.
+ * It renders the stack: each entry becomes its own Dialog.
  */
 export function ModalRoot() {
   const stack = React.useContext(ModalStackContext);
@@ -129,7 +129,7 @@ export function ModalRoot() {
   );
 }
 
-/* ─────────── Slot helpers — Modal.Header / Body / Footer ─────────── */
+/* ─────────── Slot helpers: Modal.Header / Body / Footer ─────────── */
 
 function Modal({ children, className }: { children: React.ReactNode; className?: string }) {
   return <div className={cn("flex flex-col gap-4", className)}>{children}</div>;

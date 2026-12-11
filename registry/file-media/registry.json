@@ -5,7 +5,7 @@
       "name": "file-preview",
       "type": "registry:component",
       "title": "FilePreview",
-      "description": "Single-asset preview block — image, video, audio, PDF (via iframe), with a graceful icon + download fallback for everything else (text, code, archives, unknown). Compose inside your own carousel for galleries.",
+      "description": "Single-asset preview block: image, video, audio, PDF (via iframe), with a graceful icon + download fallback for everything else (text, code, archives, unknown). Compose inside your own carousel for galleries.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["button"],
       "files": [

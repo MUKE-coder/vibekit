@@ -50,7 +50,7 @@ export function entityKeys<Entity extends string>(entity: Entity): EntityKeys<En
 }
 
 /**
- * Helper to build a `keys` object from a list of entity names — saves
+ * Helper to build a `keys` object from a list of entity names: saves
  * the repetitive entityKeys(...) calls.
  *
  *   export const keys = createQueryKeys(["invoices", "contacts", "orders"] as const);

@@ -135,7 +135,7 @@
       "name": "use-mounted",
       "type": "registry:hook",
       "title": "useIsMounted + useMountedRef",
-      "description": "SSR-safe 'am I on the client?' hooks. `useIsMounted()` returns `false` until after `useEffect` fires — a lighter alternative to `<ClientOnly>` for one-off dodges. `useMountedRef()` returns a ref for async callbacks that need to check 'am I still here?' before calling setState.",
+      "description": "SSR-safe 'am I on the client?' hooks. `useIsMounted()` returns `false` until after `useEffect` fires: a lighter alternative to `<ClientOnly>` for one-off dodges. `useMountedRef()` returns a ref for async callbacks that need to check 'am I still here?' before calling setState.",
       "files": [
         {
           "path": "use-mounted.ts",
@@ -148,7 +148,7 @@
       "name": "use-toggle",
       "type": "registry:hook",
       "title": "useToggle",
-      "description": "Boolean state with `{ value, toggle, on, off, set }`. Stable references so it's safe to pass into memoised children. Used everywhere — dialog open state, sidebar collapse, 'show advanced', filter panels.",
+      "description": "Boolean state with `{ value, toggle, on, off, set }`. Stable references so it's safe to pass into memoised children. Used everywhere: dialog open state, sidebar collapse, 'show advanced', filter panels.",
       "files": [
         {
           "path": "use-toggle.ts",

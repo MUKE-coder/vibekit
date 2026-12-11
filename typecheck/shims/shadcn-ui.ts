@@ -2,12 +2,12 @@
  * Stand-in for shadcn/ui components (`@/components/ui/*`).
  *
  * Those files are generated into a USER's project by `shadcn init` / `shadcn add`
- * — they don't live in this repo, so there is nothing real to point at. This shim
+ *: they don't live in this repo, so there is nothing real to point at. This shim
  * lets every registry primitive resolve its shadcn imports so the rest of the
  * file can be typechecked.
  *
  * Deliberate limitation: components are typed loosely, so this harness will NOT
- * catch "you passed the wrong prop to <Button>". It DOES catch everything else —
+ * catch "you passed the wrong prop to <Button>". It DOES catch everything else: 
  * syntax errors, bad hook signatures, wrong Next.js APIs, type errors in the
  * primitive's own logic, and imports that don't resolve at all. That's the class
  * of bug that has actually shipped.
@@ -23,7 +23,7 @@ declare const component: AnyComponent;
  * Components whose callback props must be typed precisely.
  *
  * Presentational components can stay loose, but anything a primitive passes a
- * handler to must carry a real signature — otherwise `onCheckedChange={(v) => …}`
+ * handler to must carry a real signature: otherwise `onCheckedChange={(v) => …}`
  * infers `v: any`, the file "passes", and the harness reports noise instead of
  * signal. These mirror the real shadcn/Radix types.
  */

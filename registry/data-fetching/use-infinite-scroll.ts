@@ -26,7 +26,7 @@ interface UseInfiniteScrollOptions {
   fetchNextPage: () => void;
   /** Pass false to pause the auto-fetch (e.g. while a filter is being typed). */
   enabled?: boolean;
-  /** Root margin for the observer. Default: "200px" — pre-fetches before the user reaches the bottom. */
+  /** Root margin for the observer. Default: "200px": pre-fetches before the user reaches the bottom. */
   rootMargin?: string;
   /** Visibility threshold. Default: 0 (any intersection). */
   threshold?: number;

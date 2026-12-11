@@ -18,7 +18,7 @@
       "name": "export-to-excel",
       "type": "registry:lib",
       "title": "exportToExcel (lazy-loaded xlsx)",
-      "description": "Excel export that lazy-loads the xlsx library (~430KB) only when called — keeps it out of the initial bundle per the framework's LAZY LOADING rule. Column widths, type hints (string/number/date), bold header row.",
+      "description": "Excel export that lazy-loads the xlsx library (~430KB) only when called: keeps it out of the initial bundle per the framework's LAZY LOADING rule. Column widths, type hints (string/number/date), bold header row.",
       "dependencies": ["xlsx"],
       "files": [
         {
@@ -47,7 +47,7 @@
       "name": "invoice-pdf",
       "type": "registry:lib",
       "title": "generateInvoicePdf (@react-pdf/renderer)",
-      "description": "Server-side PDF invoice generator. Renders a React tree directly to a PDF buffer via @react-pdf/renderer — no headless browser. Built-in layout: header with status badge (paid / due / overdue), parties block, issued/due dates, line-items table, subtotal/tax/total, optional notes. Returns a Buffer so you can stream it from a route handler or upload to storage.",
+      "description": "Server-side PDF invoice generator. Renders a React tree directly to a PDF buffer via @react-pdf/renderer: no headless browser. Built-in layout: header with status badge (paid / due / overdue), parties block, issued/due dates, line-items table, subtotal/tax/total, optional notes. Returns a Buffer so you can stream it from a route handler or upload to storage.",
       "dependencies": ["@react-pdf/renderer"],
       "files": [
         {
@@ -61,7 +61,7 @@
       "name": "report-builder",
       "type": "registry:lib",
       "title": "buildReport (config → PDF or Excel)",
-      "description": "Generic config-driven report builder. Pass `{ title, columns, rows, totals, currency, format: 'pdf'|'xlsx' }` and get back a typed Buffer ready for the response stream. Built-in formatters for currency/number/percent/date/datetime. Same input drives both formats — toggle by setting `format`. The Excel path lazy-loads xlsx so it stays out of the initial bundle.",
+      "description": "Generic config-driven report builder. Pass `{ title, columns, rows, totals, currency, format: 'pdf'|'xlsx' }` and get back a typed Buffer ready for the response stream. Built-in formatters for currency/number/percent/date/datetime. Same input drives both formats: toggle by setting `format`. The Excel path lazy-loads xlsx so it stays out of the initial bundle.",
       "dependencies": ["@react-pdf/renderer", "xlsx"],
       "files": [
         {

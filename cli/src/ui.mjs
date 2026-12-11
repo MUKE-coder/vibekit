@@ -21,7 +21,7 @@ export const skip = (msg) => console.log(`  ${dim("·")} ${dim(msg)}`);
 export const warn = (msg) => console.log(`  ${yellow("!")} ${msg}`);
 export const fail = (msg) => console.error(`${red("✖")} ${msg}`);
 
-/** True when we can actually prompt — otherwise callers must fall back to defaults. */
+/** True when we can actually prompt: otherwise callers must fall back to defaults. */
 export const isInteractive = () => stdin.isTTY && stdout.isTTY;
 
 async function withReadline(fn) {

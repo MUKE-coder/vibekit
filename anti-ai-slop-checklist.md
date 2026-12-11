@@ -157,9 +157,11 @@ button with no loading/disabled; a form field with no error style).
 - Copy is scannable (short paragraphs, bullets for lists) and grammatically sound.
   Flag cute-but-broken AI copy: forced metaphors, performative-craftsman labels
   ("Field notes", "On our desks"), mock-poetic filler. Plain beats cute.
-- NO em-dashes ("-" only) in user-facing UI copy: headlines, eyebrows, buttons,
-  body, captions, alt text. The em-dash is the single most common AI writing
-  tell. (This applies to RENDERED copy, not code comments.)
+- NO em-dashes in user-facing UI copy: headlines, eyebrows, buttons, body,
+  captions, alt text. Use a colon, a comma, a full stop, parentheses or a plain
+  hyphen "-". The em-dash is the single most common AI writing tell. This
+  checklist is portable, so it stops at rendered copy; inside VibeKit the rule
+  covers code comments, commit messages and docs too.
 
 ## J. AI "tells" (marketing surfaces - hard-flag unless the brief demands one)
 - Section-number or status eyebrows: `00 / INDEX`, `001 - Capabilities`,

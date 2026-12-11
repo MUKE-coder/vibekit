@@ -7,9 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 /**
- * Quick filters / segments — preset chips above a table that snap the
+ * Quick filters / segments: preset chips above a table that snap the
  * URL to a curated filter combo. Different from `FilterBar` (which
- * exposes every facet) and `SavedViews` (user-defined) — these are
+ * exposes every facet) and `SavedViews` (user-defined): these are
  * the *predefined* views that come with the page.
  *
  *   <QuickFilters

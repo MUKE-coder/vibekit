@@ -14,7 +14,7 @@ import { z } from "zod";
  *
  * Every schema includes a sensible `.trim()`/normalisation step so
  * server + client agree on the stored value. Error messages are
- * human-readable — drop into RHF with `zodResolver` and they render
+ * human-readable: drop into RHF with `zodResolver` and they render
  * as-is.
  */
 
@@ -40,7 +40,7 @@ export const nameSchema = z
   .min(1, "Name is required")
   .max(100, "Name is too long");
 
-/** URL-safe slug — letters, digits, hyphens; auto-lowercased. */
+/** URL-safe slug: letters, digits, hyphens; auto-lowercased. */
 export const slugSchema = z
   .string()
   .trim()
@@ -49,7 +49,7 @@ export const slugSchema = z
   .max(64, "Slug is too long")
   .regex(/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/, "Only lowercase letters, numbers, and hyphens");
 
-/** E.164-ish phone (loose) — accepts +1 234 567 89 etc. and strips formatting. */
+/** E.164-ish phone (loose): accepts +1 234 567 89 etc. and strips formatting. */
 export const phoneSchema = z
   .string()
   .trim()
@@ -63,7 +63,7 @@ export const urlSchema = z
   .url("Enter a valid URL")
   .max(2048, "URL is too long");
 
-/** Optional URL — allows empty string AND undefined, otherwise strict. */
+/** Optional URL: allows empty string AND undefined, otherwise strict. */
 export const optionalUrlSchema = z
   .union([z.literal(""), z.undefined(), urlSchema])
   .transform((value) => (value === "" ? undefined : value));

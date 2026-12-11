@@ -16,7 +16,7 @@
  *   }
  *
  * Write operations also receive `orgId` injected into `data` so the
- * caller can't forget — `tdb.project.create({ data: { name: "X" } })`
+ * caller can't forget: `tdb.project.create({ data: { name: "X" } })`
  * works without the `orgId` field.
  *
  * Models that have NO `orgId` column are bypassed (e.g. `user`,
@@ -30,7 +30,7 @@ import { db } from "@/lib/db";
 // `findUnique`/`findUniqueOrThrow` MUST be scoped too: the `/things/[id]` detail
 // page is exactly the cross-tenant read this wrapper exists to stop. Prisma only
 // accepts unique fields in a findUnique `where`, so a plain `orgId` filter is
-// rejected — these are rewritten to `findFirst` below instead.
+// rejected: these are rewritten to `findFirst` below instead.
 const READ_ACTIONS = new Set(["findMany", "findFirst", "findFirstOrThrow", "count", "aggregate", "groupBy"]);
 const UNIQUE_ACTIONS = new Map([
   ["findUnique", "findFirst"],
@@ -80,13 +80,13 @@ export function scopedDb(orgId: string, options: ScopeOptions = {}): typeof db {
             a.where = { ...where, [column]: orgId };
             // Re-dispatch through the non-unique equivalent so the extra filter is
             // legal. This re-enters the extension as `findFirst`, which re-applies
-            // the same filter idempotently — no recursion, no bypass.
+            // the same filter idempotently: no recursion, no bypass.
             type Delegate = Record<string, (a: unknown) => unknown>;
             const delegateName = model!.charAt(0).toLowerCase() + model!.slice(1);
             const delegate = (db as unknown as Record<string, Delegate>)[delegateName];
             if (!delegate?.[asFindFirst]) {
               throw new Error(
-                `tenant-scope: cannot scope ${operation} on ${model} — no ${asFindFirst} delegate. Use ${asFindFirst} directly.`,
+                `tenant-scope: cannot scope ${operation} on ${model}: no ${asFindFirst} delegate. Use ${asFindFirst} directly.`,
               );
             }
             return delegate[asFindFirst](a);

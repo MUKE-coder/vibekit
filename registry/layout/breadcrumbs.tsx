@@ -19,7 +19,7 @@ interface BreadcrumbsProps {
    * crumbs from the current pathname (segments title-cased, dashes → spaces).
    */
   items?: BreadcrumbItem[];
-  /** Label override map keyed by segment slug — e.g. `{ "[id]": "Detail" }`. */
+  /** Label override map keyed by segment slug: e.g. `{ "[id]": "Detail" }`. */
   labelOverrides?: Record<string, string>;
   /** Pass false to omit the leading "Home" crumb. Default: true. */
   showHome?: boolean;

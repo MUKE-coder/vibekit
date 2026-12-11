@@ -62,7 +62,7 @@ export async function withIdempotency(
 
   // Claim the key ATOMICALLY before doing any work. A read-then-write check
   // leaves a window where two concurrent retries both miss the cache and both
-  // run the handler — creating the duplicate order this helper exists to stop.
+  // run the handler: creating the duplicate order this helper exists to stop.
   const claimed = await getRedis().set(cacheKey, IN_FLIGHT, { nx: true, ex: ttlSeconds });
 
   if (!claimed) {
@@ -80,7 +80,7 @@ export async function withIdempotency(
     );
   }
 
-  // We own the key — run the handler and capture the response.
+  // We own the key: run the handler and capture the response.
   let res: Response;
   try {
     res = await handler();

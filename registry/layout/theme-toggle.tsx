@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Standardised theme toggle backed by `next-themes`. Three-way selector
- * (Light / Dark / System) — System follows the OS preference. The
+ * (Light / Dark / System): System follows the OS preference. The
  * trigger renders the active mode's icon and swaps with a hydration-safe
  * placeholder so there's no flash on load.
  *
@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils";
  *   <ThemeToggle variant="cycle" />
  *
  * Requires `next-themes` and your root `<ThemeProvider attribute="class">`
- * — set up via Better Auth UI or your own root layout.
+ *: set up via Better Auth UI or your own root layout.
  */
 
 interface ThemeToggleProps {

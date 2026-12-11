@@ -1,11 +1,11 @@
 /**
  * Config-driven report builder. Pass a column schema + rows and get
  * back a typed PDF or Excel buffer. Used for invoice summaries,
- * monthly KPI reports, sales rosters — anything that's "table of
+ * monthly KPI reports, sales rosters: anything that's "table of
  * data + title + a few totals" rather than a hand-designed PDF.
  *
  *   const buf = await buildReport({
- *     title: "March 2026 — Pipeline",
+ *     title: "March 2026: Pipeline",
  *     subtitle: `Generated ${new Date().toLocaleDateString()}`,
  *     columns: [
  *       { key: "owner",    label: "Owner" },

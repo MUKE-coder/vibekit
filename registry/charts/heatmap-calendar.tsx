@@ -47,7 +47,7 @@ interface HeatmapCalendarProps {
   dateFormat?: string;
   /** Label for the tooltip count (e.g. "events", "commits"). Default: "events". */
   unit?: string;
-  /** Optional click handler — fires with the date + count. */
+  /** Optional click handler: fires with the date + count. */
   onSelectDay?: (datum: { date: Date; count: number }) => void;
   className?: string;
 }

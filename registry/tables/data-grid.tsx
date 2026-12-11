@@ -6,7 +6,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { cn } from "@/lib/utils";
 
 /**
- * Virtualised table — renders only the rows currently in the viewport
+ * Virtualised table: renders only the rows currently in the viewport
  * so 50K-row datasets stay smooth. Built on @tanstack/react-virtual.
  *
  *   <DataGrid
@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
  *     overscan={8}
  *   />
  *
- * For server-paginated datasets, combine with `useInfiniteScroll` —
+ * For server-paginated datasets, combine with `useInfiniteScroll`: 
  * pass the concatenated rows in `data` and trigger the next-page fetch
  * via `onEndReached`.
  */
@@ -47,7 +47,7 @@ interface DataGridProps<Row> {
   overscan?: number;
   stickyHeader?: boolean;
   onRowClick?: (row: Row) => void;
-  /** Called when the user nears the end of the list — wire to load-more. */
+  /** Called when the user nears the end of the list: wire to load-more. */
   onEndReached?: () => void;
   /** Distance from the bottom in pixels at which `onEndReached` fires. Default: 200. */
   endThresholdPx?: number;

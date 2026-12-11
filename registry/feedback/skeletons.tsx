@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 /**
- * Layout-matched skeleton variants — drop these in as `<Suspense>` fallbacks
+ * Layout-matched skeleton variants: drop these in as `<Suspense>` fallbacks
  * so the page silhouette is preserved while data loads. Better UX than a
  * spinner; the eye expects content in those positions.
  *

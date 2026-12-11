@@ -1,7 +1,7 @@
 import { MessageSquareQuote, Plus } from "lucide-react";
 import { SITE } from "@/lib/utils";
 
-// Opens the GitHub issue form so real users can submit a testimonial — the same
+// Opens the GitHub issue form so real users can submit a testimonial: the same
 // review-then-publish flow as the showcase. No invented quotes ship here.
 const SUBMIT_URL = `${SITE.github}/issues/new?template=testimonial-submission.yml`;
 

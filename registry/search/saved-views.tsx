@@ -19,13 +19,13 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 /**
- * Saved views — named filter + sort + column combos a user can switch
+ * Saved views: named filter + sort + column combos a user can switch
  * between with one click. Powers the "📌 My Open Bugs", "Quarter to
  * date by rep", "Onboarding pipeline" UX of mature SaaS apps.
  *
  * A saved view persists the *entire URL query string* of a list page.
  * That means it composes for free with `useTableState`, `useFilters`,
- * `useColumnPreferences`, etc. — anything URL-driven snaps back.
+ * `useColumnPreferences`, etc.: anything URL-driven snaps back.
  *
  *   <SavedViews
  *     viewKey="invoices"

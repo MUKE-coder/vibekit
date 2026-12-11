@@ -1,6 +1,6 @@
-# Database Guide — Neon + Prisma
+# Database Guide: Neon + Prisma
 
-> Everything you need to understand, set up, and manage your app's database — explained for complete beginners.
+> Everything you need to understand, set up, and manage your app's database: explained for complete beginners.
 
 ---
 
@@ -10,23 +10,23 @@
 3. [Understanding Prisma](#understanding-prisma)
 4. [Writing Your First Schema](#writing-your-first-schema)
 5. [Common Schema Patterns](#common-schema-patterns)
-6. [Migrations — What They Are and How to Run Them](#migrations)
+6. [Migrations: What They Are and How to Run Them](#migrations)
 7. [Querying Data (What to Tell Claude Code)](#querying-data)
-8. [Neon Branching — Dev vs Production](#neon-branching)
+8. [Neon Branching: Dev vs Production](#neon-branching)
 9. [Troubleshooting Common Database Errors](#troubleshooting)
 
 ---
 
 ## What Is a Database and Why Neon?
 
-A database is where your app permanently stores all its data — users, posts, orders, settings, messages. Without a database, every time a user refreshes the page, all their data is gone.
+A database is where your app permanently stores all its data: users, posts, orders, settings, messages. Without a database, every time a user refreshes the page, all their data is gone.
 
 **Why Neon:**
-- **Free tier** — generous free plan with 0.5GB storage and unlimited API calls
-- **Serverless** — scales automatically, no server to manage
-- **Postgres** — the world's most reliable open-source database
-- **Branches** — create dev/staging/production copies instantly, like Git branches for your data
-- **Works with Claude Code** — Claude Code knows how to connect Next.js apps to Neon
+- **Free tier**: generous free plan with 0.5GB storage and unlimited API calls
+- **Serverless**: scales automatically, no server to manage
+- **Postgres**: the world's most reliable open-source database
+- **Branches**: create dev/staging/production copies instantly, like Git branches for your data
+- **Works with Claude Code**: Claude Code knows how to connect Next.js apps to Neon
 
 ---
 
@@ -46,7 +46,7 @@ A database is where your app permanently stores all its data — users, posts, o
 After creation, on the Neon dashboard:
 1. Click **"Connection Details"** or look for the connection string section
 2. Select **"Prisma"** from the connection type dropdown
-3. Copy the connection string — it looks like:
+3. Copy the connection string: it looks like:
    ```
    postgresql://user:password@ep-example.us-east-2.aws.neon.tech/neondb?sslmode=require
    ```
@@ -134,7 +134,7 @@ enum Role {
 ### Common Field Decorators
 
 ```prisma
-@id              // Primary key — every model needs one
+@id              // Primary key: every model needs one
 @default(cuid()) // Auto-generate a unique ID
 @default(now())  // Auto-set to current time
 @default(false)  // Default boolean value
@@ -295,7 +295,7 @@ If that is not available in this environment, generate the SQL migration and sho
 # Create a new migration and apply it (development)
 npx prisma migrate dev --name add-user-role
 
-# Apply existing migrations (production — use this in Vercel build command)
+# Apply existing migrations (production: use this in Vercel build command)
 npx prisma migrate deploy
 
 # Regenerate the Prisma client after schema changes
@@ -325,7 +325,7 @@ prisma generate && prisma migrate deploy && next build
 
 ## Querying Data
 
-When telling Claude Code to fetch or write data, use these patterns as reference. Claude Code will write the actual code — you just need to know what to ask for.
+When telling Claude Code to fetch or write data, use these patterns as reference. Claude Code will write the actual code: you just need to know what to ask for.
 
 ### What to Say to Claude Code
 
@@ -370,9 +370,9 @@ Use Prisma: prisma.[model].delete({ where: { id } })
 
 ---
 
-## Neon Branching — Dev vs Production
+## Neon Branching: Dev vs Production
 
-Neon lets you create database branches — exact copies of your database structure (and optionally data) — in seconds.
+Neon lets you create database branches, exact copies of your database structure (and optionally data), in seconds.
 
 ### Why You Need Two Branches
 
@@ -421,4 +421,4 @@ Never test migrations on your production database. Always test on `dev` first.
 
 ---
 
-*Part of the [VibeKit Framework](./README.md) — github.com/MUKE-coder/vibekit*
+*Part of the [VibeKit Framework](./README.md): github.com/MUKE-coder/vibekit*

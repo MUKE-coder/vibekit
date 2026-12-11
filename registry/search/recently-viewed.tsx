@@ -38,7 +38,7 @@ export interface RecentItem {
   href: string;
   /** Optional secondary line, e.g. category or workspace name. */
   hint?: string;
-  /** Optional ISO timestamp — populated automatically when not provided. */
+  /** Optional ISO timestamp: populated automatically when not provided. */
   viewedAt?: string;
 }
 
@@ -68,7 +68,7 @@ function keyOf(item: Pick<RecentItem, "type" | "id">): string {
   return `${item.type}:${item.id}`;
 }
 
-/** Imperative recorder — call inside an effect on the page being viewed. */
+/** Imperative recorder: call inside an effect on the page being viewed. */
 export function useRecentlyViewedRecorder() {
   return React.useCallback((item: RecentItem) => {
     const list = readStore();
@@ -79,7 +79,7 @@ export function useRecentlyViewedRecorder() {
   }, []);
 }
 
-/** Read-only access — re-renders whenever the store changes (this tab or another). */
+/** Read-only access: re-renders whenever the store changes (this tab or another). */
 export function useRecentlyViewed(): {
   items: RecentItem[];
   remove: (item: Pick<RecentItem, "type" | "id">) => void;
@@ -137,7 +137,7 @@ export function RecentlyViewed({
           <Clock className="h-3.5 w-3.5" aria-hidden />
           <span>{title}</span>
         </div> : null}
-        Nothing here yet — items you open will appear here.
+        Nothing here yet: items you open will appear here.
       </div>
     );
   }

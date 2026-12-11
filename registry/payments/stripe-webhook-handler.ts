@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
  * Typed Stripe webhook router. Bundles the four things every Stripe
  * webhook route needs:
  *
- *   1. Read RAW body (`req.text()` — NOT `req.json()`; signature
+ *   1. Read RAW body (`req.text()`: NOT `req.json()`; signature
  *      verification needs the unparsed bytes)
  *   2. Verify the signature via `stripe.webhooks.constructEvent`
  *   3. Dispatch to a typed handler keyed by event type
@@ -15,7 +15,7 @@ import { NextResponse } from "next/server";
  * check-then-later-write pair leaves a window where two concurrent deliveries
  * of `checkout.session.completed` both pass the check and both grant the
  * subscription. `claimEvent` must therefore be a single atomic insert that
- * returns false when the row already exists — rely on the primary-key conflict,
+ * returns false when the row already exists: rely on the primary-key conflict,
  * not a prior read.
  *
  *   // lib/stripe.ts
@@ -71,7 +71,7 @@ interface DefineStripeWebhookOptions {
   /**
    * ATOMICALLY claim this event id. Returns true if this call won the claim,
    * false if the event was already claimed (i.e. a duplicate delivery).
-   * Must be a single atomic operation — an insert relying on a unique
+   * Must be a single atomic operation: an insert relying on a unique
    * constraint, or Redis `SET NX`. A read-then-write pair reintroduces the race.
    */
   claimEvent: (eventId: string, type: string) => Promise<boolean>;

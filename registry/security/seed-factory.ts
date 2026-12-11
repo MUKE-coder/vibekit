@@ -1,10 +1,10 @@
 /**
  * Typed factory pattern for `prisma/seed.ts`. Two pieces:
  *
- *   1. `defineFactory()` — declare a factory once with defaults + an
+ *   1. `defineFactory()`: declare a factory once with defaults + an
  *      optional sequence counter; call it many times to produce realistic
  *      rows with subtle variation.
- *   2. `pick`, `pickN`, `chance`, `oneOf`, `range` — tiny deterministic
+ *   2. `pick`, `pickN`, `chance`, `oneOf`, `range`: tiny deterministic
  *      helpers that avoid pulling in faker for simple seed scripts.
  *
  *   import { defineFactory, pickN, oneOf } from "@/lib/seed-factory";
@@ -24,7 +24,7 @@
  *     data: pickN(50, () => customer.build()),
  *   });
  *
- * Optional `db` flush helper — call `flushFactories()` at the top of
+ * Optional `db` flush helper: call `flushFactories()` at the top of
  * `seed.ts` to wipe the database before re-seeding so the script is
  * idempotent in dev. Don't run this in production.
  */
@@ -109,7 +109,7 @@ export async function flushFactories(
   models: Array<{ deleteMany: (args?: { where?: Record<string, unknown> }) => Promise<unknown> }>,
 ): Promise<void> {
   if (process.env.NODE_ENV === "production") {
-    throw new Error("flushFactories() is disabled in production — refusing to wipe data.");
+    throw new Error("flushFactories() is disabled in production: refusing to wipe data.");
   }
   for (const model of models) {
     await model.deleteMany();

@@ -124,8 +124,8 @@ interface ComboboxInnerProps<T> {
   loadOptions?: (query: string) => Promise<T[]>;
   /**
    * Accessors are declared in METHOD syntax on purpose. The list this component
-   * renders is heterogeneous — `ComboboxOption<T>` in static mode, bare `T` in
-   * async mode — so the parameter has to be `unknown` here. Method-syntax
+   * renders is heterogeneous: `ComboboxOption<T>` in static mode, bare `T` in
+   * async mode: so the parameter has to be `unknown` here. Method-syntax
    * parameters are bivariant, which lets the caller's narrower signature
    * (`(opt: ComboboxOption<T>) => string` or `(item: T) => string`) be assigned;
    * arrow-property syntax would be strictly contravariant and reject both.

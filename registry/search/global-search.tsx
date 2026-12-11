@@ -18,7 +18,7 @@ import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 
 /**
  * ⌘K-style global search across multiple entities. Different from
- * `command-palette` (which is action-oriented) — this one fetches LIVE
+ * `command-palette` (which is action-oriented): this one fetches LIVE
  * results from your API and lets the user jump straight to any record.
  *
  *   <GlobalSearch
@@ -189,7 +189,7 @@ export function GlobalSearch({
           <CommandEmpty>No results for "{debounced}".</CommandEmpty>
         ) : null}
 
-        {/* Recents — only when no query is active */}
+        {/* Recents: only when no query is active */}
         {!loading && query.length === 0 && recents.length > 0 ? (
           <CommandGroup heading="Recent">
             {recents.map((r) => (

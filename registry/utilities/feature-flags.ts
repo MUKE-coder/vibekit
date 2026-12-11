@@ -1,10 +1,10 @@
 /**
  * Lightweight feature flags. Two layers:
  *
- * 1. **Static env flags** — `FEATURE_<NAME>=true` in `.env.local`. Cheapest,
+ * 1. **Static env flags**: `FEATURE_<NAME>=true` in `.env.local`. Cheapest,
  *    no DB round-trip. Use these for project-wide toggles.
  *
- * 2. **Per-user / per-org runtime flags** — pass an `evaluate` callback to
+ * 2. **Per-user / per-org runtime flags**: pass an `evaluate` callback to
  *    `defineFlags` that reads from your DB or Upstash. Returns a boolean
  *    given a (flag, context) pair.
  *
@@ -65,7 +65,7 @@ export function defineFlags<Keys extends readonly string[]>(input: DefineFlagsIn
     return false;
   }
 
-  /** Sync env-only check — useful in middleware / edge runtime where async is awkward. */
+  /** Sync env-only check: useful in middleware / edge runtime where async is awkward. */
   function isEnabledSync(flag: Keys[number]): boolean {
     if (!keySet.has(flag)) {
       throw new Error(`Unknown feature flag: ${String(flag)}`);
@@ -80,7 +80,7 @@ export type FlagsSnapshot = Record<string, boolean>;
 
 /**
  * For the client-side <FlagsProvider> + useFlag(), see
- * `flags-provider.tsx` — they live in a separate file with "use client"
+ * `flags-provider.tsx`: they live in a separate file with "use client"
  * so React Server Components can safely import `defineFlags` /
  * `isEnabled` from this file without dragging React.createContext into
  * the RSC tree.

@@ -1,8 +1,8 @@
-# DGateway Guide — Mobile Money + Card Checkout for African Markets
+# DGateway Guide: Mobile Money + Card Checkout for African Markets
 
-> Stripe is unavailable to most African buyers; mobile money (MTN, Airtel, M-Pesa) is the default payment method across East and West Africa. **DGateway** ([dgateway.desispay.com](https://dgateway.desispay.com)) is the canonical aggregator — one API to collect from mobile money wallets AND card networks (via Stripe under the hood).
+> Stripe is unavailable to most African buyers; mobile money (MTN, Airtel, M-Pesa) is the default payment method across East and West Africa. **DGateway** ([dgateway.desispay.com](https://dgateway.desispay.com)) is the canonical aggregator: one API to collect from mobile money wallets AND card networks (via Stripe under the hood).
 >
-> This guide is the framework's reference for wiring DGateway end-to-end. Follow it exactly — it bakes in the gotchas we hit shipping real products.
+> This guide is the framework's reference for wiring DGateway end-to-end. Follow it exactly: it bakes in the gotchas we hit shipping real products.
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Market | Use |
 |---|---|
-| US / EU / global SaaS | **Stripe** — install JB Stripe UI |
-| East / West Africa, Kenya, Uganda, Nigeria, Ghana, Tanzania, Rwanda | **DGateway** — install JB DGateway Shop |
-| Multi-region (global + Africa) | **Both** — DGateway routes card payments through Stripe internally, so install DGateway as the unified entrypoint |
+| US / EU / global SaaS | **Stripe**: install JB Stripe UI |
+| East / West Africa, Kenya, Uganda, Nigeria, Ghana, Tanzania, Rwanda | **DGateway**: install JB DGateway Shop |
+| Multi-region (global + Africa) | **Both**: DGateway routes card payments through Stripe internally, so install DGateway as the unified entrypoint |
 
 If the project's `project-description.md` → Integrations → Payments says "Mobile Money" or names a UGX / KES / NGN / GHS market, default to DGateway.
 
@@ -22,9 +22,9 @@ If the project's `project-description.md` → Integrations → Payments says "Mo
 
 The framework already ships:
 
-- **JB DGateway Shop** component (`pnpm dlx shadcn@latest add https://ui-components.desishub.com/r/dgateway-shop.json`) — product catalog at `/shop`, cart drawer, checkout flow, Mobile Money + Stripe card payments, real-time status polling.
+- **JB DGateway Shop** component (`pnpm dlx shadcn@latest add https://ui-components.desishub.com/r/dgateway-shop.json`): product catalog at `/shop`, cart drawer, checkout flow, Mobile Money + Stripe card payments, real-time status polling.
 
-This guide covers the patterns to extend that — custom checkout flows, subscription-style billing, gating with DGateway, and the gotchas.
+This guide covers the patterns to extend that: custom checkout flows, subscription-style billing, gating with DGateway, and the gotchas.
 
 ---
 
@@ -34,7 +34,7 @@ This guide covers the patterns to extend that — custom checkout flows, subscri
 # .env.local
 DGATEWAY_API_URL="https://dgatewayapi.desispay.com"
 DGATEWAY_API_KEY="dgw_test_..."   # Test keys start with dgw_test_, live with dgw_live_
-NEXT_PUBLIC_DGATEWAY_PUBLIC_KEY="" # Optional — only if using the JS widget client-side
+NEXT_PUBLIC_DGATEWAY_PUBLIC_KEY="" # Optional: only if using the JS widget client-side
 ```
 
 **Get the keys:** Sign up at [dgateway.desispay.com](https://dgateway.desispay.com), create an app, copy the API key from the dashboard.
@@ -69,7 +69,7 @@ const clientSecret = response.client_secret ?? response.clientSecret;
 
 Mobile money collections can take 30–120 seconds (the user has to approve a USSD prompt on their phone). DGateway returns immediately with a `transaction_id` and you poll `/status` until it resolves.
 
-**Rule:** cap the polling loop at 5 minutes (300s). After that, surface a "still waiting — check your phone or try again" state.
+**Rule:** cap the polling loop at 5 minutes (300s). After that, surface a "still waiting: check your phone or try again" state.
 
 ```ts
 const MAX_POLL_MS = 5 * 60 * 1000;
@@ -114,7 +114,7 @@ export interface CollectPaymentInput {
   provider: DGatewayProvider;
   /** Required even for card. Pass "0000000000" if no real number. */
   phone_number: string;
-  /** Optional — your internal order/invoice id. Surfaced in webhooks. */
+  /** Optional: your internal order/invoice id. Surfaced in webhooks. */
   reference?: string;
   metadata?: Record<string, string>;
 }
@@ -370,7 +370,7 @@ This is more work than Stripe Subscriptions, but it's the only path on mobile mo
 
 ## Reference
 
-- **Skill:** [dgateway.desispay.com/skill/SKILL.md](https://dgateway.desispay.com/skill/SKILL.md) — paste into your coding agent for one-shot DGateway integration
+- **Skill:** [dgateway.desispay.com/skill/SKILL.md](https://dgateway.desispay.com/skill/SKILL.md): paste into your coding agent for one-shot DGateway integration
 - **Dashboard:** [dgateway.desispay.com](https://dgateway.desispay.com)
 - **Component:** [`jb-components.md` → DGateway Shop](./jb-components.md)
 - **Test credentials:** above table

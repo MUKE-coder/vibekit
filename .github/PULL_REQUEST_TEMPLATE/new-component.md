@@ -8,7 +8,7 @@ labels: component, contribution
 ## Component info
 
 - **Name:**
-- **Slug:** (lowercase, hyphens — becomes `/components/<slug>`)
+- **Slug:** (lowercase, hyphens: becomes `/components/<slug>`)
 - **Category:** `auth | marketing | data | commerce | files | content | api | forms` (or proposing new)
 - **Doc page (`blogUrl`):**
 - **Install command tested on:** (Node version, Next.js version, agent)
@@ -54,8 +54,8 @@ labels: component, contribution
 
 1. Check out this branch
 2. `cd web && pnpm install && pnpm dev`
-3. Navigate to `/components/<slug>` — verify the detail page renders correctly
-4. Run the install command in a fresh Next.js 16 project — verify it works
+3. Navigate to `/components/<slug>`: verify the detail page renders correctly
+4. Run the install command in a fresh Next.js 16 project: verify it works
 
 ## Anything reviewers should know?
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MutableRefObject } from "react";
 
 /**
- * `useIsMounted()` — returns `false` on the server / first render, then
+ * `useIsMounted()`: returns `false` on the server / first render, then
  * flips to `true` after `useEffect` fires. Useful when you need to dodge
  * hydration mismatches WITHOUT pulling in the full `<ClientOnly>`
  * wrapper:
@@ -11,7 +11,7 @@ import { useEffect, useRef, useState, type MutableRefObject } from "react";
  *   const mounted = useIsMounted();
  *   return <span>{mounted ? <RandomEmoji /> : null}</span>;
  *
- * `useMountedRef()` — same idea but as a ref, for async callbacks that
+ * `useMountedRef()`: same idea but as a ref, for async callbacks that
  * need to check "am I still here?" before calling `setState`:
  *
  *   const isMounted = useMountedRef();

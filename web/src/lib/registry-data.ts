@@ -2045,7 +2045,7 @@ export function FileManager({ files = [], onUpload, onDelete }: FileManagerProps
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{preview.name}</DialogTitle>
-              <DialogDescription>{formatSize(preview.size)} — {preview.type}</DialogDescription>
+              <DialogDescription>{formatSize(preview.size)}: {preview.type}</DialogDescription>
             </DialogHeader>
             <div className="flex items-center justify-center rounded-lg bg-muted p-8 min-h-[200px]">
               {preview.type.startsWith("image/") ? (
@@ -2932,7 +2932,7 @@ export function SubscriptionStatus({
           {status === "past_due" && (
             <div className="flex items-center gap-2.5 text-destructive">
               <AlertTriangle className="h-4 w-4 shrink-0" />
-              <span>Payment is past due — update your payment method to avoid service interruption.</span>
+              <span>Payment is past due: update your payment method to avoid service interruption.</span>
             </div>
           )}
           {status === "trialing" && !trialEndsAt && (
@@ -3015,8 +3015,8 @@ export function UsageMeter({ metrics, className }: UsageMeterProps) {
               isDanger ? "text-destructive font-medium" : isWarning ? "text-amber-600" : "text-neutral-500"
             )}>
               {pct}% used
-              {isDanger && " — limit reached"}
-              {isWarning && !isDanger && " — approaching limit"}
+              {isDanger && ": limit reached"}
+              {isWarning && !isDanger && ": approaching limit"}
             </p>
           </div>
         )
@@ -3115,7 +3115,7 @@ export function PricingCard({
             <span className="ml-1 text-sm text-muted-foreground">{interval}</span>
           )}
           {price === 0 && interval && (
-            <span className="block text-sm text-muted-foreground mt-1">Free forever — no credit card required</span>
+            <span className="block text-sm text-muted-foreground mt-1">Free forever: no credit card required</span>
           )}
         </div>
 
@@ -3956,7 +3956,7 @@ function TimelineItem({ entry, isLeft }: { entry: TimelineEntry; isLeft: boolean
     type: "registry:component",
     title: "Text Gradient Scroll",
     description:
-      "Scroll-driven text reveal — paragraph fades word-by-word or letter-by-letter as the user scrolls. On-trend hero/section accent.",
+      "Scroll-driven text reveal: paragraph fades word-by-word or letter-by-letter as the user scrolls. On-trend hero/section accent.",
     dependencies: ["framer-motion"],
     registryDependencies: [],
     files: [
@@ -4103,7 +4103,7 @@ function opacityClassFor(value: TextOpacity): string {
     type: "registry:component",
     title: "Blurred Orb",
     description:
-      "Gradient-blurred backdrop element. Drop behind a hero or section for a soft glow accent — alternative to busy hero imagery.",
+      "Gradient-blurred backdrop element. Drop behind a hero or section for a soft glow accent: alternative to busy hero imagery.",
     dependencies: [],
     registryDependencies: [],
     files: [
@@ -4271,7 +4271,7 @@ export function CustomCursor({
     ],
   },
   /* ──────────────────────────────────────────────
-   * shadcn fallback primitives — components removed from the upstream
+   * shadcn fallback primitives: components removed from the upstream
    * shadcn registry that the framework still depends on. Install these
    * when `pnpm dlx shadcn@latest add <name>` returns 'not found'.
    * ────────────────────────────────────────────── */

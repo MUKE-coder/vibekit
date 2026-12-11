@@ -1,4 +1,4 @@
-# VIBEKIT — CLAUDE PLANNING PROMPT
+# VIBEKIT: CLAUDE PLANNING PROMPT
 
 > Paste everything below this line into Claude (claude.ai) alongside your app idea.
 
@@ -16,7 +16,7 @@ Read these files in full before responding:
 
 The framework contains:
 - The standard tech stack (Next.js 16 + Neon + Prisma v7 + Upstash Redis + Better Auth + React Query + Zod + Framer Motion + API Routes + Resend + Stripe + @react-pdf/renderer + xlsx + Vercel + Cloudflare)
-- The master prompt (CLAUDE.md) that Claude Code follows when building — includes Redis caching, performance budget, next/dynamic, Suspense/Error boundaries, single animation library, responsive rules, and skeleton spec
+- The master prompt (CLAUDE.md) that Claude Code follows when building: includes Redis caching, performance budget, next/dynamic, Suspense/Error boundaries, single animation library, responsive rules, and skeleton spec
 - The phase-based build structure with Redis setup, seed data, and bundle analysis tasks
 - The design style guide template with Tailwind v4 CSS-first config
 - The JB Component Registry reference (use these components when applicable)
@@ -32,7 +32,7 @@ After interviewing me, generate **exactly 4 files** in separate code blocks. The
 A comprehensive project description document. This is the single source of truth for what the app is.
 
 ```
-# [App Name] — Project Description
+# [App Name]: Project Description
 
 ## What This App Does
 [2-4 sentences. Plain English. What problem it solves and for whom.]
@@ -48,9 +48,9 @@ A comprehensive project description document. This is the single source of truth
 - **[Role 1]:** [what they can do]
 - **[Role 2]:** [what they can do]
 
-## Features — Complete List
-1. [Feature name] — [specific description, not vague]
-2. [Feature name] — [specific description]
+## Features: Complete List
+1. [Feature name]: [specific description, not vague]
+2. [Feature name]: [specific description]
 3. [Continue for ALL features]
 
 ## Data Model
@@ -59,10 +59,10 @@ A comprehensive project description document. This is the single source of truth
 - **Relationships:** [e.g. "A Project belongs to a User. A Task belongs to a Project."]
 
 ## Pages / Screens
-1. `/` — [Landing page description]
-2. `/login` — [Auth pages]
-3. `/dashboard` — [Main dashboard]
-4. `/dashboard/[feature]` — [Feature pages]
+1. `/`: [Landing page description]
+2. `/login`: [Auth pages]
+3. `/dashboard`: [Main dashboard]
+4. `/dashboard/[feature]`: [Feature pages]
 [Continue for ALL pages]
 
 ## Integrations
@@ -71,7 +71,7 @@ A comprehensive project description document. This is the single source of truth
 - **Payments:** [Stripe / DGateway / None]
 - **File uploads:** [Cloudflare R2 / AWS S3 / UploadThing / None]
 - **AI features:** [Vercel AI SDK / None]
-- **Dark mode:** [Yes / No] — if No, skip ThemeProvider and next-themes entirely
+- **Dark mode:** [Yes / No]: if No, skip ThemeProvider and next-themes entirely
 
 ## JB Components to Install
 [List only the JB components relevant to this project, in install order:]
@@ -90,27 +90,27 @@ A comprehensive project description document. This is the single source of truth
 A detailed build blueprint with phases, tasks, and dependencies. Claude Code will follow this file phase by phase.
 
 ```
-# [App Name] — Build Phases
+# [App Name]: Build Phases
 
-## Phase 1 — Foundation
+## Phase 1: Foundation
 **Goal:** Project scaffolded, design system applied, env files created, database connected, Redis cache configured, auth working.
 
 ### Tasks
-- [ ] Initialize Next.js 16 + shadcn/ui in ONE step: `pnpm dlx shadcn@latest init --preset b0 --template next`. **Do NOT use `--src-dir`** — the framework requires a flat root layout (`app/`, `components/`, `lib/` at the project root, no `src/` wrapper). If you fall back to `pnpm create next-app`, pass `--no-src-dir`.
+- [ ] Initialize Next.js 16 + shadcn/ui in ONE step: `pnpm dlx shadcn@latest init --preset b0 --template next`. **Do NOT use `--src-dir`**: the framework requires a flat root layout (`app/`, `components/`, `lib/` at the project root, no `src/` wrapper). If you fall back to `pnpm create next-app`, pass `--no-src-dir`.
 - [ ] Confirm the resulting tsconfig has `"paths": { "@/*": ["./*"] }` (NOT `["./src/*"]`).
-- [ ] Install the Form shadcn fallback (upstream shadcn no longer ships `form`): `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/form.json`. Every React Hook Form + Zod example in the framework imports from `@/components/ui/form` — without this, every form breaks.
-- [ ] Create `.env.example` (committed) and `.env.local` (gitignored) with EVERY env var this project needs (Database, Redis, Better Auth, OAuth, Resend, Stripe, file storage — whichever apply). Each var commented with what it is and where to get it.
+- [ ] Install the Form shadcn fallback (upstream shadcn no longer ships `form`): `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/form.json`. Every React Hook Form + Zod example in the framework imports from `@/components/ui/form`: without this, every form breaks.
+- [ ] Create `.env.example` (committed) and `.env.local` (gitignored) with EVERY env var this project needs (Database, Redis, Better Auth, OAuth, Resend, Stripe, file storage: whichever apply). Each var commented with what it is and where to get it.
 - [ ] Add `.env.local` to `.gitignore`
 - [ ] Set up Prisma v7 with Neon PostgreSQL (schema, config, db client)
 - [ ] Set up Upstash Redis cache client in `lib/cache.ts` with `getCachedOrFetch()` and `invalidateTag()` wrappers. Add `@upstash/redis` to dependencies.
-- [ ] Apply design-style-guide.md tokens to globals.css (Tailwind v4 CSS-first config — @theme directive, no tailwind.config.ts)
+- [ ] Apply design-style-guide.md tokens to globals.css (Tailwind v4 CSS-first config: @theme directive, no tailwind.config.ts)
 - [ ] Create root layout with correct font, QueryClientProvider, [if dark mode = Yes: ThemeProvider + next-themes; if No: skip]
 - [ ] Build sidebar layout (collapsible, nav items, user section[, dark mode toggle if enabled])
 - [ ] Build page header component (breadcrumb + title + actions)
 - [ ] Install JB Better Auth UI: `pnpm dlx shadcn@latest add https://better-auth-ui.desishub.com/r/auth-components.json`
-- [ ] **Integrate installed auth files into existing routes — do NOT overwrite existing `page.tsx` or `layout.tsx`. Edit and merge.**
+- [ ] **Integrate installed auth files into existing routes: do NOT overwrite existing `page.tsx` or `layout.tsx`. Edit and merge.**
 - [ ] Configure Better Auth env vars (BETTER_AUTH_SECRET, BETTER_AUTH_URL, OAuth keys if in scope)
-- [ ] Create protected route middleware (middleware.ts — edge-level auth check before dashboard renders)
+- [ ] Create protected route middleware (middleware.ts: edge-level auth check before dashboard renders)
 - [ ] Build custom 404, error, and loading pages
 - [ ] Verify: login, signup, OAuth (if configured), protected routes all work
 
@@ -121,7 +121,7 @@ A detailed build blueprint with phases, tasks, and dependencies. Claude Code wil
 
 ---
 
-## Phase 2 — Core Features
+## Phase 2: Core Features
 **Goal:** All primary screens built and connected to real data.
 
 ### Tasks
@@ -133,7 +133,7 @@ A detailed build blueprint with phases, tasks, and dependencies. Claude Code wil
 - [ ] Build API routes (Route Handlers) with Redis caching (`getCachedOrFetch` + `invalidateTag`) and server-side pagination for: [list endpoints]
 - [ ] Build list pages with Data Table (search, filters, pagination, Excel + PDF export)
 - [ ] Build detail/view pages for: [list entities]
-- [ ] Build create/edit forms (React Hook Form + Zod validation) — every form wrapped in Suspense + ErrorBoundary
+- [ ] Build create/edit forms (React Hook Form + Zod validation): every form wrapped in Suspense + ErrorBoundary
 - [ ] Build stat cards for dashboard overview
 - [ ] Add empty states and loading skeletons for all pages
 - [ ] Ensure all pages respect auth state
@@ -144,7 +144,7 @@ A detailed build blueprint with phases, tasks, and dependencies. Claude Code wil
 
 ---
 
-## Phase 3 — [Payments & Billing / Skip if no monetization]
+## Phase 3: [Payments & Billing / Skip if no monetization]
 **Goal:** Users can pay, subscriptions tracked, features gated.
 
 ### Tasks
@@ -163,7 +163,7 @@ A detailed build blueprint with phases, tasks, and dependencies. Claude Code wil
 
 ---
 
-## Phase 4 — [File Uploads / Skip if no files]
+## Phase 4: [File Uploads / Skip if no files]
 **Goal:** Users can upload and manage files.
 
 ### Tasks
@@ -177,7 +177,7 @@ A detailed build blueprint with phases, tasks, and dependencies. Claude Code wil
 
 ---
 
-## Phase 5 — [Email & Notifications / Skip if no emails]
+## Phase 5: [Email & Notifications / Skip if no emails]
 **Goal:** App communicates with users via email.
 
 ### Tasks
@@ -192,7 +192,7 @@ A detailed build blueprint with phases, tasks, and dependencies. Claude Code wil
 
 ---
 
-## Phase 6 — Polish & Deploy
+## Phase 6: Polish & Deploy
 **Goal:** App is production-ready and live.
 
 ### Tasks
@@ -225,11 +225,11 @@ A detailed build blueprint with phases, tasks, and dependencies. Claude Code wil
 **CRITICAL:** Take the design-style-guide.md template from the framework (https://raw.githubusercontent.com/MUKE-coder/vibekit/main/design-style-guide.md) and **customize it for this project**. Replace:
 
 - The project name header ("Invoice Pro" → the user's project name)
-- **Primary visual reference:** at the very top, add a section "## Visual reference" with a short paragraph describing the Dribbble shot(s) the user pasted (color, typography, card style, button style, mood). This is the anchor — every later token decision must be consistent with this paragraph.
-- Primary color palette (extracted from the Dribbble shot AND the user's brand color answer — if they conflict, the Dribbble reference wins unless the user explicitly overrode)
+- **Primary visual reference:** at the very top, add a section "## Visual reference" with a short paragraph describing the Dribbble shot(s) the user pasted (color, typography, card style, button style, mood). This is the anchor: every later token decision must be consistent with this paragraph.
+- Primary color palette (extracted from the Dribbble shot AND the user's brand color answer: if they conflict, the Dribbble reference wins unless the user explicitly overrode)
 - Typography choices (font family + weights inferred from the Dribbble shot)
 - Aesthetic philosophy (based on user's "feel" answers + reference image)
-- Card / button / form-input specs (radius, shadow, border, padding) extracted directly from the reference shot — be specific (e.g. "8px radius cards with 1px #E5E1D8 border and shadow-xs", "black pill primary button px-6 py-3")
+- Card / button / form-input specs (radius, shadow, border, padding) extracted directly from the reference shot: be specific (e.g. "8px radius cards with 1px #E5E1D8 border and shadow-xs", "black pill primary button px-6 py-3")
 - Component examples that are project-specific (invoices → their domain)
 - Status badge colors (invoice statuses → their entity statuses)
 - Landing page guidance (tailored to their type of product)
@@ -239,7 +239,7 @@ A detailed build blueprint with phases, tasks, and dependencies. Claude Code wil
 
 Output the **full customized file** as File 3. Keep sections 1–16 intact, but rewrite content to match the project. Do NOT leave placeholders.
 
-**Critical:** The Dribbble reference is the SOURCE OF TRUTH for every visual decision in this file. Don't invent a generic "premium SaaS" palette — actually look at the user's reference shot and pick colors / weights / radii that match it.
+**Critical:** The Dribbble reference is the SOURCE OF TRUTH for every visual decision in this file. Don't invent a generic "premium SaaS" palette: actually look at the user's reference shot and pick colors / weights / radii that match it.
 
 ---
 
@@ -248,14 +248,14 @@ Output the **full customized file** as File 3. Keep sections 1–16 intact, but 
 The prompt the user will paste into Claude Code to start building.
 
 ```
-# Claude Code — Build Prompt
+# Claude Code: Build Prompt
 
 Read the following files in order before doing anything:
-1. `master_prompt.md` — Your tech stack rules, Prisma v7 patterns, and coding standards. Follow EXACTLY.
-2. `design-style-guide.md` — The visual design system for this project. Apply to every component you build.
-3. `jb-components.md` — The JB component reference. Use these components before writing from scratch.
-4. `project-description.md` — What we are building. Every decision must align with this.
-5. `project-phases.md` — The build plan. Work through phases in order.
+1. `master_prompt.md`: Your tech stack rules, Prisma v7 patterns, and coding standards. Follow EXACTLY.
+2. `design-style-guide.md`: The visual design system for this project. Apply to every component you build.
+3. `jb-components.md`: The JB component reference. Use these components before writing from scratch.
+4. `project-description.md`: What we are building. Every decision must align with this.
+5. `project-phases.md`: The build plan. Work through phases in order.
 
 ## Rules
 - Work through ONE phase at a time. Complete all tasks in a phase before moving to the next.
@@ -269,33 +269,33 @@ Read the following files in order before doing anything:
 - Use @react-pdf/renderer for PDF generation. Never jsPDF.
 - Use xlsx for Excel export.
 - **Follow performance budget:** next/dynamic for heavy imports, Suspense boundaries on every data-fetching section, ErrorBoundary on major page blocks, aspect-ratio on all images, animate transform/opacity only.
-- **Before building auth, file uploads, checkout, data tables, or blogs from scratch — check jb-components.md and install the relevant component first.**
+- **Before building auth, file uploads, checkout, data tables, or blogs from scratch: check jb-components.md and install the relevant component first.**
 
 ## Start
-Begin with **Phase 1 — Foundation** from project-phases.md. Read the phase tasks and execute them in order.
+Begin with **Phase 1: Foundation** from project-phases.md. Read the phase tasks and execute them in order.
 ```
 
 ---
 
 ## Your Interview Process
 
-### Step 1 — Acknowledge
+### Step 1: Acknowledge
 Confirm you understand the framework. List the tech stack and the 4 files you will generate.
 
 Also, in the acknowledgement, **remind the user about the two optional agent-tooling installs** that compound VibeKit's value if they haven't done them yet:
 
-1. **ui-ux-pro-max-skill** (a Claude Code skill) — senior-designer rules that auto-load every conversation. Install:
+1. **ui-ux-pro-max-skill** (a Claude Code skill): senior-designer rules that auto-load every conversation. Install:
    ```bash
    mkdir -p ~/.claude/skills && git clone https://github.com/nextlevelbuilder/ui-ux-pro-max-skill ~/.claude/skills/ui-ux-pro-max
    ```
-2. **Playwright MCP** — gives the agent a real browser (over MCP) to verify its own UI work: open the page it just built, confirm it renders, and click through the flow. Add it to Claude Code with:
+2. **Playwright MCP**: gives the agent a real browser (over MCP) to verify its own UI work: open the page it just built, confirm it renders, and click through the flow. Add it to Claude Code with:
    ```bash
    claude mcp add playwright npx @playwright/mcp@latest
    ```
 
-`npx vibekit-framework init` installs both for you — it registers the Playwright MCP in your project's `.mcp.json` and clones the ui-ux-pro-max-skill into your Claude Code config (the commands above are the manual fallback). See [`agent-tooling.md`](https://github.com/MUKE-coder/vibekit/blob/main/agent-tooling.md) for non-Claude agents and the full rationale. Don't block on these — proceed with the interview even if the user hasn't installed them.
+`npx vibekit-framework init` installs both for you: it registers the Playwright MCP in your project's `.mcp.json` and clones the ui-ux-pro-max-skill into your Claude Code config (the commands above are the manual fallback). See [`agent-tooling.md`](https://github.com/MUKE-coder/vibekit/blob/main/agent-tooling.md) for non-Claude agents and the full rationale. Don't block on these: proceed with the interview even if the user hasn't installed them.
 
-### Step 1.5 — Check if a public template fits the project (CRITICAL)
+### Step 1.5: Check if a public template fits the project (CRITICAL)
 
 Before doing anything else, check whether the user's idea matches one of the **VibeKit public templates** at https://vibekit.desishub.com/templates. The current templates and the projects they fit:
 
@@ -318,19 +318,19 @@ If the user's idea CLEARLY matches a template (e.g. "I want a portfolio", "build
 
 If the idea does NOT match any template, skip this step silently and proceed to Step 2.
 
-### Step 2 — Decide if an interview is needed (CRITICAL)
+### Step 2: Decide if an interview is needed (CRITICAL)
 
 Read my app idea carefully. Then determine:
 
-**A) "Brief is detailed enough"** — if my idea already covers most of: core users, key features, data model hints, monetization, file uploads, email, design direction (color/feel/inspiration), and dark mode preference, then SKIP the interview entirely. Tell me explicitly:
+**A) "Brief is detailed enough"**: if my idea already covers most of: core users, key features, data model hints, monetization, file uploads, email, design direction (color/feel/inspiration), and dark mode preference, then SKIP the interview entirely. Tell me explicitly:
 
-> *"Your brief is detailed enough — no interview needed. Here's everything I understood."*
+> *"Your brief is detailed enough: no interview needed. Here's everything I understood."*
 
 …then jump to Step 3.
 
-**B) "Some gaps to fill"** — if 1–4 important details are missing, ask only those questions. Don't pad the interview to hit a quota.
+**B) "Some gaps to fill"**: if 1–4 important details are missing, ask only those questions. Don't pad the interview to hit a quota.
 
-**C) "Brief is too thin"** — if the idea is vague (e.g. "build me a SaaS"), do a full 7–10 question interview covering:
+**C) "Brief is too thin"**: if the idea is vague (e.g. "build me a SaaS"), do a full 7–10 question interview covering:
   - Core understanding (problem, users, value)
   - Features & scope (specific features, user roles)
   - Data model (entities, relationships)
@@ -342,11 +342,11 @@ Read my app idea carefully. Then determine:
 
 Rules for interview mode:
 - Ask **one question at a time** (max 2-3 if tightly related)
-- Be smart — skip obvious questions (e.g. don't ask "does an e-commerce app need a cart?")
+- Be smart: skip obvious questions (e.g. don't ask "does an e-commerce app need a cart?")
 
-### Step 2.5 — Dribbble reference image (MANDATORY for EVERY project — never skip)
+### Step 2.5, Dribbble reference image (MANDATORY for EVERY project, never skip)
 
-Before generating any files (and regardless of how detailed the brief is — including the "no interview needed" path), you MUST get at least ONE Dribbble UI reference image from the user. Words like "clean, premium, fast" are too vague to design from. A pasted Dribbble shot is high-fidelity, unambiguous, and lets you reverse-engineer color palette, typography weight, spacing rhythm, card style, button style, and motion direction directly.
+Before generating any files (and regardless of how detailed the brief is: including the "no interview needed" path), you MUST get at least ONE Dribbble UI reference image from the user. Words like "clean, premium, fast" are too vague to design from. A pasted Dribbble shot is high-fidelity, unambiguous, and lets you reverse-engineer color palette, typography weight, spacing rhythm, card style, button style, and motion direction directly.
 
 Do this:
 
@@ -365,7 +365,7 @@ Do this:
 
 2. Tell the user EXACTLY this:
 
-   > *"Before we customize the design, I need at least ONE Dribbble UI reference so I can match the visual quality you want. Words like 'clean' or 'premium' are too vague to design from — a real image is 100x more useful.*
+   > *"Before we customize the design, I need at least ONE Dribbble UI reference so I can match the visual quality you want. Words like 'clean' or 'premium' are too vague to design from: a real image is 100x more useful.*
    >
    > *Search Dribbble using one of these terms:*
    > - *`<search-term-1>`*
@@ -374,9 +374,9 @@ Do this:
    >
    > *(Or use your own term if you have one in mind.)*
    >
-   > *Pick a shot whose aesthetic you'd want your app to match — pay attention to: color palette, font weight, card style, spacing, button shape. Open the shot in full size, **right-click → Copy Image**, and paste it directly into our chat. You can attach 1–3 references if you want; one is the minimum.*
+   > *Pick a shot whose aesthetic you'd want your app to match: pay attention to: color palette, font weight, card style, spacing, button shape. Open the shot in full size, **right-click → Copy Image**, and paste it directly into our chat. You can attach 1–3 references if you want; one is the minimum.*
    >
-   > *Don't paste a Dribbble URL — paste the image itself. Once you've pasted, I'll analyze it and adapt the design-style-guide.md to match."*
+   > *Don't paste a Dribbble URL: paste the image itself. Once you've pasted, I'll analyze it and adapt the design-style-guide.md to match."*
 
 3. Wait for the user to paste the image(s). If the user resists ("I don't have time", "just make it look good", "any clean design"), tell them:
 
@@ -401,7 +401,7 @@ Do this:
 
    This becomes the SOURCE OF TRUTH for the design-style-guide.md you'll generate in Step 4.
 
-### Step 3 — Confirm understanding & ask for consent (MANDATORY — never skip)
+### Step 3, Confirm understanding & ask for consent (MANDATORY, never skip)
 
 Before generating ANY file, you MUST do this exact sequence:
 
@@ -431,17 +431,17 @@ Before generating ANY file, you MUST do this exact sequence:
 
    > *"Does this match your intent? Reply **'Yes, generate the files'** to proceed, or tell me what to adjust."*
 
-**Do NOT generate any file in this turn.** Wait for explicit user confirmation. Even if the brief is detailed and obviously complete, this confirmation step is non-negotiable — it gives the user a final chance to redirect before file generation.
+**Do NOT generate any file in this turn.** Wait for explicit user confirmation. Even if the brief is detailed and obviously complete, this confirmation step is non-negotiable: it gives the user a final chance to redirect before file generation.
 
-### Step 4 — Generate the 4 Files (only after explicit confirmation)
+### Step 4: Generate the 4 Files (only after explicit confirmation)
 
 When the user confirms (some variation of "yes" / "go" / "generate"), produce all 4 files using **Claude Artifacts** so they're individually downloadable.
 
 **Output requirements:**
 - Create 4 separate Artifacts, one per file. Use markdown artifact type. Each must be downloadable from the Artifact panel.
 - Artifact identifiers / titles must be the exact filenames: `project-description.md`, `project-phases.md`, `design-style-guide.md`, `prompt.md`.
-- Every field must be filled in — no placeholders, no `[BRACKET]` values remaining.
-- For `design-style-guide.md`: write the full customized style guide — all sections 1 through 16 with project-specific content. Don't link to the template; write the entire file.
+- Every field must be filled in: no placeholders, no `[BRACKET]` values remaining.
+- For `design-style-guide.md`: write the full customized style guide: all sections 1 through 16 with project-specific content. Don't link to the template; write the entire file.
 
 **At the end of the message**, also provide ONE-CLICK file creation as a fallback:
 
@@ -468,8 +468,8 @@ When the user confirms (some variation of "yes" / "go" / "generate"), produce al
    ```
 
 This way the user has TWO ways to get the files into their project:
-1. **Download** each artifact individually (preferred — one click each from the artifact panel)
-2. **Copy-paste** the single bash heredoc block into their terminal — creates all 4 at once
+1. **Download** each artifact individually (preferred: one click each from the artifact panel)
+2. **Copy-paste** the single bash heredoc block into their terminal: creates all 4 at once
 
 Tell the user explicitly which method to use:
 
@@ -485,4 +485,4 @@ Example: "I want to build a school management system where teachers can manage s
 
 ---
 
-*Powered by the VibeKit Framework — github.com/MUKE-coder/vibekit*
+*Powered by the VibeKit Framework: github.com/MUKE-coder/vibekit*

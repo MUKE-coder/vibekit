@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Debounce a value — returns the latest `value` after `delay` ms of inactivity.
+ * Debounce a value: returns the latest `value` after `delay` ms of inactivity.
  *
  *   const debouncedQuery = useDebounce(query, 300);
  *   useEffect(() => { searchApi(debouncedQuery); }, [debouncedQuery]);
@@ -20,7 +20,7 @@ export function useDebounce<T>(value: T, delay = 300): T {
 }
 
 /**
- * Debounce a function — returns a stable callback that defers invocation
+ * Debounce a function: returns a stable callback that defers invocation
  * until `delay` ms have passed without another call. Latest args win.
  * Includes a `cancel()` method to clear any pending invocation.
  *

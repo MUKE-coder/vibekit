@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Vertical activity feed with date grouping. Different from
- * `alternating-timeline` (the marketing primitive) — this is the audit
+ * `alternating-timeline` (the marketing primitive): this is the audit
  * / activity / comment-thread feed you see in a record detail page.
  *
  *   <ActivityTimeline

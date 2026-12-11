@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Responsive grid of KPI cards with built-in comparison-vs-previous-
- * period rendering. A more opinionated cousin of `StatCard` — give it an
+ * period rendering. A more opinionated cousin of `StatCard`: give it an
  * array and it lays out the whole row at once with consistent spacing,
  * trend arrows, and loading skeletons.
  *

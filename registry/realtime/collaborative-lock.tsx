@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { useChannel } from "@/hooks/use-channel";
 
 /**
- * "X is editing this record" — a soft collaborative lock for resources
+ * "X is editing this record": a soft collaborative lock for resources
  * that don't want simultaneous edits (invoices, settings pages, configs).
  *
  *   const { state, acquire, release, takeover, holder } = useCollaborativeLock(
@@ -115,7 +115,7 @@ export function useCollaborativeLock(channelName: string, options: UseCollaborat
     await channel.publish("lock.released", { holder: me });
   }, [me, channel]);
 
-  // The "take over" path — for the rare case where the lock holder is unreachable
+  // The "take over" path: for the rare case where the lock holder is unreachable
   // (closed tab without releasing). Acquiring blasts a new acquired event that wins.
   const takeover = React.useCallback(async () => {
     await acquire();
@@ -124,7 +124,7 @@ export function useCollaborativeLock(channelName: string, options: UseCollaborat
   // Release on unmount (page navigation, tab close).
   // WHY the refs + empty deps: callers pass `me` as an inline object, so with
   // [state, channel, me] the cleanup ran on EVERY render while the lock was
-  // held — clearing the heartbeat and publishing "lock.released" one render
+  // held: clearing the heartbeat and publishing "lock.released" one render
   // after acquiring it. This must fire on real unmount only, so it reads the
   // latest state/me/channel from refs instead of depending on them.
   const stateRef = React.useRef(state);
@@ -170,7 +170,7 @@ export function LockBanner({ holder, onTakeOver, className }: LockBannerProps) {
     >
       <Lock className="h-4 w-4 shrink-0" aria-hidden />
       <span className="flex-1">
-        <strong>{holder.name ?? "Someone"}</strong> is currently editing — changes are read-only until they release.
+        <strong>{holder.name ?? "Someone"}</strong> is currently editing: changes are read-only until they release.
       </span>
       {onTakeOver ? (
         <Button size="sm" variant="outline" onClick={onTakeOver}>
@@ -181,7 +181,7 @@ export function LockBanner({ holder, onTakeOver, className }: LockBannerProps) {
   );
 }
 
-/** Tiny status icon — for sidebars, breadcrumbs, anywhere you can't fit a banner. */
+/** Tiny status icon: for sidebars, breadcrumbs, anywhere you can't fit a banner. */
 export function LockBadge({ state, className }: { state: LockState; className?: string }) {
   if (state === "unlocked") return null;
   const Icon = state === "locked-by-me" ? LockOpen : Lock;

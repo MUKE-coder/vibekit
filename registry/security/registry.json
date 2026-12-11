@@ -92,7 +92,7 @@
       "name": "background-jobs",
       "type": "registry:lib",
       "title": "jobs.enqueue + defineJob (Upstash QStash)",
-      "description": "Typed QStash background-job runner. `enqueue(name, payload, { delay, cron })` from any server route; `defineJob(name, { schema, handler })` for the receiving route — verifies the QStash signature and validates the payload with Zod before running.",
+      "description": "Typed QStash background-job runner. `enqueue(name, payload, { delay, cron })` from any server route; `defineJob(name, { schema, handler })` for the receiving route: verifies the QStash signature and validates the payload with Zod before running.",
       "dependencies": ["@upstash/qstash", "zod"],
       "files": [
         {

@@ -61,7 +61,7 @@ export function useLocalStorage<T>(
           try {
             window.localStorage.setItem(key, JSON.stringify(resolved));
           } catch {
-            // quota exceeded / private mode — silently no-op
+            // quota exceeded / private mode: silently no-op
           }
         }
         return resolved;

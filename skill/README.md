@@ -1,6 +1,6 @@
-# VibeKit — Agent Rules Installation
+# VibeKit: Agent Rules Installation
 
-> **The fast path is `npx vibekit-framework init`** — it detects your agent, writes the
+> **The fast path is `npx vibekit-framework init`**: it detects your agent, writes the
 > right rules file, and installs the three framework files alongside it. See
 > [`cli/README.md`](../cli/README.md). Everything below is the manual
 > equivalent, kept for people who want to see exactly what lands where.
@@ -9,8 +9,8 @@ This folder ships TWO files that contain the same rules in two formats:
 
 | File | For | Format |
 |---|---|---|
-| [`SKILL.md`](./SKILL.md) | **Claude Code** | YAML frontmatter (`name`, `description`) — registers as the `/vibekit` slash-command skill |
-| [`AGENTS.md`](./AGENTS.md) | **Every other agent** (Cursor, Codex CLI, Cline, Windsurf, Gemini CLI, Aider, Continue, Cody, Junie) | Plain markdown — drop into the agent's auto-loaded rules path |
+| [`SKILL.md`](./SKILL.md) | **Claude Code** | YAML frontmatter (`name`, `description`): registers as the `/vibekit` slash-command skill |
+| [`AGENTS.md`](./AGENTS.md) | **Every other agent** (Cursor, Codex CLI, Cline, Windsurf, Gemini CLI, Aider, Continue, Cody, Junie) | Plain markdown: drop into the agent's auto-loaded rules path |
 
 Pick the install for your agent below. All commands assume you're at the root of your VibeKit project.
 
@@ -20,7 +20,7 @@ Pick the install for your agent below. All commands assume you're at the root of
 
 Two install options.
 
-### Project-local (recommended — travels with the repo)
+### Project-local (recommended: travels with the repo)
 
 ```bash
 mkdir -p .claude/skills/vibekit
@@ -63,7 +63,7 @@ curl -fsSL https://raw.githubusercontent.com/MUKE-coder/vibekit/main/skill/AGENT
   -o AGENTS.md
 ```
 
-Run `codex` in the project — the rules load automatically. (Note: you may already have an `AGENTS.md` from another tool — if so, append the contents instead of overwriting.)
+Run `codex` in the project, the rules load automatically. (Note: you may already have an `AGENTS.md` from another tool, if so, append the contents instead of overwriting.)
 
 ---
 
@@ -106,7 +106,7 @@ curl -fsSL https://raw.githubusercontent.com/MUKE-coder/vibekit/main/skill/AGENT
 
 ## Aider
 
-Aider doesn't auto-load — you reference the file via config. Add to `.aider.conf.yml`:
+Aider doesn't auto-load: you reference the file via config. Add to `.aider.conf.yml`:
 
 ```yaml
 read:
@@ -194,12 +194,12 @@ ln -sf AGENTS.md GEMINI.md
 
 ## Updating the rules
 
-The rules content changes as the framework evolves. To pull the latest version, re-run `npx vibekit-framework init --force`, or re-run the same `curl` command for your agent. The new file overwrites the old one — your project files are untouched.
+The rules content changes as the framework evolves. To pull the latest version, re-run `npx vibekit-framework init --force`, or re-run the same `curl` command for your agent. The new file overwrites the old one: your project files are untouched.
 
 ---
 
 ## Where this fits in the VibeKit workflow
 
-Install the rules in **Module 03 — Initialize the project** of the [tutorial](https://vibekit.desishub.com/tutorial). `npx vibekit-framework init` does this step *and* copies `master_prompt.md`, `jb-components.md` and `pre-deploy-review.md` into your project root in one command — the manual commands on this page are the fallback if you'd rather do it by hand or need a target the CLI doesn't cover yet.
+Install the rules in **Module 03: Initialize the project** of the [tutorial](https://vibekit.desishub.com/tutorial). `npx vibekit-framework init` does this step *and* copies `master_prompt.md`, `jb-components.md` and `pre-deploy-review.md` into your project root in one command: the manual commands on this page are the fallback if you'd rather do it by hand or need a target the CLI doesn't cover yet.
 
-If you skip this step, VibeKit still works — the agent reads the framework files manually when you paste `prompt.md` (the build prompt). Installing the rules just makes them load automatically without a long paste.
+If you skip this step, VibeKit still works: the agent reads the framework files manually when you paste `prompt.md` (the build prompt). Installing the rules just makes them load automatically without a long paste.

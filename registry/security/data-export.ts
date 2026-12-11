@@ -3,7 +3,7 @@
  * any number of Prisma models into a single zipped JSON archive, then
  * uploads it to private object storage and emails a signed URL.
  *
- * Designed as a background job — exports for active users can easily
+ * Designed as a background job: exports for active users can easily
  * be 10–100 MB. Queue from any user-facing route:
  *
  *   // app/api/account/export/route.ts
@@ -71,7 +71,7 @@ export async function exportUserData(userId: string, options: ExportOptions): Pr
   zip.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
 
   // `finalize()` resolves once the input is queued, NOT once the compressed
-  // output has been flushed — concatenating the chunks right after it yields a
+  // output has been flushed: concatenating the chunks right after it yields a
   // truncated (unopenable) archive. Wait for the stream to actually end, and
   // surface archiver errors instead of silently shipping a corrupt export.
   const archiveDone = new Promise<void>((resolve, reject) => {

@@ -6,7 +6,7 @@ import type { PrismaClient } from "./generated/prisma";
  * to `deletedAt: null` by default; "deleted" rows are recoverable via
  * `restore()` until they're permanently purged.
  *
- * SCHEMA RECIPE — add to every model that needs soft-delete:
+ * SCHEMA RECIPE: add to every model that needs soft-delete:
  *
  *   model Invoice {
  *     id        String    @id @default(cuid())
@@ -16,7 +16,7 @@ import type { PrismaClient } from "./generated/prisma";
  *     @@index([deletedAt])
  *   }
  *
- * USAGE — wrap your Prisma client with the extension:
+ * USAGE: wrap your Prisma client with the extension:
  *
  *   // lib/db.ts
  *   import { PrismaClient } from "@/lib/generated/prisma/client";
@@ -57,7 +57,7 @@ export function withSoftDelete<T extends PrismaClient>(client: T, models: Model[
   const enabled = new Set(models);
 
   /**
-   * Inject `deletedAt: null` — but ONLY when the caller hasn't said anything
+   * Inject `deletedAt: null`: but ONLY when the caller hasn't said anything
    * about `deletedAt` themselves.
    *
    * Spreading the injected filter after the caller's `where` clobbers it, which
@@ -73,7 +73,7 @@ export function withSoftDelete<T extends PrismaClient>(client: T, models: Model[
   }
 
   // Prisma's extension types are model-specific and we extend generically, so
-  // the argument is widened rather than suppressed with @ts-expect-error — a
+  // the argument is widened rather than suppressed with @ts-expect-error: a
   // suppression here would also hide real errors inside the extension body.
   return client.$extends({
     name: "soft-delete",
@@ -87,7 +87,7 @@ export function withSoftDelete<T extends PrismaClient>(client: T, models: Model[
           if (!model || !enabled.has(model)) return query(args);
           return query(withDeletedFilter(args));
         },
-        // Same filter as findFirst — without these, an OrThrow read happily
+        // Same filter as findFirst: without these, an OrThrow read happily
         // returns a soft-deleted row.
         async findFirstOrThrow({ model, args, query }) {
           if (!model || !enabled.has(model)) return query(args);
@@ -95,7 +95,7 @@ export function withSoftDelete<T extends PrismaClient>(client: T, models: Model[
         },
         // Prisma 5+ (`extendedWhereUnique`, GA since 4.16) allows non-unique
         // fields alongside the unique selector in findUnique's `where`, so the
-        // filter applies here too — otherwise `findUnique({ where: { id } })`
+        // filter applies here too: otherwise `findUnique({ where: { id } })`
         // happily returns a row the rest of the app treats as deleted.
         // On Prisma < 4.16 remove these two blocks and use findFirst instead.
         async findUnique({ model, args, query }) {
@@ -137,7 +137,7 @@ export async function softDelete<T extends { update: (...args: never[]) => Promi
   model: T,
   where: Record<string, unknown>,
 ) {
-  // @ts-expect-error — generic delegate type
+  // @ts-expect-error: generic delegate type
   return model.update({ where, data: { deletedAt: new Date() } });
 }
 
@@ -145,6 +145,6 @@ export async function restore<T extends { update: (...args: never[]) => Promise<
   model: T,
   where: Record<string, unknown>,
 ) {
-  // @ts-expect-error — generic delegate type
+  // @ts-expect-error: generic delegate type
   return model.update({ where, data: { deletedAt: null } });
 }

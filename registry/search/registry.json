@@ -5,7 +5,7 @@
       "name": "search-input",
       "type": "registry:component",
       "title": "SearchInput",
-      "description": "Standardised search box with leading icon, optional spinner, clear button, and a keyboard-shortcut hint slot. Pure UI — pair with `use-debounced-query` or your own state for the fetch.",
+      "description": "Standardised search box with leading icon, optional spinner, clear button, and a keyboard-shortcut hint slot. Pure UI: pair with `use-debounced-query` or your own state for the fetch.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["input"],
       "files": [
@@ -20,7 +20,7 @@
       "name": "sort-dropdown",
       "type": "registry:component",
       "title": "SortDropdown",
-      "description": "Reusable sort selector that pairs cleanly with useTableState — pick a field + flip direction. Active field label + directional arrow render in the trigger.",
+      "description": "Reusable sort selector that pairs cleanly with useTableState: pick a field + flip direction. Active field label + directional arrow render in the trigger.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["button", "dropdown-menu"],
       "files": [
@@ -80,7 +80,7 @@
       "name": "filter-bar",
       "type": "registry:component",
       "title": "FilterBar (composable faceted filters)",
-      "description": "Composable faceted filter bar that reads/writes through `useFilters`. Compound exports — `FilterBar.Multi`, `FilterBar.Single`, `FilterBar.Bool`, `FilterBar.DateRange`, `FilterBar.NumRange` — plus a Clear-all chip when any filter is active.",
+      "description": "Composable faceted filter bar that reads/writes through `useFilters`. Compound exports: `FilterBar.Multi`, `FilterBar.Single`, `FilterBar.Bool`, `FilterBar.DateRange`, `FilterBar.NumRange`: plus a Clear-all chip when any filter is active.",
       "dependencies": ["lucide-react", "date-fns"],
       "registryDependencies": [
         "badge",
@@ -120,7 +120,7 @@
       "name": "saved-views",
       "type": "registry:component",
       "title": "SavedViews (named filter+sort+columns combos)",
-      "description": "User-saved views — name + URL query string per page key, with create / rename / delete / set-default. Composes for free with `useTableState`, `useFilters`, `useColumnPreferences` because everything is already URL-driven. Pair with a `SavedView` Prisma table keyed by (ownerId, viewKey).",
+      "description": "User-saved views: name + URL query string per page key, with create / rename / delete / set-default. Composes for free with `useTableState`, `useFilters`, `useColumnPreferences` because everything is already URL-driven. Pair with a `SavedView` Prisma table keyed by (ownerId, viewKey).",
       "dependencies": ["lucide-react", "@tanstack/react-query"],
       "registryDependencies": [
         "button",
@@ -140,7 +140,7 @@
       "name": "quick-filters",
       "type": "registry:component",
       "title": "QuickFilters (preset chips)",
-      "description": "Preset filter chips above a list (All / Open / High priority / Stale > 7d). Different from `FilterBar` (every facet) and `SavedViews` (user-defined) — these are the *predefined* segments that come with the page. Optional `counts` prop renders server-supplied numeric badges per segment.",
+      "description": "Preset filter chips above a list (All / Open / High priority / Stale > 7d). Different from `FilterBar` (every facet) and `SavedViews` (user-defined): these are the *predefined* segments that come with the page. Optional `counts` prop renders server-supplied numeric badges per segment.",
       "registryDependencies": ["badge"],
       "files": [
         {
@@ -154,7 +154,7 @@
       "name": "facet-counts",
       "type": "registry:lib",
       "title": "computeFacetCounts + toSegmentCounts",
-      "description": "Server-side faceted-filter count computation. For each filter, returns the number of records matching its options *given everything else the user has applied* (the canonical 'what's left to choose' trick — excludes the facet's own value from its own where clause). Single round trip via Promise.all. Pair with `FilterBar.Multi.counts` and `QuickFilters.counts`.",
+      "description": "Server-side faceted-filter count computation. For each filter, returns the number of records matching its options *given everything else the user has applied* (the canonical 'what's left to choose' trick: excludes the facet's own value from its own where clause). Single round trip via Promise.all. Pair with `FilterBar.Multi.counts` and `QuickFilters.counts`.",
       "files": [
         {
           "path": "facet-counts.ts",

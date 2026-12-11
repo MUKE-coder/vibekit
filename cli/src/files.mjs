@@ -14,10 +14,27 @@ export const TEMPLATES_DIR = path.resolve(__dirname, "..", "templates");
  * download by hand from GitHub.
  */
 export const FRAMEWORK_FILES = [
-  { name: "master_prompt.md", purpose: "The coding constitution — rules the agent must follow" },
+  { name: "master_prompt.md", purpose: "The coding constitution: rules the agent must follow" },
   { name: "jb-components.md", purpose: "Component registry reference" },
   { name: "pre-deploy-review.md", purpose: "Security + performance audit prompt (before deploy)" },
   { name: "pre-design-review.md", purpose: "UI/UX design audit prompt (against your style guide)" },
+];
+
+/**
+ * The on-demand references. master_prompt.md names these in its conditional
+ * references section, so they are loaded when the work calls for them rather
+ * than on every turn. Installed as a folder to keep the project root readable.
+ */
+export const REFERENCE_FILES = [
+  { name: "references/README.md", purpose: "Index: which reference to read when" },
+  { name: "references/token-efficiency.md", purpose: "How not to burn tokens, with the settings to enforce it" },
+  { name: "references/verification.md", purpose: "A thing is done when it has been run" },
+  { name: "references/review-evidence.md", purpose: "Every review finding traces to something you ran" },
+  { name: "references/git-workflow.md", purpose: "Commit per phase, and what never gets committed" },
+  { name: "references/ui-skill-registry.md", purpose: "Index to the installed design skills" },
+  { name: "references/design-journal.md", purpose: "How a correction becomes a framework rule" },
+  { name: "references/framework-feedback.md", purpose: "Filing registry gaps and bugs while you work" },
+  { name: "references/registry-laws.md", purpose: "Catching what the typecheck cannot see" },
 ];
 
 /** Expands a leading `~` to the user's home directory. */
@@ -32,7 +49,7 @@ export async function readTemplate(name) {
   if (!existsSync(file)) {
     throw new Error(
       `Bundled template "${name}" is missing from this package (looked in ${TEMPLATES_DIR}).\n` +
-        `This is a packaging bug — please report it at https://github.com/MUKE-coder/vibekit/issues`,
+        `This is a packaging bug: please report it at https://github.com/MUKE-coder/vibekit/issues`,
     );
   }
   return readFile(file, "utf8");

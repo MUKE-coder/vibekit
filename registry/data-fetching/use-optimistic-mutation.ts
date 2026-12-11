@@ -22,7 +22,7 @@ import {
  *   update.mutate({ id: invoiceId, amount: 5000 });
  *
  * Pass `invalidateKeys` to also invalidate list/related queries after the
- * server confirms — typical pattern: optimistic on the detail query,
+ * server confirms: typical pattern: optimistic on the detail query,
  * invalidate the list query.
  */
 
@@ -30,17 +30,17 @@ type AnyError = Error;
 
 interface UseOptimisticMutationOptions<TData, TVariables>
   extends Omit<UseMutationOptions<TData, AnyError, TVariables>, "mutationFn"> {
-  /** The mutation function — the only thing you MUST supply. */
+  /** The mutation function: the only thing you MUST supply. */
   mutationFn: (variables: TVariables) => Promise<TData>;
   /**
    * The query key whose cached value we'll optimistically update + roll back
-   * on failure. Skip if you don't want optimistic updates — falls back to a
+   * on failure. Skip if you don't want optimistic updates: falls back to a
    * plain mutation with toast support.
    */
   queryKey?: QueryKey;
   /**
    * Receives the variables and the previous cached value, returns the new
-   * cached value. Pure — don't mutate `prev`.
+   * cached value. Pure: don't mutate `prev`.
    */
   applyOptimistic?: (variables: TVariables, prev: unknown) => unknown;
   /** Additional query keys to invalidate after the server confirms. */
@@ -76,7 +76,7 @@ export function useOptimisticMutation<TData = unknown, TVariables = void>(
     onErrorToast,
     toast = defaultToast(),
     // Pulled out of `rest` so the composed handlers below are the ones that
-    // actually run — see the spread-order note on the useMutation config.
+    // actually run: see the spread-order note on the useMutation config.
     onError: callerOnError,
     onSuccess: callerOnSuccess,
     onSettled: callerOnSettled,

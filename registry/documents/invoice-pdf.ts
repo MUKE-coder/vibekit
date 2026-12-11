@@ -1,6 +1,6 @@
 /**
  * Server-side invoice PDF generator using @react-pdf/renderer. Renders
- * a React tree directly to a PDF buffer — no headless browser needed.
+ * a React tree directly to a PDF buffer: no headless browser needed.
  *
  *   import { generateInvoicePdf } from "@/lib/invoice-pdf";
  *
@@ -207,7 +207,7 @@ function InvoiceDocument({ data }: { data: InvoicePdfData }) {
 
 export async function generateInvoicePdf(data: InvoicePdfData): Promise<Buffer> {
   // Called directly rather than via createElement: renderToBuffer requires a
-  // ReactElement<DocumentProps> — i.e. a <Document> element. Wrapping it in a
+  // ReactElement<DocumentProps>: i.e. a <Document> element. Wrapping it in a
   // component element would type the props as { data }, not DocumentProps.
   return renderToBuffer(InvoiceDocument({ data }));
 }

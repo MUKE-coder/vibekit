@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 /**
- * Playwright MCP — gives the agent a real browser (navigate, click, fill, read
+ * Playwright MCP: gives the agent a real browser (navigate, click, fill, read
  * accessibility snapshots) so it can verify its own UI work. This is the safe
  * standard config; it does NOT enable the RCE-equivalent browser_run_code_unsafe
  * tool.
@@ -21,7 +21,7 @@ export const PLAYWRIGHT_SERVER = {
  *
  * Agents not listed here (VS Code uses a different `servers` schema; Windsurf
  * uses a global file) get the standard `.mcp.json` plus a note to point their
- * client at it — we don't guess at global or differently-shaped configs.
+ * client at it: we don't guess at global or differently-shaped configs.
  */
 const MCP_TARGETS = {
   cursor: ".cursor/mcp.json",
@@ -44,7 +44,7 @@ async function mergeInto(absPath, { force }) {
       raw = await readFile(absPath, "utf8");
       config = raw.trim() ? JSON.parse(raw) : {};
     } catch {
-      // Don't clobber a file we can't parse — the user may have hand-edited it.
+      // Don't clobber a file we can't parse: the user may have hand-edited it.
       return "unparseable";
     }
     if (typeof config !== "object" || config === null || Array.isArray(config)) {

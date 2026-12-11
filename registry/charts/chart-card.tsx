@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
  *     <LineChart data={data} />
  *   </ChartCard>
  *
- * `fullscreen` is local state — the card expands to fill the viewport
+ * `fullscreen` is local state: the card expands to fill the viewport
  * while keeping its slot DOM stable so chart libraries don't re-render
  * from scratch.
  */
@@ -56,7 +56,7 @@ interface ChartCardProps {
   loading?: boolean;
   /** Empty-state message override (or pass `true` for the default). */
   empty?: boolean | React.ReactNode;
-  /** Slot height — apply via Tailwind classes. Default: "h-64". */
+  /** Slot height: apply via Tailwind classes. Default: "h-64". */
   bodyClassName?: string;
   className?: string;
   children: React.ReactNode;
@@ -151,7 +151,7 @@ export function ChartCard({
         </CardContent>
       </Card>
 
-      {/* Backdrop when fullscreen — clicks/escape collapse back */}
+      {/* Backdrop when fullscreen: clicks/escape collapse back */}
       {fullscreen ? (
         <div
           role="presentation"

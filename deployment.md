@@ -9,7 +9,7 @@
 1. [Pre-Deployment Checklist](#pre-deployment-checklist)
 2. [Vercel (Recommended)](#vercel-deployment)
 3. [Netlify (Alternative)](#netlify-deployment)
-4. [VPS — DigitalOcean / Hetzner (Advanced)](#vps-deployment)
+4. [VPS: DigitalOcean / Hetzner (Advanced)](#vps-deployment)
 5. [Custom Domain Setup](#custom-domain-setup)
 6. [Cloudflare DNS Configuration](#cloudflare-dns-configuration)
 7. [SSL Certificates](#ssl-certificates)
@@ -24,7 +24,7 @@
 Complete every item before deploying. Skipping these causes the most common post-deployment failures.
 
 ### Code Readiness
-- [ ] All environment variables are read from `process.env` — no hardcoded secrets anywhere in the code
+- [ ] All environment variables are read from `process.env`: no hardcoded secrets anywhere in the code
 - [ ] A `.env.example` file exists listing all required variables (with descriptions, no real values)
 - [ ] All Prisma migrations are committed to the repository
 - [ ] The `prisma generate` command runs without errors
@@ -34,7 +34,7 @@ Complete every item before deploying. Skipping these causes the most common post
 
 ### Auth Readiness
 - [ ] Login and signup work end-to-end in the current environment
-- [ ] Google OAuth works (if enabled) — Client ID and Secret are ready
+- [ ] Google OAuth works (if enabled): Client ID and Secret are ready
 - [ ] Redirect URLs are noted (you will need to add the production URL to Google Cloud Console)
 - [ ] Protected routes redirect to `/login` when no session exists
 
@@ -56,23 +56,23 @@ Complete every item before deploying. Skipping these causes the most common post
 
 Vercel is the recommended deployment platform for Next.js apps built with Claude Code. It requires zero configuration and deploys in under 2 minutes.
 
-### Step 1 — Push Your Code to GitHub
+### Step 1: Push Your Code to GitHub
 
 In Claude Code, download your project. Then:
 
 1. Create a new repository on [github.com](https://github.com)
 2. Push your code to the repository
 
-Alternatively, Claude Code has a built-in GitHub sync — use that if available.
+Alternatively, Claude Code has a built-in GitHub sync: use that if available.
 
-### Step 2 — Import Project to Vercel
+### Step 2: Import Project to Vercel
 
 1. Go to [vercel.com](https://vercel.com) and sign up or log in (use your GitHub account)
 2. Click **"Add New Project"**
 3. Under "Import Git Repository", find and select your GitHub repository
 4. Click **"Import"**
 
-### Step 3 — Configure the Project
+### Step 3: Configure the Project
 
 On the configuration screen:
 
@@ -82,7 +82,7 @@ On the configuration screen:
 - **Output Directory**: Leave as `.next` (default)
 - **Install Command**: Change to `pnpm install` if you use pnpm (recommended)
 
-### Step 4 — Add Environment Variables
+### Step 4: Add Environment Variables
 
 This is the most important step. Do not skip any variable.
 
@@ -95,7 +95,7 @@ Click **"Environment Variables"** and add each variable from your `.env.example`
 
 See [`environment-variables.md`](./environment-variables.md) for a step-by-step guide to getting each value.
 
-### Step 5 — Deploy
+### Step 5: Deploy
 
 Click **"Deploy"**. Vercel will:
 
@@ -106,7 +106,7 @@ Click **"Deploy"**. Vercel will:
 
 The first deploy takes 2–4 minutes. Subsequent deploys take 30–90 seconds.
 
-### Step 6 — Verify the Deployment
+### Step 6: Verify the Deployment
 
 1. Click the generated URL (e.g. `your-app.vercel.app`)
 2. Test login and signup
@@ -115,7 +115,7 @@ The first deploy takes 2–4 minutes. Subsequent deploys take 30–90 seconds.
 
 ### Automatic Deployments
 
-Every time you push to your GitHub `main` branch, Vercel automatically re-deploys. Every pull request gets a unique **Preview URL** — this is useful for testing before going live.
+Every time you push to your GitHub `main` branch, Vercel automatically re-deploys. Every pull request gets a unique **Preview URL**: this is useful for testing before going live.
 
 ### Vercel Environment Variable Tips
 
@@ -130,25 +130,25 @@ Every time you push to your GitHub `main` branch, Vercel automatically re-deploy
 
 Netlify is a good alternative to Vercel. Use it if you prefer Netlify's interface or already have a Netlify account.
 
-### Step 1 — Connect Repository
+### Step 1: Connect Repository
 
 1. Go to [netlify.com](https://netlify.com) and sign in
 2. Click **"Add new site"** → **"Import an existing project"**
 3. Choose GitHub and select your repository
 
-### Step 2 — Configure Build Settings
+### Step 2: Configure Build Settings
 
 - **Base directory**: Leave empty (or set to your project root)
 - **Build command**: `next build`
 - **Publish directory**: `.next`
 
-### Step 3 — Add Environment Variables
+### Step 3: Add Environment Variables
 
 1. Go to **Site Settings** → **Environment Variables**
 2. Add each variable individually
 3. Click **"Deploy site"** after adding all variables
 
-### Step 4 — Install the Next.js Runtime
+### Step 4: Install the Next.js Runtime
 
 Netlify requires a plugin for Next.js to work correctly:
 
@@ -167,11 +167,11 @@ Alternatively, add this to your `netlify.toml` file:
   package = "@netlify/plugin-nextjs"
 ```
 
-### Netlify vs Vercel — When to Choose
+### Netlify vs Vercel: When to Choose
 
 | Vercel | Netlify |
 |---|---|
-| Built for Next.js — zero config | Requires Next.js plugin |
+| Built for Next.js: zero config | Requires Next.js plugin |
 | Free tier: 100GB bandwidth/month | Free tier: 100GB bandwidth/month |
 | Better Next.js performance | More flexible for non-Next.js |
 | Easier automatic deployments | More control over build process |
@@ -184,15 +184,15 @@ Alternatively, add this to your `netlify.toml` file:
 Use a VPS (Virtual Private Server) when you need full control, want to save money at scale, or your app has specific requirements that Vercel/Netlify cannot meet.
 
 **Recommended providers:**
-- [Hetzner Cloud](https://hetzner.com/cloud) — Best price/performance. CX22 (2 vCPU, 4GB RAM) from €4.51/month
-- [DigitalOcean](https://digitalocean.com) — Great UX. Basic Droplet from $6/month
-- [Vultr](https://vultr.com) — Good global coverage from $6/month
+- [Hetzner Cloud](https://hetzner.com/cloud): Best price/performance. CX22 (2 vCPU, 4GB RAM) from €4.51/month
+- [DigitalOcean](https://digitalocean.com): Great UX. Basic Droplet from $6/month
+- [Vultr](https://vultr.com): Good global coverage from $6/month
 
 ### Prerequisites
 
-You will need basic comfort with a Linux terminal. This is the advanced path — use Vercel unless you have a specific reason to need a VPS.
+You will need basic comfort with a Linux terminal. This is the advanced path: use Vercel unless you have a specific reason to need a VPS.
 
-### Step 1 — Create a Server
+### Step 1: Create a Server
 
 On Hetzner (example):
 
@@ -200,16 +200,16 @@ On Hetzner (example):
 2. Create a new project
 3. Click **"Add Server"**
 4. Choose: Ubuntu 22.04, CX22 (or larger), your region
-5. Add your SSH key (or create one — see GitHub's guide)
+5. Add your SSH key (or create one: see GitHub's guide)
 6. Click **"Create & Buy Now"**
 
-### Step 2 — Connect to the Server
+### Step 2: Connect to the Server
 
 ```bash
 ssh root@YOUR_SERVER_IP
 ```
 
-### Step 3 — Install Required Software
+### Step 3: Install Required Software
 
 ```bash
 # Update system
@@ -224,7 +224,7 @@ nvm use 20
 # Install pnpm
 npm install -g pnpm
 
-# Install PM2 (process manager — keeps your app running)
+# Install PM2 (process manager: keeps your app running)
 npm install -g pm2
 
 # Install Nginx (reverse proxy)
@@ -234,7 +234,7 @@ apt install nginx -y
 apt install certbot python3-certbot-nginx -y
 ```
 
-### Step 4 — Clone and Build Your App
+### Step 4: Clone and Build Your App
 
 ```bash
 # Clone your repository
@@ -255,7 +255,7 @@ npx prisma migrate deploy
 pnpm build
 ```
 
-### Step 5 — Start the App with PM2
+### Step 5: Start the App with PM2
 
 ```bash
 # Start the app
@@ -267,7 +267,7 @@ pm2 startup
 # Run the command PM2 outputs
 ```
 
-### Step 6 — Configure Nginx
+### Step 6: Configure Nginx
 
 ```bash
 nano /etc/nginx/sites-available/myapp
@@ -300,7 +300,7 @@ nginx -t
 systemctl reload nginx
 ```
 
-### Step 7 — Add SSL with Certbot
+### Step 7: Add SSL with Certbot
 
 ```bash
 certbot --nginx -d yourdomain.com -d www.yourdomain.com
@@ -324,7 +324,7 @@ pm2 restart myapp
 
 ## Custom Domain Setup
 
-Regardless of whether you deploy to Vercel, Netlify, or a VPS — you need to configure your domain's DNS to point to your deployment.
+Regardless of whether you deploy to Vercel, Netlify, or a VPS: you need to configure your domain's DNS to point to your deployment.
 
 ### Buying a Domain
 
@@ -355,7 +355,7 @@ Configure these in Cloudflare (see next section).
 
 ## Cloudflare DNS Configuration
 
-### Step 1 — Add Your Domain to Cloudflare
+### Step 1: Add Your Domain to Cloudflare
 
 1. Go to [cloudflare.com](https://cloudflare.com) and sign up or log in
 2. Click **"Add a Site"**
@@ -363,7 +363,7 @@ Configure these in Cloudflare (see next section).
 4. Choose the **Free plan**
 5. Cloudflare will scan your existing DNS records
 
-### Step 2 — Update Your Nameservers
+### Step 2: Update Your Nameservers
 
 Cloudflare will give you two nameservers like:
 ```
@@ -375,7 +375,7 @@ Go to wherever you bought your domain and update the nameservers to these two va
 
 **Nameserver changes take 1–48 hours to propagate.** Usually it is under 30 minutes.
 
-### Step 3 — Add DNS Records for Vercel
+### Step 3: Add DNS Records for Vercel
 
 In your Cloudflare dashboard, go to **DNS** → **Records** and add:
 
@@ -389,9 +389,9 @@ In your Cloudflare dashboard, go to **DNS** → **Records** and add:
 |---|---|---|---|
 | CNAME | www | cname.vercel-dns.com | DNS only (grey cloud) |
 
-> ⚠️ Set Cloudflare proxy to **"DNS only" (grey cloud)** for Vercel records. Vercel handles its own CDN and SSL — enabling Cloudflare's proxy (orange cloud) can cause SSL conflicts.
+> ⚠️ Set Cloudflare proxy to **"DNS only" (grey cloud)** for Vercel records. Vercel handles its own CDN and SSL: enabling Cloudflare's proxy (orange cloud) can cause SSL conflicts.
 
-### Step 4 — Verify in Vercel
+### Step 4: Verify in Vercel
 
 Back in Vercel → Settings → Domains, your domain should show a green checkmark within a few minutes of DNS propagation.
 
@@ -408,9 +408,9 @@ Cloudflare provides free SSL in two modes:
 
 | Mode | What It Does | When to Use |
 |---|---|---|
-| **Flexible** | Encrypts browser ↔ Cloudflare only | Not recommended — insecure on origin |
+| **Flexible** | Encrypts browser ↔ Cloudflare only | Not recommended: insecure on origin |
 | **Full** | Encrypts browser ↔ Cloudflare ↔ server | Use with self-signed cert on server |
-| **Full (Strict)** | Encrypts everything with valid cert | **Recommended** — use with Certbot |
+| **Full (Strict)** | Encrypts everything with valid cert | **Recommended**: use with Certbot |
 
 For VPS, use Certbot (Step 7 in VPS section above) and set Cloudflare SSL to **Full (Strict)**.
 
@@ -420,14 +420,14 @@ For VPS, use Certbot (Step 7 in VPS section above) and set Cloudflare SSL to **F
 
 If you are using Resend for emails, you must verify your sending domain so emails land in the inbox and not in spam. This is a DNS configuration in Cloudflare.
 
-### Step 1 — Add Domain in Resend
+### Step 1: Add Domain in Resend
 
 1. Go to [resend.com](https://resend.com) and sign in
 2. Go to **Domains** → **Add Domain**
 3. Enter your domain (e.g. `myapp.com`)
 4. Resend will give you DNS records to add
 
-### Step 2 — Add Resend DNS Records in Cloudflare
+### Step 2: Add Resend DNS Records in Cloudflare
 
 Resend will ask you to add records that look like this (exact values will differ):
 
@@ -439,16 +439,16 @@ Resend will ask you to add records that look like this (exact values will differ
 
 Add each record in Cloudflare DNS → Records.
 
-> Set all Resend records to **"DNS only" (grey cloud)** — not proxied.
+> Set all Resend records to **"DNS only" (grey cloud)**: not proxied.
 
-### Step 3 — Verify in Resend
+### Step 3: Verify in Resend
 
 1. Go back to Resend → Domains
 2. Click **"Verify"** next to your domain
 3. Wait a few minutes for DNS to propagate
 4. Status should change to **"Verified"**
 
-### Step 4 — Update RESEND_FROM in Your App
+### Step 4: Update RESEND_FROM in Your App
 
 Make sure your emails are sent from your verified domain:
 
@@ -531,7 +531,7 @@ Run through every item after your first production deployment.
 ### Database Connection Fails in Production
 
 1. Check that `DATABASE_URL` is your Neon production database URL (not development)
-2. In Neon, make sure the database's **IP allowlist** includes Vercel's IPs (or set it to allow all — `0.0.0.0/0`)
+2. In Neon, make sure the database's **IP allowlist** includes Vercel's IPs (or set it to allow all: `0.0.0.0/0`)
 3. Add `?sslmode=require` to the end of your Neon connection string if not already present
 
 ### Emails Landing in Spam
@@ -542,11 +542,11 @@ Run through every item after your first production deployment.
 
 ### Custom Domain Not Working After Adding to Vercel
 
-1. Check that DNS records are set to **"DNS only"** (grey cloud) in Cloudflare — not proxied
+1. Check that DNS records are set to **"DNS only"** (grey cloud) in Cloudflare: not proxied
 2. Wait at least 10 minutes for DNS propagation
 3. Use [dnschecker.org](https://dnschecker.org) to verify your DNS records have propagated
 4. Check that the A record points to `76.76.21.21` (Vercel's IP)
 
 ---
 
-*Part of the [VibeKit Framework](./README.md) — github.com/MUKE-coder/vibekit*
+*Part of the [VibeKit Framework](./README.md): github.com/MUKE-coder/vibekit*

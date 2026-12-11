@@ -79,7 +79,7 @@ export function OrgSwitcher({
             <Avatar className="h-6 w-6">
               <AvatarImage src={active?.logoUrl ?? undefined} />
               <AvatarFallback className="text-[10px]">
-                {active ? initials(active.name) : "—"}
+                {active ? initials(active.name) : ": "}
               </AvatarFallback>
             </Avatar>
             <span className="min-w-0 flex-1 truncate text-left text-sm font-medium">

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Copies the framework files from the repo root into `cli/templates/` so the
- * published npm package is self-contained — `npx vibekit init` must work
+ * published npm package is self-contained: `npx vibekit init` must work
  * offline and must ship the exact file versions that were tested with it.
  *
  * Runs automatically on `prepack`. `templates/` is gitignored: it's generated,
@@ -18,10 +18,10 @@ const repoRoot = path.resolve(cliRoot, "..");
 const templatesDir = path.join(cliRoot, "templates");
 
 // A CRLF in the bin's shebang breaks `npx` on macOS/Linux ("env: node\r") and
-// mangles the Windows cmd-shim — this shipped once (v0.3.0) after a publish from
+// mangles the Windows cmd-shim: this shipped once (v0.3.0) after a publish from
 // a Windows (autocrlf) checkout. Rather than just error, NORMALIZE the executed
-// files to LF right before packing, so `npm publish` from any machine — even one
-// whose working copy is CRLF — always produces a correct package. Self-healing
+// files to LF right before packing, so `npm publish` from any machine: even one
+// whose working copy is CRLF: always produces a correct package. Self-healing
 // beats a guard that would block a solo maintainer mid-publish.
 for (const rel of ["bin/vibekit.mjs", "src/init.mjs", "src/mcp.mjs", "src/skills.mjs", "src/files.mjs", "src/agents.mjs", "src/ui.mjs"]) {
   const abs = path.join(cliRoot, rel);
@@ -41,6 +41,17 @@ const SOURCES = [
   ["pre-design-review.md", "pre-design-review.md"],
   ["skill/SKILL.md", "SKILL.md"],
   ["skill/AGENTS.md", "AGENTS.md"],
+  // The on-demand references. Loaded by master_prompt.md when the work
+  // calls for them, never on every turn.
+  ["references/README.md", "references/README.md"],
+  ["references/token-efficiency.md", "references/token-efficiency.md"],
+  ["references/verification.md", "references/verification.md"],
+  ["references/review-evidence.md", "references/review-evidence.md"],
+  ["references/git-workflow.md", "references/git-workflow.md"],
+  ["references/ui-skill-registry.md", "references/ui-skill-registry.md"],
+  ["references/design-journal.md", "references/design-journal.md"],
+  ["references/framework-feedback.md", "references/framework-feedback.md"],
+  ["references/registry-laws.md", "references/registry-laws.md"],
 ];
 
 const missing = SOURCES.filter(([src]) => !existsSync(path.join(repoRoot, src)));
@@ -48,7 +59,7 @@ const missing = SOURCES.filter(([src]) => !existsSync(path.join(repoRoot, src)))
 if (missing.length > 0) {
   console.error(`\n✖ bundle: ${missing.length} source file(s) missing from ${repoRoot}:`);
   for (const [src] of missing) console.error(`    - ${src}`);
-  console.error(`\nThe CLI cannot be packed without them — it would publish a broken init.`);
+  console.error(`\nThe CLI cannot be packed without them: it would publish a broken init.`);
   process.exit(1);
 }
 
@@ -56,6 +67,8 @@ await rm(templatesDir, { recursive: true, force: true });
 await mkdir(templatesDir, { recursive: true });
 
 for (const [src, dest] of SOURCES) {
+  // A dest may be nested (references/*.md), so make its directory first.
+  await mkdir(path.join(templatesDir, path.dirname(dest)), { recursive: true });
   await copyFile(path.join(repoRoot, src), path.join(templatesDir, dest));
   console.log(`  ✓ ${src} → templates/${dest}`);
 }

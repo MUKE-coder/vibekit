@@ -1,9 +1,9 @@
 /**
- * Notification digest scheduler — batches in-app notifications into a
+ * Notification digest scheduler: batches in-app notifications into a
  * single periodic email so high-volume users aren't drowned in per-event
  * messages.
  *
- *   1. App emits notifications via `notify(userId, type, data)` — the
+ *   1. App emits notifications via `notify(userId, type, data)`: the
  *      individual emails honour `prefs.email = true`.
  *   2. Users whose prefs are `prefs.email = false, prefs.digest = "daily" | "weekly"`
  *      accumulate notifications in the DB without an email send.
@@ -49,7 +49,7 @@ interface DigestRow {
 export function renderDigestText(items: DigestRow[]): { subject: string; text: string } {
   const subject = `Your ${items.length === 1 ? "update" : `${items.length} updates`}`;
   const lines = items.map(
-    (n) => `• ${n.title}${n.body ? ` — ${n.body}` : ""}${n.href ? `\n  ${n.href}` : ""}`,
+    (n) => `• ${n.title}${n.body ? `: ${n.body}` : ""}${n.href ? `\n  ${n.href}` : ""}`,
   );
   const text = ["Here's what happened since your last digest:", "", ...lines, ""].join("\n");
   return { subject, text };

@@ -89,7 +89,7 @@ export function usePrint() {
     }
     window.addEventListener("afterprint", cleanup);
 
-    // Some browsers don't fire afterprint reliably — guarantee cleanup
+    // Some browsers don't fire afterprint reliably: guarantee cleanup
     setTimeout(cleanup, 30_000);
 
     window.print();

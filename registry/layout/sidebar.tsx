@@ -33,11 +33,11 @@ interface SidebarLinkItem {
   label: string;
   href: string;
   icon?: LucideIcon;
-  /** Optional badge — string OR number. Hidden when sidebar is collapsed. */
+  /** Optional badge: string OR number. Hidden when sidebar is collapsed. */
   badge?: string | number;
   /** Restrict to roles. Empty / omitted = visible to all signed-in users. */
   roles?: string[];
-  /** Treat exact-match only (default false — startsWith match for active state). */
+  /** Treat exact-match only (default false: startsWith match for active state). */
   exact?: boolean;
 }
 
@@ -56,9 +56,9 @@ export type SidebarItem = SidebarLinkItem | SidebarGroupItem;
 
 interface SidebarProps {
   items: SidebarItem[];
-  /** Top of the sidebar — typically a logo. */
+  /** Top of the sidebar: typically a logo. */
   header?: React.ReactNode;
-  /** Bottom of the sidebar — typically a user menu / sign-out. */
+  /** Bottom of the sidebar: typically a user menu / sign-out. */
   footer?: React.ReactNode;
   /** Current user's role for role-based filtering. */
   userRole?: string | null;

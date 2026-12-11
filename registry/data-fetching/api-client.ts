@@ -28,7 +28,7 @@ interface ApiClientOptions {
   baseUrl?: string;
   /** Default headers merged into every request. */
   defaultHeaders?: HeadersInit;
-  /** Called before each request — return modified init or null to skip. */
+  /** Called before each request: return modified init or null to skip. */
   onRequest?: (path: string, init: RequestInit) => RequestInit | Promise<RequestInit>;
   /** Called on any non-2xx response before ApiError is thrown. */
   onError?: (error: ApiError) => void;
@@ -37,7 +37,7 @@ interface ApiClientOptions {
 type RequestBody = unknown;
 
 interface RequestOpts extends RequestInit {
-  /** Skip JSON parsing of the response — return Response instead. */
+  /** Skip JSON parsing of the response: return Response instead. */
   raw?: boolean;
   /** Inject query params (object → URLSearchParams). */
   params?: Record<string, string | number | boolean | null | undefined>;

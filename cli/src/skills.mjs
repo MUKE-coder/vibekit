@@ -21,7 +21,7 @@ function dirHasFiles(dir) {
 /**
  * Best-effort install of the ui-ux-pro-max-skill into the user-level Claude
  * skills directory. It is a Claude Code skill (a git repo of markdown), so the
- * only real install is a clone — this is the one init step that touches the
+ * only real install is a clone: this is the one init step that touches the
  * network, and it is deliberately NON-FATAL: on any failure init still succeeds
  * and prints the manual command.
  *

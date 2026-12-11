@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 /**
  * Register keyboard shortcuts with a tiny, typed API. Composable across
- * components — each call's listeners are auto-cleaned on unmount.
+ * components: each call's listeners are auto-cleaned on unmount.
  *
  *   useKeyboardShortcuts({
  *     "mod+k":         () => openCommandPalette(),
@@ -48,7 +48,7 @@ interface UseKeyboardShortcutsOptions {
 
 /**
  * Platform detection, evaluated lazily. WHY not a module-scope const: this
- * module is imported during SSR, where `navigator` doesn't exist — and even a
+ * module is imported during SSR, where `navigator` doesn't exist: and even a
  * guarded const would freeze at `false` on the server and then disagree with
  * the client on macOS, producing a hydration mismatch in `formatShortcut`.
  * Callers that render platform-specific glyphs should use `useIsMac()`, which
@@ -159,7 +159,7 @@ export function useKeyboardShortcuts(
 }
 
 /**
- * UI helper — pretty-print a shortcut for help dialogs.
+ * UI helper: pretty-print a shortcut for help dialogs.
  *
  * In a server-rendered page, pass `useIsMac()` so the markup matches on both
  * sides of hydration:

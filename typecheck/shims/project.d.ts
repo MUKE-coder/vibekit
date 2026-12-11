@@ -3,7 +3,7 @@
  *
  * Primitives are written to plug into an app that already has an auth layer, an
  * email sender, a route map, etc. Those imports are contract points, not
- * missing files — declaring them here keeps the harness focused on the
+ * missing files: declaring them here keeps the harness focused on the
  * registry's own code rather than flagging the seams by design.
  *
  * If a primitive imports something NOT listed here and not shipped by the

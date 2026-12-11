@@ -56,7 +56,7 @@ export function useIntersectionObserver<T extends Element = HTMLDivElement>(
 
     observer.observe(node);
     return () => observer.disconnect();
-    // initKey stands in for the observer init — see note above.
+    // initKey stands in for the observer init: see note above.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, freezeOnceVisible, initKey]);
 

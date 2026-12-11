@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Dismissible site-wide announcement banner. Persistence is keyed by an
- * `id` you supply — once the user dismisses an announcement with a given
+ * `id` you supply: once the user dismisses an announcement with a given
  * id, it stays dismissed across reloads (localStorage).
  *
  * Pair with the framework's image-first design rule by passing an
@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  *   <Banner
  *     id="v2-launch-2026-05"
  *     variant="info"
- *     title="We just shipped v2 — explore the new dashboard"
+ *     title="We just shipped v2: explore the new dashboard"
  *     action={<a href="/changelog" className="underline">See what's new</a>}
  *   />
  *
@@ -87,7 +87,7 @@ export function Banner({
     try {
       if (window.localStorage.getItem(storageKey) === "1") setDismissed(true);
     } catch {
-      /* private mode etc. — ignore */
+      /* private mode etc.: ignore */
     }
   }, [storageKey]);
 

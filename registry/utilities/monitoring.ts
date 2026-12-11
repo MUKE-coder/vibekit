@@ -117,7 +117,7 @@ export function setMonitoringContext(key: string, value: Record<string, unknown>
 }
 
 /**
- * Structured logger — one-liner methods for each level. Useful in
+ * Structured logger: one-liner methods for each level. Useful in
  * server routes where you want `logger.info(...)` reading style.
  */
 export const logger = {

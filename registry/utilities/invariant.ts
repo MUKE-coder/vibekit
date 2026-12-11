@@ -1,7 +1,7 @@
 /**
  * Dev-time assertion helpers. Use these instead of `if (!x) throw new Error()`
  * boilerplate. In production builds, the messages can be stripped by a minifier
- * keyed off the function name (the messages are descriptive — the throw still
+ * keyed off the function name (the messages are descriptive: the throw still
  * happens, just with a shorter payload).
  *
  *   invariant(user, "expected a user");

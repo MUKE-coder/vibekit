@@ -11,7 +11,7 @@ import { uploadFile, UploadError } from "@/lib/upload-file";
  * Drag-and-drop image upload with preview. Calls your server endpoint
  * (which returns a presigned URL via `signed-url`), uploads directly to
  * R2/S3 with progress, and emits the resulting publicUrl back to the
- * caller — typically wired into a React Hook Form field.
+ * caller: typically wired into a React Hook Form field.
  *
  *   <ImageUpload
  *     value={form.watch("avatarUrl")}
@@ -36,7 +36,7 @@ interface ImageUploadProps {
   onChange: (url: string | null) => void;
   /** Server endpoint that returns { url, key, publicUrl }. */
   endpoint: string;
-  /** Accept header — mime types CSV. Default: any image. */
+  /** Accept header: mime types CSV. Default: any image. */
   accept?: string;
   /** Max file size in megabytes. Default: 10. */
   maxSizeMb?: number;

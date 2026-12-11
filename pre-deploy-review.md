@@ -1,4 +1,4 @@
-# VibeKit — Pre-Deploy Code Review Prompt
+# VibeKit: Pre-Deploy Code Review Prompt
 
 > **When to use:** Run this prompt in Claude Code as the FINAL task before deploying to production. It performs a senior-level audit covering performance, security, background tasks, and resource usage.
 
@@ -6,7 +6,7 @@
 
 ---
 
-## The Prompt — copy everything below
+## The Prompt: copy everything below
 
 ```
 I need you to perform a comprehensive senior-level code review of my codebase.
@@ -174,27 +174,27 @@ For each vulnerability:
 
 ## 5. COPY INTEGRITY & DESIGN JUDGMENT
 
-### Fabricated Claims (treat as Critical — this is a liability issue, not a style issue):
+### Fabricated Claims (treat as Critical: this is a liability issue, not a style issue):
 
-Scan every user-facing page — landing, pricing, marketing sections, emails, PDF templates — for quantitative or factual claims that were INVENTED rather than supplied by me. Flag each one:
+Scan every user-facing page, landing, pricing, marketing sections, emails, PDF templates, for quantitative or factual claims that were INVENTED rather than supplied by me. Flag each one:
 - Conversion or performance metrics ("+47% conversion", "saves 12 hours a week", "3× more bookings")
 - Social proof counts ("trusted by 50,000+ teams", "2M invoices processed")
 - Benchmarks and comparisons ("10× faster", "99.99% uptime", "sub-50ms")
-- Testimonials — invented quotes, names, roles, companies, or avatars
+- Testimonials: invented quotes, names, roles, companies, or avatars
 - Customer or partner logos I never named
 - Pricing, plan limits, trial lengths, or money-back guarantees I never specified
 - Awards, press mentions, funding, or compliance badges (SOC 2, HIPAA, GDPR)
 
 These ship as factual claims by my business on the public web. Unlike a placeholder image, a fabricated statistic looks finished, so nobody catches it. For each one found, report the file path + line number and replace it with a visible placeholder (`—` plus a "metric to confirm" label) or remove the element. Do not substitute a different invented number.
 
-### Default-Nav Prompt (judgment call — flag for a decision, do NOT auto-"fix"):
+### Default-Nav Prompt (judgment call: flag for a decision, do NOT auto-"fix"):
 
-Look at the `<nav>` on the marketing pages. Does it match the generic AI-default shape — wordmark far left, 4–5 links centered, a single button far right, a hairline bottom border, sticky?
+Look at the `<nav>` on the marketing pages. Does it match the generic AI-default shape: wordmark far left, 4–5 links centered, a single button far right, a hairline bottom border, sticky?
 
-If yes, surface it as a question rather than a defect: *this is the shape every AI-generated site converges on — is it the deliberate choice here, or the default that got left in?* It is a perfectly good nav for many products. The point is that it should be chosen, not inherited. Note any product-specific reason to diverge (a search-first product, an app with a workspace switcher, a brand with a strong logotype that deserves more room).
+If yes, surface it as a question rather than a defect: *this is the shape every AI-generated site converges on: is it the deliberate choice here, or the default that got left in?* It is a perfectly good nav for many products. The point is that it should be chosen, not inherited. Note any product-specific reason to diverge (a search-first product, an app with a workspace switcher, a brand with a strong logotype that deserves more room).
 
 ### Transition & Motion Hygiene:
-- Any className containing `transition-all` — replace with an explicit property list (`transition-[transform,border-color,box-shadow]`, `transition-colors`, `transition-opacity`)
+- Any className containing `transition-all`: replace with an explicit property list (`transition-[transform,border-color,box-shadow]`, `transition-colors`, `transition-opacity`)
 - Interactive components missing any of the eight required states: default, hover, focus-visible, active, disabled, loading, error, success
 - Missing `overflow-x: clip` on both `html` and `body`
 - Grid tracks containing images declared as bare `1fr` instead of `minmax(0, 1fr)`
@@ -203,18 +203,18 @@ If yes, surface it as a question rather than a defect: *this is the shape every 
 
 Structure your review as:
 
-1. **Executive Summary** — high-level findings count and severity
-2. **Critical Issues** — must fix before production
+1. **Executive Summary**: high-level findings count and severity
+2. **Critical Issues**: must fix before production
    - Issue description
    - Code location
    - Risk/Impact
    - Fix with code example
-3. **High Priority Issues** — significant impact (same format)
-4. **Medium Priority Issues** — should address soon (same format)
-5. **Recommendations** — best practices and optimizations
-6. **Refactored Code Examples** — show before/after for major changes
-7. **Performance Metrics** — expected improvements where measurable
-8. **Security Checklist** — compliance items to verify
+3. **High Priority Issues**: significant impact (same format)
+4. **Medium Priority Issues**: should address soon (same format)
+5. **Recommendations**: best practices and optimizations
+6. **Refactored Code Examples**: show before/after for major changes
+7. **Performance Metrics**: expected improvements where measurable
+8. **Security Checklist**: compliance items to verify
 
 ## CONTEXT
 
@@ -242,4 +242,4 @@ After the review, write the findings to `pre-deploy-review-report.md` at the pro
 
 ---
 
-*Part of the VibeKit Framework — github.com/MUKE-coder/vibekit*
+*Part of the VibeKit Framework: github.com/MUKE-coder/vibekit*

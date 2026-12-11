@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Run a one-off async function and track `{ data, error, loading, refetch }`.
- * For full server-state caching, prefer React Query — this hook is for
+ * For full server-state caching, prefer React Query: this hook is for
  * smaller cases (a quick autocomplete lookup, a probe in a settings page,
  * loading data inside a Drawer when it opens) where pulling in React
  * Query is overkill.

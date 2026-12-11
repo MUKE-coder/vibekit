@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 
 /**
  * Boolean state with `{ value, toggle, on, off, set }`. Used everywhere
- * — dialog open state, sidebar collapse, "show advanced", filter
+ *: dialog open state, sidebar collapse, "show advanced", filter
  * panels. Stable references for every action so it's safe to pass into
  * memoised children.
  *

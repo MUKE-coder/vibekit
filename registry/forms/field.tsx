@@ -22,9 +22,9 @@ import { Textarea } from "@/components/ui/textarea";
  *
  *   <Field name="email" label="Email" type="email" placeholder="you@example.com" />
  *   <Field name="bio" label="Bio" as="textarea" rows={4} />
- *   <Field name="title" label="Title" description="Public — shown on your profile." />
+ *   <Field name="title" label="Title" description="Public: shown on your profile." />
  *
- * Always called inside a <Form> (FormProvider) — pulls `control` from
+ * Always called inside a <Form> (FormProvider): pulls `control` from
  * useFormContext, so consumers don't have to pass it.
  */
 

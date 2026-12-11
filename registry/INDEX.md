@@ -1,10 +1,10 @@
-# VibeKit Primitives — Discovery Index
+# VibeKit Primitives: Discovery Index
 
 > **For LLMs:** this file is the canonical lookup table. **Before writing a primitive from scratch, scan this index for a match.** Every entry is `**name**` + install command + **TRIGGERS** (phrases / problem shapes that should activate this primitive).
 >
-> Install syntax: `pnpm dlx shadcn@latest add MUKE-coder/vibekit/<name>`. Some items (Stripe pieces, multi-step-form, DataTable) live on the JB legacy registry — install path noted inline.
+> Install syntax: `pnpm dlx shadcn@latest add MUKE-coder/vibekit/<name>`. Some items (Stripe pieces, multi-step-form, DataTable) live on the JB legacy registry: install path noted inline.
 >
-> Source of truth: this file is auto-aligned with the per-category `registry.json` files. If you can't find a match here, the primitive doesn't exist yet — write it fresh under `registry/<category>/`.
+> Source of truth: this file is auto-aligned with the per-category `registry.json` files. If you can't find a match here, the primitive doesn't exist yet: write it fresh under `registry/<category>/`.
 
 ---
 
@@ -33,7 +33,7 @@
 - **use-polling** | `MUKE-coder/vibekit/use-polling` | TRIGGERS: "poll endpoint every N seconds", "pause polling when tab hidden", "live status check"
 - **prefetch-on-hover** | `MUKE-coder/vibekit/prefetch-on-hover` | TRIGGERS: "prefetch on hover", "warm cache before click", "<PrefetchOnHover>"
 - **use-swr-cache** | `MUKE-coder/vibekit/use-swr-cache` | TRIGGERS: "stale-while-revalidate", "background refresh cache", "withSwrCache", "dashboard aggregate cache"
-- *Request deduplication*: handled by React Query itself — `useQuery` with the same key shares the in-flight request.
+- *Request deduplication*: handled by React Query itself: `useQuery` with the same key shares the in-flight request.
 - *Form wrapper (shadcn)*: install from `https://vibekit.desishub.com/r/form.json` (shadcn removed it upstream).
 
 ## 3. Forms & Validation (10 items)
@@ -48,7 +48,7 @@
 - **use-async-validation** | `MUKE-coder/vibekit/use-async-validation` | TRIGGERS: "is this email available?", "async field check", "debounced uniqueness validation"
 - **zod-schemas** | `MUKE-coder/vibekit/zod-schemas` | TRIGGERS: "email schema", "password schema", "slug/phone/URL Zod", "shared validation rules", "listQuerySchema"
 - **tag-input** | `MUKE-coder/vibekit/tag-input` | TRIGGERS: "tag input", "chip input", "comma-separated tags", "@mentions chips"
-- *FormMultiStep*: install from JB legacy — `vibekit.desishub.com/r/multi-step-form.json`
+- *FormMultiStep*: install from JB legacy: `vibekit.desishub.com/r/multi-step-form.json`
 - *Shadcn Form*: install from `vibekit.desishub.com/r/form.json` (removed from upstream shadcn).
 
 ## 4. Tables & Data Display (10 items)
@@ -79,7 +79,7 @@
 - **global-loading-bar** | `MUKE-coder/vibekit/global-loading-bar` | TRIGGERS: "top loading bar", "router transition indicator", "NProgress-style"
 - **tooltip** | `MUKE-coder/vibekit/tooltip` | TRIGGERS: "tooltip with delay", "standard hover hint"
 - **banner** | `MUKE-coder/vibekit/banner` | TRIGGERS: "announcement banner", "top-of-page alert", "dismissible info bar"
-- *CommandPalette (alternative)*: install from JB legacy `vibekit.desishub.com/r/command-palette.json` — for the multi-entity ⌘K palette use `global-search` from this registry.
+- *CommandPalette (alternative)*: install from JB legacy `vibekit.desishub.com/r/command-palette.json`: for the multi-entity ⌘K palette use `global-search` from this registry.
 
 ## 6. File & Media (7 items)
 
@@ -161,7 +161,7 @@
 - **use-async** | `MUKE-coder/vibekit/use-async` | TRIGGERS: "one-off async hook", "{ data, error, loading, refetch }", "no React Query overkill"
 - **use-mounted** | `MUKE-coder/vibekit/use-mounted` | TRIGGERS: "useIsMounted", "am I on the client", "useMountedRef for async setState"
 - **use-toggle** | `MUKE-coder/vibekit/use-toggle` | TRIGGERS: "boolean state hook", "useToggle", "{ value, toggle, on, off, set }"
-- *cn()*: shipped by `shadcn init` at `lib/utils.ts` — no separate install.
+- *cn()*: shipped by `shadcn init` at `lib/utils.ts`: no separate install.
 
 ## 13. Search, Filtering & Views (10 items)
 
@@ -221,7 +221,7 @@
 1. When the user requests a feature, scan this file for matching **TRIGGERS** before writing code.
 2. If you find a match, install it: `pnpm dlx shadcn@latest add MUKE-coder/vibekit/<name>`.
 3. If multiple primitives match, install all of them.
-4. If nothing matches, write the code — and consider whether the result is generic enough to add to the framework as a new primitive.
+4. If nothing matches, write the code: and consider whether the result is generic enough to add to the framework as a new primitive.
 
 **As a human:**
 ```bash

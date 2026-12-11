@@ -18,7 +18,7 @@
  * however your project resolves a key into a viewable URL (CDN domain,
  * R2 public bucket, or another presigned download URL).
  *
- * Uses XHR (not fetch) so progress events work — `fetch` doesn't expose
+ * Uses XHR (not fetch) so progress events work: `fetch` doesn't expose
  * upload progress in the browser yet.
  */
 

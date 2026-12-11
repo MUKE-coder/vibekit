@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Threaded comments with @mentions and live updates. Composes the
- * existing realtime stack — `useChannel` listens for `comment.created`
+ * existing realtime stack: `useChannel` listens for `comment.created`
  * / `comment.deleted` so every viewer sees new comments without
  * polling. Suggestion picker is keyboard-driven (↑↓ then Enter).
  *
@@ -114,7 +114,7 @@ export function CommentsThread({
           </li>
         ) : comments.length === 0 ? (
           <li className="rounded-md border border-dashed border-border p-4 text-center text-sm text-muted-foreground">
-            No comments yet — start the conversation.
+            No comments yet: start the conversation.
           </li>
         ) : (
           comments.map((c) => (

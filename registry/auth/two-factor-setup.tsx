@@ -342,7 +342,7 @@ function BackupCodes({ codes, onDone }: { codes: string[]; onDone: () => void })
         </div>
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-foreground">
-            Two-factor auth enabled — save your backup codes
+            Two-factor auth enabled: save your backup codes
           </h2>
           <p className="text-sm text-muted-foreground">
             Use a backup code if you ever lose access to your authenticator app. Each code works once.

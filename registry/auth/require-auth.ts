@@ -20,11 +20,11 @@ import { auth } from "@/lib/auth";
  *     return <Dashboard userId={user.id} />;
  *   }
  *
- * The thrown error is caught by Next.js — pair with a global `error.tsx` or
+ * The thrown error is caught by Next.js: pair with a global `error.tsx` or
  * convert to a 401 response in your route handler.
  *
  * Assumes `@/lib/auth` exports a Better Auth instance (the canonical
- * VibeKit setup — see master_prompt.md). Adapt the `auth.api.getSession`
+ * VibeKit setup: see master_prompt.md). Adapt the `auth.api.getSession`
  * call if your auth client differs.
  */
 

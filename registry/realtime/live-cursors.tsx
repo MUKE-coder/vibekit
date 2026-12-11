@@ -6,7 +6,7 @@ import { useChannel } from "@/hooks/use-channel";
 import { cn } from "@/lib/utils";
 
 /**
- * Live cursors — every viewer in a `channelName` sees every other
+ * Live cursors: every viewer in a `channelName` sees every other
  * viewer's cursor as a coloured arrow + name label. Useful in docs,
  * boards, design tools, support sessions.
  *

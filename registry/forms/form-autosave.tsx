@@ -21,7 +21,7 @@ import { useDebounce } from "@/hooks/use-debounce";
  *   <FormAutosaveIndicator status={status} />
  *
  * Skips the initial render (no save on mount) and skips when the form
- * has validation errors — only saves when the schema passes.
+ * has validation errors: only saves when the schema passes.
  */
 
 export type AutosaveStatus =
@@ -64,7 +64,7 @@ export function useFormAutosave<V extends FieldValues>(
   }, [save]);
 
   React.useEffect(() => {
-    // Consume the mount run before the `enabled` check — useDebounce seeds its
+    // Consume the mount run before the `enabled` check: useDebounce seeds its
     // state with the initial snapshot, so this effect always fires once on mount
     // with unchanged values and must never save.
     if (initial.current) {
@@ -73,7 +73,7 @@ export function useFormAutosave<V extends FieldValues>(
     }
     if (!enabled) return;
 
-    // Skip if there are validation errors — wait for them to clear
+    // Skip if there are validation errors: wait for them to clear
     if (Object.keys(form.formState.errors).length > 0) {
       return;
     }
@@ -83,7 +83,7 @@ export function useFormAutosave<V extends FieldValues>(
     }
 
     let cancelled = false;
-    // Read live values here rather than deserialising the debounced string —
+    // Read live values here rather than deserialising the debounced string: 
     // JSON round-tripping would flatten Dates/undefined and break rich fields.
     const snapshot = form.getValues();
     (async () => {

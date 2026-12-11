@@ -1,5 +1,5 @@
 /**
- * Admin "Log in as user" — impersonation primitive. Lets a privileged
+ * Admin "Log in as user": impersonation primitive. Lets a privileged
  * operator (support, owner) act as another user with a strict audit
  * trail and a clearly visible exit path.
  *
@@ -44,7 +44,7 @@ const ALLOWED_ACTOR_ROLES = ["OWNER", "ADMIN", "SUPPORT"];
 /**
  * The cookie is signed, not just encoded. Without a signature any authenticated
  * user could mint `base64url(JSON.stringify({ actorId: <their id>, targetId: <victim> }))`
- * and `resolveImpersonatedUser` would hand them the victim's account — the
+ * and `resolveImpersonatedUser` would hand them the victim's account: the
  * `actorId === actor.id` check alone is worthless because the attacker controls
  * both sides of it.
  */
@@ -53,7 +53,7 @@ function signingSecret(): string {
     process.env.IMPERSONATION_SECRET ?? process.env.AUTH_SECRET ?? process.env.BETTER_AUTH_SECRET;
   if (!secret) {
     throw new Error(
-      "IMPERSONATION_SECRET (or AUTH_SECRET) must be set to use impersonation — the cookie is HMAC-signed.",
+      "IMPERSONATION_SECRET (or AUTH_SECRET) must be set to use impersonation: the cookie is HMAC-signed.",
     );
   }
   return secret;
@@ -127,7 +127,7 @@ export async function startImpersonation({ actorId, targetId, reason }: StartArg
       data: { action: "impersonation.start", actorId, targetId, meta: { reason } },
     });
   } catch {
-    /* audit log table optional — already logged via monitoring above */
+    /* audit log table optional: already logged via monitoring above */
   }
 }
 

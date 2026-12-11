@@ -7,15 +7,15 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
- * Lightweight inline preview for the common file types — image, PDF, video,
- * audio, plain text — with a graceful icon + download fallback for
+ * Lightweight inline preview for the common file types: image, PDF, video,
+ * audio, plain text: with a graceful icon + download fallback for
  * everything else.
  *
  *   <FilePreview src={url} name="contract.pdf" />
  *   <FilePreview src={url} name="screenshot.png" mimeType="image/png" />
  *
  * For a multi-file gallery / lightbox, compose <FilePreview> inside your
- * own carousel — this is the single-asset preview block.
+ * own carousel: this is the single-asset preview block.
  */
 
 interface FilePreviewProps extends React.HTMLAttributes<HTMLDivElement> {

@@ -1,11 +1,11 @@
 import type * as React from "react";
 
 /**
- * `notify(userId, type, data)` — one server-side call that produces BOTH
+ * `notify(userId, type, data)`: one server-side call that produces BOTH
  * an in-app notification row AND a transactional email, respecting each
  * recipient's preferences.
  *
- * The helper is generic over your project's notification "types" —
+ * The helper is generic over your project's notification "types": 
  * declare them once and the helper knows which email template to render
  * for each and which in-app payload to write.
  *
@@ -71,7 +71,7 @@ import type * as React from "react";
 
 type EmailPayload = {
   subject: string;
-  /** React Email template — pass JSX. */
+  /** React Email template: pass JSX. */
   react: React.ReactElement;
 };
 

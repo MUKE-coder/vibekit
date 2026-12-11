@@ -1,8 +1,8 @@
 # Contributing to VibeKit
 
-Thanks for considering a contribution. VibeKit is community-driven — every component in the registry was built by someone shipping with AI agents in production.
+Thanks for considering a contribution. VibeKit is community-driven: every component in the registry was built by someone shipping with AI agents in production.
 
-This guide covers the most common contribution: **adding a new component to the JB Component Registry**. Other contributions (docs fixes, bug reports, framework refinements) are also welcome — open an issue or PR.
+This guide covers the most common contribution: **adding a new component to the JB Component Registry**. Other contributions (docs fixes, bug reports, framework refinements) are also welcome: open an issue or PR.
 
 ---
 
@@ -23,10 +23,10 @@ A VibeKit component is **production-ready, opinionated, and reusable across proj
 
 ### Good fit
 
-- **Solves a recurring need** — auth, payments, file uploads, data tables, dashboards, AI features, search, charts.
-- **Self-contained** — installs with one `pnpm dlx shadcn@latest add <url>` and works on a fresh Next.js 16 project.
-- **Documented** — has a doc page (your blog, your GitHub README, anywhere accessible) explaining usage.
-- **Aligned with the stack** — Next.js 16 App Router, TypeScript, Tailwind v4, shadcn/ui, Prisma v7 if it touches the DB.
+- **Solves a recurring need**: auth, payments, file uploads, data tables, dashboards, AI features, search, charts.
+- **Self-contained**: installs with one `pnpm dlx shadcn@latest add <url>` and works on a fresh Next.js 16 project.
+- **Documented**: has a doc page (your blog, your GitHub README, anywhere accessible) explaining usage.
+- **Aligned with the stack**: Next.js 16 App Router, TypeScript, Tailwind v4, shadcn/ui, Prisma v7 if it touches the DB.
 
 ### Not a good fit
 
@@ -106,7 +106,7 @@ All component metadata lives in one file: `web/src/lib/components-data.ts`. Appe
 {
   slug: "my-component",
   name: "My Component",
-  tagline: "One sentence — what it does, who it's for.",
+  tagline: "One sentence: what it does, who it's for.",
   category: "data", // auth | marketing | data | commerce | files | content | api | forms | hero | saas | productivity | team | documents | animation
   categoryLabel: "Data",
   install: "pnpm dlx shadcn@latest add https://your-registry.com/r/my-component.json",
@@ -124,7 +124,7 @@ All component metadata lives in one file: `web/src/lib/components-data.ts`. Appe
   ],
 
   features: [
-    "Bullet point — what it does (a feature, not marketing fluff)",
+    "Bullet point: what it does (a feature, not marketing fluff)",
     "Another bullet",
     "3–6 bullets total is the sweet spot",
   ],
@@ -147,7 +147,7 @@ All component metadata lives in one file: `web/src/lib/components-data.ts`. Appe
 | Field | Description |
 |---|---|
 | `slug` | URL-safe identifier. Becomes `/components/<slug>`. Lowercase, hyphens, no spaces. |
-| `name` | Display name. Title case. Brief — "JB Better Auth UI" beats "The JB Better Auth UI Component System". |
+| `name` | Display name. Title case. Brief: "JB Better Auth UI" beats "The JB Better Auth UI Component System". |
 | `tagline` | One sentence under 100 characters. What it does + who it's for. |
 | `category` | One of: `auth` \| `marketing` \| `data` \| `commerce` \| `files` \| `content` \| `api` \| `forms` \| `hero` \| `saas` \| `productivity` \| `team` \| `documents` \| `animation`. Propose a new one in the PR if none fit. |
 | `categoryLabel` | Display label for the category. |
@@ -157,7 +157,7 @@ All component metadata lives in one file: `web/src/lib/components-data.ts`. Appe
 | `envVars` | Each env var with name + description of where to obtain it. Omit field if none. |
 | `features` | 3–6 bullet points describing capabilities. No marketing fluff. |
 | `whenToUse` / `whenNotToUse` | One sentence each. Honest about tradeoffs. |
-| `filesAdded` | Every route, API endpoint, component, and schema change the install creates. **This is the most-checked field — be exhaustive.** |
+| `filesAdded` | Every route, API endpoint, component, and schema change the install creates. **This is the most-checked field: be exhaustive.** |
 
 ### Adding a new category
 
@@ -177,7 +177,7 @@ Before you open the PR, confirm:
 - [ ] Component is production-ready and documented (not a half-built prototype).
 - [ ] Install command works end-to-end on a fresh Next.js 16 project.
 - [ ] Schema entry includes every required field.
-- [ ] `filesAdded` is accurate — every route, API, component, schema change.
+- [ ] `filesAdded` is accurate: every route, API, component, schema change.
 - [ ] Env vars are enumerated with where to obtain them.
 - [ ] Component category fits one of the existing categories OR you propose a new one in the PR.
 - [ ] Component does not duplicate an existing JB component (check `/components` first).
@@ -199,7 +199,7 @@ If we reject, we'll explain why and suggest where it might land instead.
 
 ### Documentation fixes
 
-Spot a typo, broken link, outdated screenshot? Open a PR directly — no schema needed.
+Spot a typo, broken link, outdated screenshot? Open a PR directly: no schema needed.
 
 ### Framework refinements
 
@@ -231,4 +231,4 @@ VibeKit is a small project. We're optimizing for **quality of components** over 
 
 Thanks for shipping with us.
 
-— JB & contributors
+JB & contributors

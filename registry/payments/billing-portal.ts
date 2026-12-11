@@ -2,7 +2,7 @@ import Stripe from "stripe";
 
 /**
  * One-line helper to bounce a user into Stripe's hosted Customer Portal
- * — they manage subscriptions, payment methods, and download invoices
+ *: they manage subscriptions, payment methods, and download invoices
  * without your app having to build any billing UI.
  *
  *   // Server action / API route:
@@ -12,7 +12,7 @@ import Stripe from "stripe";
  *   return NextResponse.redirect(url);
  *
  * Configure the portal once in the Stripe dashboard
- * (https://dashboard.stripe.com/settings/billing/portal) — what plans
+ * (https://dashboard.stripe.com/settings/billing/portal): what plans
  * users can switch to, whether they can cancel, etc.
  */
 
@@ -28,7 +28,7 @@ function getStripe(): Stripe {
 interface CreateBillingPortalOptions {
   /** Where Stripe sends the user after they're done (or hit "Return"). */
   returnUrl: string;
-  /** Optional Stripe portal configuration id (advanced — most apps leave undefined). */
+  /** Optional Stripe portal configuration id (advanced: most apps leave undefined). */
   configurationId?: string;
   /** Optional locale override (e.g. "fr", "es", "auto"). */
   locale?: Stripe.BillingPortal.SessionCreateParams.Locale;

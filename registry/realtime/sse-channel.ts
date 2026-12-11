@@ -1,14 +1,14 @@
 /**
- * Server-Sent Events helpers — a lighter-weight alternative to WebSocket
+ * Server-Sent Events helpers: a lighter-weight alternative to WebSocket
  * for one-way server → client streaming (notifications, live record
  * updates, log tails). Two halves:
  *
- *   1. `defineSseRoute({ subscribe })` — Server: returns the route
+ *   1. `defineSseRoute({ subscribe })`: Server: returns the route
  *      handler. `subscribe` registers callbacks with your pub/sub
  *      (Upstash Pub/Sub, Redis Streams, your own queue) and returns an
  *      unsubscribe fn.
  *
- *   2. `useSseChannel(url, onMessage)` — Client: maintains a connection,
+ *   2. `useSseChannel(url, onMessage)`: Client: maintains a connection,
  *      auto-reconnects with exponential back-off, JSON-parses events.
  *
  * USAGE (server):
@@ -111,7 +111,7 @@ export function defineSseRoute(options: DefineSseRouteOptions) {
 
         // Registered BEFORE awaiting `subscribe`: a client that disconnects
         // during that await has already fired `abort`, and a listener added
-        // afterwards never runs — leaking the heartbeat interval and the
+        // afterwards never runs: leaking the heartbeat interval and the
         // pub/sub subscription for the lifetime of the process.
         req.signal.addEventListener("abort", teardown);
 

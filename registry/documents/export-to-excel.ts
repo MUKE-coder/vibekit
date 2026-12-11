@@ -1,5 +1,5 @@
 /**
- * Lazy-loaded Excel export — keeps the `xlsx` library (~430KB minified)
+ * Lazy-loaded Excel export: keeps the `xlsx` library (~430KB minified)
  * out of your initial bundle. The dynamic import only fires when the
  * user actually clicks Export.
  *
@@ -15,7 +15,7 @@
  *   });
  *
  * Pair with the framework's master_prompt → LAZY LOADING rule. Don't
- * import this from a server component — it's a browser-only helper.
+ * import this from a server component: it's a browser-only helper.
  */
 
 export interface ExcelColumn<T> {
@@ -40,7 +40,7 @@ export async function exportToExcel<T>(rows: T[], options: ExportToExcelOptions<
     throw new Error("exportToExcel must be called in the browser");
   }
 
-  // Lazy load — keeps xlsx out of the initial bundle
+  // Lazy load: keeps xlsx out of the initial bundle
   const XLSX = await import("xlsx");
 
   const { filename, sheetName = "Sheet1", columns } = options;

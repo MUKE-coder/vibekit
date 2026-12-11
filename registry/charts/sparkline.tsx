@@ -6,7 +6,7 @@ import { Area, AreaChart, Line, LineChart, ResponsiveContainer, Tooltip } from "
 import { cn } from "@/lib/utils";
 
 interface SparklineProps {
-  /** Series data — array of numbers OR objects with a `value` field. */
+  /** Series data: array of numbers OR objects with a `value` field. */
   data: number[] | Array<{ value: number; label?: string }>;
   /** Visual style. Default: "area". */
   variant?: "line" | "area";
@@ -22,7 +22,7 @@ interface SparklineProps {
 
 /**
  * Tiny inline trend chart for stat cards, table cells, and dashboard
- * widgets. Renders responsively into its parent — give it a `h-` and
+ * widgets. Renders responsively into its parent: give it a `h-` and
  * `w-` class on the container.
  *
  *   <Sparkline data={[12, 17, 14, 21, 28, 26, 33]} variant="area" />

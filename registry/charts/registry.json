@@ -110,7 +110,7 @@
       "name": "line-chart",
       "type": "registry:component",
       "title": "LineChart (themed Recharts)",
-      "description": "Themed line chart with sensible defaults — muted gridlines, lightweight tooltip, theme-token palette, dashed comparison series support. Generic over the row shape so `series[].key` is type-safe. Pair with `<ChartCard>` for the shell + fullscreen + loading/empty states.",
+      "description": "Themed line chart with sensible defaults: muted gridlines, lightweight tooltip, theme-token palette, dashed comparison series support. Generic over the row shape so `series[].key` is type-safe. Pair with `<ChartCard>` for the shell + fullscreen + loading/empty states.",
       "dependencies": ["recharts"],
       "registryDependencies": ["button"],
       "files": [
@@ -140,7 +140,7 @@
       "name": "area-chart",
       "type": "registry:component",
       "title": "AreaChart (gradient fill, stackable)",
-      "description": "Themed area chart with a soft gradient fill — the dashboard staple for revenue / signups / traffic over time. Stacked or single, monotone / step / linear curve, theme-token palette, per-series colour override.",
+      "description": "Themed area chart with a soft gradient fill: the dashboard staple for revenue / signups / traffic over time. Stacked or single, monotone / step / linear curve, theme-token palette, per-series colour override.",
       "dependencies": ["recharts"],
       "registryDependencies": ["button"],
       "files": [

@@ -15,7 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * Themed area chart with a soft gradient fill — the dashboard staple
+ * Themed area chart with a soft gradient fill: the dashboard staple
  * for revenue, signups, traffic over time. Stacked or single, smooth
  * step or monotone, theme-token colours.
  *

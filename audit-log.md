@@ -1,14 +1,14 @@
-# Audit Log — Tamper-Evident Hash-Chain Pattern
+# Audit Log: Tamper-Evident Hash-Chain Pattern
 
-> Every B2B SaaS — especially anything aiming at SOC2 / ISO 27001 / regulated industries — needs an audit log of who-did-what-when. This guide is the framework's canonical implementation: a hash-chained append-only log where any tampering is detectable.
+> Every B2B SaaS, especially anything aiming at SOC2 / ISO 27001 / regulated industries, needs an audit log of who-did-what-when. This guide is the framework's canonical implementation: a hash-chained append-only log where any tampering is detectable.
 >
-> Use this alongside [`multi-tenant.md`](./multi-tenant.md) — the AuditLog model is already defined there.
+> Use this alongside [`multi-tenant.md`](./multi-tenant.md): the AuditLog model is already defined there.
 
 ---
 
 ## What "tamper-evident" means
 
-A hash chain links every row to the previous one via SHA-256. Mutating any past row breaks every subsequent hash, so a single check at audit time reveals tampering — including by someone with database write access.
+A hash chain links every row to the previous one via SHA-256. Mutating any past row breaks every subsequent hash, so a single check at audit time reveals tampering: including by someone with database write access.
 
 It's not encryption. It's not preventing tampering. It's making tampering **provable**.
 
@@ -19,9 +19,9 @@ Auditors love this. SOC2 controls CC6.1, CC6.6, and CC7.2 lean on it heavily.
 ## When you need this
 
 - **You need it:** SOC2, HIPAA, GDPR right-to-explanation, financial compliance, anywhere "who did X" must be answerable months later
-- **You don't need it (yet):** Pre-seed apps, consumer products, prototypes — a simple `AuditLog` table without the hash chain is fine until you need attestation
+- **You don't need it (yet):** Pre-seed apps, consumer products, prototypes: a simple `AuditLog` table without the hash chain is fine until you need attestation
 
-Start without the chain. Add the chain when a customer requests SOC2 / an auditor asks. The schema in `multi-tenant.md` already has the `previousHash` + `rowHash` fields, so adding the chain later is just code — no migration.
+Start without the chain. Add the chain when a customer requests SOC2 / an auditor asks. The schema in `multi-tenant.md` already has the `previousHash` + `rowHash` fields, so adding the chain later is just code: no migration.
 
 ---
 
@@ -73,7 +73,7 @@ export type AuditInput = {
 };
 
 /**
- * Serialise the fields covered by the hash. Order matters — never change this.
+ * Serialise the fields covered by the hash. Order matters: never change this.
  * Adding fields is fine; renaming or reordering breaks every existing chain.
  */
 function canonicalise(row: {
@@ -138,9 +138,9 @@ export async function recordAudit(input: AuditInput): Promise<void> {
 ```
 
 Important details:
-- `Serializable` isolation — without it two concurrent inserts can both read the same `previous`, producing a fork. SQLite users: `Serializable` is the default; Postgres needs the explicit flag.
+- `Serializable` isolation: without it two concurrent inserts can both read the same `previous`, producing a fork. SQLite users: `Serializable` is the default; Postgres needs the explicit flag.
 - `createdAt` is fixed once at the start of the transaction so the hash matches the committed row.
-- Order of fields in `canonicalise()` is the schema of the chain — treat it as immutable. New fields can be appended (with a documented version bump); never reorder existing ones.
+- Order of fields in `canonicalise()` is the schema of the chain: treat it as immutable. New fields can be appended (with a documented version bump); never reorder existing ones.
 
 ---
 
@@ -158,7 +158,7 @@ Record AT LEAST these actions:
 | `data.export`, `data.delete.bulk` | GDPR + bulk data movement |
 | `api.token.create`, `api.token.revoke` | API credential lifecycle |
 
-DON'T record every CRUD operation — the log will become useless. Stick to operations a SOC2 auditor or your future self investigating an incident would want.
+DON'T record every CRUD operation: the log will become useless. Stick to operations a SOC2 auditor or your future self investigating an incident would want.
 
 ---
 
@@ -287,7 +287,7 @@ export async function GET(req: Request) {
   }
 
   if (broken.length > 0) {
-    // Wire to whatever you use — Slack webhook, PagerDuty, Sentry capture
+    // Wire to whatever you use: Slack webhook, PagerDuty, Sentry capture
     console.error("AUDIT_CHAIN_BROKEN", broken);
   }
   return NextResponse.json({ broken, checked: orgs.length });
@@ -310,7 +310,7 @@ Be honest with yourself / your auditor:
 
 - **Multi-tenant + RBAC patterns:** [`multi-tenant.md`](./multi-tenant.md)
 - **Database:** [`database-guide.md`](./database-guide.md) (Neon + Prisma v7)
-- **SOC2 background:** "Trust Services Criteria" — Common Criteria CC6.1 (logical access), CC6.6 (logical access changes), CC7.2 (system monitoring)
+- **SOC2 background:** "Trust Services Criteria": Common Criteria CC6.1 (logical access), CC6.6 (logical access changes), CC7.2 (system monitoring)
 
 ---
 

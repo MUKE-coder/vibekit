@@ -37,7 +37,7 @@ interface SortDropdownProps {
 
 /**
  * Reusable sort selector that pairs cleanly with `useTableState`. Two
- * dropdowns in one — pick a field + flip the direction. Renders the
+ * dropdowns in one: pick a field + flip the direction. Renders the
  * active field label + a directional arrow in the trigger.
  *
  *   <SortDropdown

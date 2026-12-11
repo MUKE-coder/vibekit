@@ -19,7 +19,7 @@
       "name": "billing-portal",
       "type": "registry:lib",
       "title": "createBillingPortalSession + defineBillingPortalRoute",
-      "description": "Bounce users into Stripe's hosted Customer Portal — they manage subscriptions, payment methods, download invoices, no in-app billing UI required. Includes a route-handler factory.",
+      "description": "Bounce users into Stripe's hosted Customer Portal: they manage subscriptions, payment methods, download invoices, no in-app billing UI required. Includes a route-handler factory.",
       "dependencies": ["stripe"],
       "files": [
         {

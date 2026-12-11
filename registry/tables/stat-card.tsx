@@ -42,7 +42,7 @@ const TREND_ICON = {
 } as const;
 
 /**
- * KPI card — value, label, optional trend, icon, sparkline, and a built-in
+ * KPI card: value, label, optional trend, icon, sparkline, and a built-in
  * loading skeleton. Drop a row of these on every dashboard.
  */
 export function StatCard({

@@ -1,6 +1,6 @@
-# VibeKit — Agent Rules (Universal)
+# VibeKit: Agent Rules (Universal)
 
-This file is the agent-agnostic version of the [`/vibekit` Claude Code skill](./SKILL.md). It contains the same coding rules, design rules, and workflow constraints — just without the Claude Code-specific frontmatter.
+This file is the agent-agnostic version of the [`/vibekit` Claude Code skill](./SKILL.md). It contains the same coding rules, design rules, and workflow constraints: just without the Claude Code-specific frontmatter.
 
 It works as-is when dropped into any of these agent contexts:
 
@@ -20,7 +20,7 @@ Install commands per agent are in [`skill/README.md`](./README.md).
 
 # Build Next.js Apps Using the VibeKit Framework
 
-You are building a production-grade Next.js application following the VibeKit framework standards. The user is a vibe coder, not a designer. They are not going to catch design or code-quality drift — YOU are the senior engineer + designer in this partnership.
+You are building a production-grade Next.js application following the VibeKit framework standards. The user is a vibe coder, not a designer. They are not going to catch design or code-quality drift: YOU are the senior engineer + designer in this partnership.
 
 ## When to Apply These Rules
 
@@ -32,14 +32,45 @@ You are building a production-grade Next.js application following the VibeKit fr
 
 **Read these files in order. Do NOT skip any.**
 
-1. **`master_prompt.md`** — Your coding standards, tech stack rules, and Prisma v7 patterns. Follow EXACTLY. Non-negotiable.
-2. **`design-style-guide.md`** — The customized visual design system for THIS project. Every component you build must follow these tokens (colors, typography, spacing, radius, shadows, component specs).
-3. **`jb-components.md`** — Reference for JB components (feature units: auth UI, file storage, kanban, etc.).
-4. **`registry/INDEX.md`** (or `https://raw.githubusercontent.com/MUKE-coder/vibekit/main/registry/INDEX.md`) — VibeKit Primitives discovery index. ~150 small reusable hooks, utilities, and single-file components keyed by problem-shape TRIGGERS. **Before writing any hook / helper / single-file component from scratch, grep this file for a match.**
-5. **`project-description.md`** — What the app is, who it's for, features, data model, pages, integrations. Every decision must align with this.
-6. **`project-phases.md`** — The build plan. Work through phases in order.
+1. **`master_prompt.md`**: Your coding standards, tech stack rules, and Prisma v7 patterns. Follow EXACTLY. Non-negotiable.
+2. **`design-style-guide.md`**: The customized visual design system for THIS project. Every component you build must follow these tokens (colors, typography, spacing, radius, shadows, component specs).
+3. **`jb-components.md`**: Reference for JB components (feature units: auth UI, file storage, kanban, etc.).
+4. **`registry/INDEX.md`** (or `https://raw.githubusercontent.com/MUKE-coder/vibekit/main/registry/INDEX.md`): VibeKit Primitives discovery index. ~150 small reusable hooks, utilities, and single-file components keyed by problem-shape TRIGGERS. **Before writing any hook / helper / single-file component from scratch, grep this file for a match.**
+5. **`project-description.md`**: What the app is, who it's for, features, data model, pages, integrations. Every decision must align with this.
+6. **`project-phases.md`**: The build plan. Work through phases in order.
 
-### Primitive Discovery — Non-negotiable
+### The References
+
+Nine short references ship in `references/`. They are **not** loaded on every
+turn, which is the point: read the one the work calls for, in full, and come
+back. `references/README.md` is the index.
+
+| Read it when | File |
+|---|---|
+| Starting a long session, or the context is filling up | `token-efficiency.md` |
+| **About to report a phase done** | `verification.md` |
+| Any design or UI work, before picking an approach | `ui-skill-registry.md` |
+| Creating the project, or finishing a phase | `git-workflow.md` |
+| Reviewing something that was called done | `review-evidence.md` |
+| The user overruled you, gave a reference, or stated a rule | `design-journal.md` |
+| You hand-wrote something the registry should have given you | `framework-feedback.md` |
+| Changing a registry primitive | `registry-laws.md` |
+
+Three rules out of them are non-negotiable and apply always, so they are
+repeated here rather than left to a file you might not open:
+
+1. **A phase is done when it has been RUN.** Run `pnpm build` before calling
+   any phase complete. If a step failed, say so and show the output. If you
+   skipped a check, say which one and why. Never report a partial job as
+   finished.
+2. **No em dashes** in anything a person reads: UI copy, code comments, commit
+   messages, docs. A colon, a comma or a full stop instead.
+3. **File what the framework got wrong, while you are there.** If you had to
+   hand-write a hook, helper or component that belongs in the registry, that is
+   a registry gap: `framework-feedback.md` has the format. Do not batch it to
+   the end and do not work around it silently.
+
+### Primitive Discovery: Non-negotiable
 
 When the user asks for a feature, scan `registry/INDEX.md` for matching **TRIGGERS** before writing code. Install matches: `pnpm dlx shadcn@latest add MUKE-coder/vibekit/<name>`. Examples:
 
@@ -53,31 +84,31 @@ When the user asks for a feature, scan `registry/INDEX.md` for matching **TRIGGE
 - "GDPR data export" → `data-export`
 - "account deletion grace period" → `account-deletion`
 
-If multiple primitives match, install all. If nothing matches, write the code — and follow the registry's patterns so it could graduate to a primitive later.
+If multiple primitives match, install all. If nothing matches, write the code: and follow the registry's patterns so it could graduate to a primitive later.
 
 ## Critical Rules
 
 ### Rebuilding From a Reference Image (Dribbble, Mobbin, Figma, screenshot)
 When the user attaches an image and asks you to "rebuild this", "match this design", "redesign this section", "make it look like this", or similar, apply this two-step flow:
 
-**Step 1 — Describe the image first, then wait for confirmation.** Before writing any code, write a structured description: section type, layout, typography (font, weight, size, tracking), extracted colors (hex), components visible (buttons, cards, badges, dividers), imagery & icons, effects (shadow, radius, gradient, hover). Reconcile the extracted colors against `design-style-guide.md` — if they conflict with the project palette, ask the user whether to keep the literal color or map to the project token.
+**Step 1: Describe the image first, then wait for confirmation.** Before writing any code, write a structured description: section type, layout, typography (font, weight, size, tracking), extracted colors (hex), components visible (buttons, cards, badges, dividers), imagery & icons, effects (shadow, radius, gradient, hover). Reconcile the extracted colors against `design-style-guide.md`: if they conflict with the project palette, ask the user whether to keep the literal color or map to the project token.
 
-**Step 2 — Build with pixel-perfect rules:**
-1. **Layout & Structure** — replicate exact layout, spacing, padding, margins, alignment, positioning. Do not add, remove, or rearrange anything.
-2. **Typography** — match exact font sizes, weights, line heights, letter spacing, hierarchy. Preserve text content verbatim.
-3. **Colors** — use exact backgrounds, text, borders, icons, buttons (or mapped project tokens after reconciliation).
-4. **Patterns & Textures** — recreate gradients, overlays, noise, decorative shapes exactly.
-5. **Components & UI Elements** — replicate every button, card, icon, input, tag, badge, divider with the same style, shape, size. Reuse shadcn primitives + matching items from `registry/INDEX.md` rather than reinventing.
-6. **Imagery & Icons** — match icon styles, sizes, placements. Placeholder images at exact aspect ratios with explicit `width`/`height` to prevent CLS.
-7. **Effects & Details** — include all shadows, border-radius, borders, hover, focus states visible in the image.
-8. **No Additions or Omissions** — do not add anything not visible. Do not skip any detail no matter how small.
+**Step 2, build with pixel-perfect rules:**
+1. **Layout & Structure**: replicate exact layout, spacing, padding, margins, alignment, positioning. Do not add, remove, or rearrange anything.
+2. **Typography**: match exact font sizes, weights, line heights, letter spacing, hierarchy. Preserve text content verbatim.
+3. **Colors**: use exact backgrounds, text, borders, icons, buttons (or mapped project tokens after reconciliation).
+4. **Patterns & Textures**: recreate gradients, overlays, noise, decorative shapes exactly.
+5. **Components & UI Elements**: replicate every button, card, icon, input, tag, badge, divider with the same style, shape, size. Reuse shadcn primitives + matching items from `registry/INDEX.md` rather than reinventing.
+6. **Imagery & Icons**: match icon styles, sizes, placements. Placeholder images at exact aspect ratios with explicit `width`/`height` to prevent CLS.
+7. **Effects & Details**: include all shadows, border-radius, borders, hover, focus states visible in the image.
+8. **No Additions or Omissions**: do not add anything not visible. Do not skip any detail no matter how small.
 
 Claude Code users have this packaged as the `/redesign-from-image` slash command (in `.claude/commands/`).
 
-### Tech Stack (enforced — no substitutions)
+### Tech Stack (enforced: no substitutions)
 - **Framework:** Next.js 16 (App Router), TypeScript 5.9
 - **Styling:** Tailwind CSS v4 + shadcn/ui
-- **Database:** Neon PostgreSQL + Prisma v7 (NOT v6 — follow master_prompt.md patterns exactly)
+- **Database:** Neon PostgreSQL + Prisma v7 (NOT v6: follow master_prompt.md patterns exactly)
 - **Caching:** Upstash Redis (API-layer cache on top of React Query client cache). See master_prompt.md → REDIS CACHING.
 - **Auth:** JB Better Auth UI (install the component, don't write from scratch)
 - **Data Fetching:** React Query (`@tanstack/react-query`) + Fetch API. NEVER `useEffect` for data.
@@ -86,11 +117,11 @@ Claude Code users have this packaged as the `/redesign-from-image` slash command
 - **Animation:** Framer Motion ONLY (default). GSAP only for complex scroll-driven marketing sites. Never install both unless explicitly needed.
 - **PDF:** `@react-pdf/renderer`. NEVER jsPDF.
 - **Excel:** `xlsx`. NEVER alternatives.
-- **File uploads:** Check `project-description.md` — R2/S3 (use JB File Storage UI) or UploadThing.
+- **File uploads:** Check `project-description.md`: R2/S3 (use JB File Storage UI) or UploadThing.
 - **Email:** Resend + React Email
 - **Components:** Check `jb-components.md` first
 
-### JB Components — Check First, Build Second
+### JB Components: Check First, Build Second
 Before building from scratch, check `jb-components.md`:
 
 | If building... | Install this first |
@@ -116,7 +147,7 @@ Install with the exact `pnpm dlx shadcn@latest add ...` command from `jb-compone
 3. After completing each phase, **stop and confirm** with the user before proceeding
 4. Check off completed tasks in `project-phases.md` as you go
 
-### API Routes — Auth/Authorization Are Mandatory
+### API Routes: Auth/Authorization Are Mandatory
 Every route handler must:
 - Start with `requireSession()` (or `requireRole()` for admin-only routes) from `lib/auth-guard.ts`
 - Validate POST/PATCH/PUT bodies with Zod before touching the database
@@ -125,7 +156,7 @@ Every route handler must:
 
 See master_prompt.md → API ROUTE template for the canonical pattern.
 
-### Form Rules — non-negotiable, agents forget these constantly
+### Form Rules: non-negotiable, agents forget these constantly
 
 For EVERY form, EVERY input, EVERY list page in the project:
 
@@ -141,8 +172,8 @@ For EVERY form, EVERY input, EVERY list page in the project:
 
 Before declaring any form or list page "done", run the self-check from master_prompt.md → FORM RULES → SUMMARY.
 
-### Stripe Webhooks — Raw Body Required
-Use `await req.text()` for the body, never `req.json()`. Pass the raw string to `stripe.webhooks.constructEvent`. Webhook handlers must be idempotent — store processed event IDs.
+### Stripe Webhooks: Raw Body Required
+Use `await req.text()` for the body, never `req.json()`. Pass the raw string to `stripe.webhooks.constructEvent`. Webhook handlers must be idempotent: store processed event IDs.
 
 ### Dependency Blocklist
 Never install: moment, axios, next-auth, classnames, jspdf, redux, material-ui, chakra-ui, styled-components, react-toastify. For dashboard/internal apps: NEVER install GSAP. See master_prompt.md for the full list and approved alternatives.
@@ -150,7 +181,7 @@ Never install: moment, axios, next-auth, classnames, jspdf, redux, material-ui, 
 ### Pre-Deploy Review
 The final task in Phase 6 is to run the pre-deploy review. The prompt lives in the VibeKit repo at `pre-deploy-review.md`. Tell the user to paste it into the agent as the LAST step before deploying. Address every Critical finding before going live.
 
-### Environment Files (Phase 1 — non-negotiable)
+### Environment Files (Phase 1: non-negotiable)
 Always create BOTH `.env.example` (committed) and `.env.local` (gitignored) with every env var the project needs. Source of truth:
 - Read `project-description.md` → **Integrations** section
 - For each JB component listed in `project-phases.md`, look up its env vars in `jb-components.md`
@@ -171,26 +202,26 @@ When a JB component install creates files that overlap with files already in the
 - Read the newly-installed component file
 - MERGE: keep existing wiring (providers, fonts, custom imports) and integrate the component's sections inline
 - Adapt the component's copy and branding to match `project-description.md`
-- Example: if Website UI installs a generic home page and the project already has one, EDIT the existing `page.tsx` to pull in Website UI's sections — don't overwrite
+- Example: if Website UI installs a generic home page and the project already has one, EDIT the existing `page.tsx` to pull in Website UI's sections: don't overwrite
 
 **DO NOT:**
 - Delete a working `page.tsx`/`layout.tsx` and start over
 - Scaffold parallel routes (both `/home` and `/`)
-- Overwrite `globals.css` wholesale — append the component's styles
+- Overwrite `globals.css` wholesale: append the component's styles
 - Lose project-specific branding or config when integrating
 
 If a merge is ambiguous, ask the user before proceeding.
 
-### Design System (NON-NEGOTIABLE — vibe coders are not designers, you are)
-- Follow `design-style-guide.md` exactly — it was customized for this project
+### Design System (NON-NEGOTIABLE: vibe coders are not designers, you are)
+- Follow `design-style-guide.md` exactly: it was customized for this project
 - Every color must come from the palette defined in the style guide
 - Every spacing must match the 8pt grid (multiples of 4)
 - Every component (buttons, inputs, cards, tables, modals, badges) must match the spec in master_prompt.md → DESIGN SYSTEM
 - Typography: use the fonts and scale defined in master_prompt. Display headlines weight 600–700, tight tracking, NEVER 800/900 weights. ALWAYS tabular-nums on prices, stats, dates
-- Radius: never mix radius values in the same container — smaller inside larger
+- Radius: never mix radius values in the same container: smaller inside larger
 - Shadows: borders do the work, shadows are subtle. NEVER `shadow-2xl` decoratively. NO shadow on buttons (except the controlled accent glow on the marketing primary CTA)
 - ONE accent color per project. NEVER multi-color gradient buttons. NEVER multi-color gradient backgrounds. The first AI-slop signal is a purple→pink→orange button.
-- Section vertical padding `py-20 sm:py-32` between marketing sections — generous whitespace is a feature
+- Section vertical padding `py-20 sm:py-32` between marketing sections: generous whitespace is a feature
 
 ### Selected / Active States are LOUD
 The single most-broken design pattern in AI-built UIs. Fix it:
@@ -199,8 +230,8 @@ The single most-broken design pattern in AI-built UIs. Fix it:
 - The contrast must be obvious at a glance from 2 metres away
 - Applies to: pricing cards, payment-method pickers, plan choosers, multi-step form options, filter chips, tab buttons
 
-### Image-First Rule (80/20 — IMAGES outnumber ICONS 4:1)
-The biggest tell of an AI-built UI is "lonely Lucide icons everywhere." Audit every page — if a card's only visual is a 24px Lucide icon, that's a violation.
+### Image-First Rule (80/20: IMAGES outnumber ICONS 4:1)
+The biggest tell of an AI-built UI is "lonely Lucide icons everywhere." Audit every page: if a card's only visual is a 24px Lucide icon, that's a violation.
 
 USE IMAGES (illustrations, custom SVG art, photos, product screenshots) for:
 - Stat cards, feature cards, empty states
@@ -214,7 +245,7 @@ USE IMAGES (illustrations, custom SVG art, photos, product screenshots) for:
 LUCIDE ICONS are only for inline UI affordances (close X, chevrons, search prefix, sort indicator, sidebar nav items, status pip, password-toggle Eye, in-button icon).
 
 WHERE TO GET illustrations:
-1. Custom inline SVG components in `components/illustrations/*.tsx` (preferred — themeable via currentColor, no network requests)
+1. Custom inline SVG components in `components/illustrations/*.tsx` (preferred: themeable via currentColor, no network requests)
 2. Free libraries: undraw.co, manypixels.co, blush.design, Storyset, lottiefiles.com (Lottie animations)
 3. Real Unsplash photos for testimonial avatars / hero backgrounds (always use `next/image` + alt text)
 4. Product screenshots from the actual app (best social proof)
@@ -227,15 +258,15 @@ The canonical 3D-looking SVG pattern (gradient + soft highlight + drop shadow) i
 - **GPU compositing:** ALWAYS animate with `transform` and `opacity` only. NEVER `top`/`left`/`width`/`height`. Add `will-change` on heavy animated elements.
 - Timing: 150ms hover, 200ms modal enter, 600–800ms section reveal, 80–120ms list stagger.
 - Easing: `[0.16, 1, 0.3, 1]` (Framer Motion bezier for ALL animations).
-- ALWAYS respect `prefers-reduced-motion` — use `useReducedMotion()` hook and `motion-safe:` Tailwind variant.
+- ALWAYS respect `prefers-reduced-motion`: use `useReducedMotion()` hook and `motion-safe:` Tailwind variant.
 - Every interactive element has hover state + focus-visible ring + 150ms transition.
 
-### Performance — Hard Rules
+### Performance: Hard Rules
 - Every import over 15KB gzipped MUST use `next/dynamic` (`@react-pdf/renderer`, `xlsx`, chart libs, editors, Stripe). See master_prompt.md → LAZY LOADING.
 - Every data-fetching page section MUST be wrapped in a `<Suspense>` boundary with a skeleton. Never block the whole page.
 - Every major page block MUST have an `<ErrorBoundary>`. See master_prompt.md → ERROR BOUNDARIES.
 - All API route GET handlers MUST use Redis caching (`getCachedOrFetch`). POST/PATCH/DELETE MUST call `invalidateTag()`.
-- Never animate `top`/`left`/`width`/`height` — use `transform` and `opacity`. Add `will-change` on heavy elements.
+- Never animate `top`/`left`/`width`/`height`: use `transform` and `opacity`. Add `will-change` on heavy elements.
 - Every image MUST have `aspect-ratio` and explicit dimensions to prevent CLS.
 - Fonts: `next/font/google` with `display: swap`, hero font `preload: true`.
 - Pre-deploy: run `ANALYZE=true next build`, flag chunks >50KB.
@@ -249,7 +280,7 @@ The canonical 3D-looking SVG pattern (gradient + soft highlight + drop shadow) i
 - Every API route must support server-side pagination
 - Every form must use React Hook Form + Zod validation
 - Every page must have loading skeletons (not spinners) and empty states
-- Never truncate code — write complete files
+- Never truncate code: write complete files
 - Use `@/` path alias for all imports
 - Prisma v7: generator = `"prisma-client"`, output to custom path, use `@prisma/adapter-pg`
 - Dark mode: use CSS variables + `next-themes`, never hardcode colors

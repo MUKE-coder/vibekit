@@ -21,7 +21,7 @@ import { useDebounce } from "@/hooks/use-debounce";
  *   {query.data?.map(...)}
  *
  * If you also want server-side pagination on top, compose with
- * usePaginatedQuery instead — pass the debounced value as part of the
+ * usePaginatedQuery instead: pass the debounced value as part of the
  * query key.
  */
 

@@ -60,7 +60,7 @@
       "name": "auth-guard",
       "type": "registry:component",
       "title": "AuthGuard (client-side)",
-      "description": "Client-side gate that shows a spinner while loading and redirects to sign-in with a callbackUrl when there's no session. UX-only — the real gate is server-side requireAuth.",
+      "description": "Client-side gate that shows a spinner while loading and redirects to sign-in with a callbackUrl when there's no session. UX-only: the real gate is server-side requireAuth.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["MUKE-coder/vibekit/use-current-user"],
       "files": [
@@ -103,7 +103,7 @@
       "name": "two-factor-setup",
       "type": "registry:component",
       "title": "TwoFactorSetup (TOTP enrollment)",
-      "description": "3-step TOTP enrollment flow — scan QR / show secret, verify 6-digit code, display + copy + download backup codes. The QR is encoded locally so the TOTP secret never reaches a third-party image service. Wire the QR + verify endpoints to Better Auth's twoFactor plugin (or your own TOTP).",
+      "description": "3-step TOTP enrollment flow: scan QR / show secret, verify 6-digit code, display + copy + download backup codes. The QR is encoded locally so the TOTP secret never reaches a third-party image service. Wire the QR + verify endpoints to Better Auth's twoFactor plugin (or your own TOTP).",
       "dependencies": ["lucide-react", "@tanstack/react-query", "qrcode", "@types/qrcode"],
       "registryDependencies": ["button", "card", "input"],
       "files": [

@@ -35,7 +35,7 @@ import { cn } from "@/lib/utils";
  *   }
  *
  * Pair with `useChannel`-based realtime push so new items appear
- * instantly — call `invalidateQueries(["notifications"])` whenever the
+ * instantly: call `invalidateQueries(["notifications"])` whenever the
  * channel fires a `notification.created` event.
  */
 

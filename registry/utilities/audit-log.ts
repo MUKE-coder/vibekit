@@ -142,7 +142,7 @@ export async function getAuditLog(args: GetAuditLogArgs) {
  * Keys whose VALUES must never reach the audit table. The audit log is exempt
  * from tenant scoping and is surfaced to admins in the paired viewer, so
  * logging raw mutation args would persist password hashes and session tokens
- * in plaintext-readable form — e.g. `db.user.create({ data: { passwordHash } })`.
+ * in plaintext-readable form: e.g. `db.user.create({ data: { passwordHash } })`.
  *
  * Matching is case-insensitive and substring-based so `hashedPassword`,
  * `stripeSecretKey`, `refresh_token`, etc. are all caught.

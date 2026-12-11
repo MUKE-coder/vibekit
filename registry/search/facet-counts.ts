@@ -1,7 +1,7 @@
 /**
  * Server-side faceted-filter counts. For each filter field, returns the
  * number of records that *would* match if that filter value were
- * selected — given everything else the user has applied. Powers the
+ * selected: given everything else the user has applied. Powers the
  * little numeric badges next to `FilterBar.Multi` options.
  *
  *   const counts = await computeFacetCounts({
@@ -15,7 +15,7 @@
  *   });
  *   // counts.status === { paid: 84, due: 12, overdue: 3 }
  *
- * The trick — for each facet, the where clause includes every filter
+ * The trick: for each facet, the where clause includes every filter
  * EXCEPT that facet's own value. That way the counts reflect "what's
  * left to choose", not "what's already chosen". Single round trip via
  * Promise.all.
@@ -38,7 +38,7 @@ export type Facet = MultiFacet | BoolFacet;
 export interface FacetCountsArgs<Q> {
   /** Prisma delegate, e.g. `db.invoice`. */
   model: { groupBy: (a: object) => Promise<unknown[]>; count: (a: object) => Promise<number> };
-  /** Hard scope filters (orgId, archived: false, etc.) — never excluded. */
+  /** Hard scope filters (orgId, archived: false, etc.): never excluded. */
   baseWhere?: Where;
   /** The full user-supplied filter state. */
   query: Q;
@@ -113,7 +113,7 @@ function buildWhereExcluding<Q extends Record<string, unknown>>(
 
 /**
  * Map raw counts to the shape `FilterBar.Multi`'s `counts` prop expects
- * — keyed by full query string per option. Pair with `quick-filters`
+ *: keyed by full query string per option. Pair with `quick-filters`
  * for segment badges.
  */
 export function toSegmentCounts(

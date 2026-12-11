@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 /**
- * Top progress bar that animates during route transitions — the
+ * Top progress bar that animates during route transitions: the
  * nprogress UX without the dependency. Drop it once near the root
  * (inside the body, above page content):
  *
@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
  *     animation, instant off)
  *
  * Works in Next.js App Router. The trigger is anchor-click capture
- * because App Router doesn't expose a navigation start event yet —
+ * because App Router doesn't expose a navigation start event yet: 
  * complete is on pathname / searchParams change.
  */
 
@@ -70,7 +70,7 @@ export function GlobalLoadingBar({
 
       const target = new URL(anchor.href, window.location.href);
       if (target.pathname === window.location.pathname && target.search === window.location.search) {
-        return; // hash / same route — skip
+        return; // hash / same route: skip
       }
       setActive(true);
     }
@@ -85,8 +85,8 @@ export function GlobalLoadingBar({
     setProgress(8);
     const id = setInterval(() => {
       setProgress((p) => {
-        if (p < 30) return p + 12; // first stretch — quick
-        if (p < 60) return p + 4;  // middle — slower
+        if (p < 30) return p + 12; // first stretch: quick
+        if (p < 60) return p + 4;  // middle: slower
         if (p < 80) return p + 1;  // creep toward 80%
         return p; // hold at ~80% until completion
       });

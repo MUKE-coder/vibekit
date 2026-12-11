@@ -92,7 +92,7 @@ describe("vibekit CLI", () => {
     assert.match(skill, /^---\r?\nname: vibekit/);
   });
 
-  it("is idempotent — a second run reports no changes", async () => {
+  it("is idempotent: a second run reports no changes", async () => {
     const { code, stdout } = await vibekit(["init", "--dir", dir, "--agent", "claude", "--yes"]);
     assert.equal(code, 0);
     assert.match(stdout, /already up to date/);

@@ -5,7 +5,7 @@
       "name": "avatar",
       "type": "registry:component",
       "title": "Avatar + AvatarGroup",
-      "description": "Avatar with auto-initials fallback, optional status dot (online/away/busy/offline), and size tokens. Plus AvatarGroup for stacked overlap with overflow `+N`. Wraps the shadcn primitive — no fallback boilerplate at call sites.",
+      "description": "Avatar with auto-initials fallback, optional status dot (online/away/busy/offline), and size tokens. Plus AvatarGroup for stacked overlap with overflow `+N`. Wraps the shadcn primitive: no fallback boilerplate at call sites.",
       "registryDependencies": ["avatar"],
       "files": [
         {
@@ -65,7 +65,7 @@
       "name": "sidebar",
       "type": "registry:component",
       "title": "Sidebar (config-driven)",
-      "description": "Config-driven sidebar — pass an `items` array of links or nested groups. Active state from pathname, role-based filtering, optional badges, collapse toggle pulling state from AppShell.",
+      "description": "Config-driven sidebar: pass an `items` array of links or nested groups. Active state from pathname, role-based filtering, optional badges, collapse toggle pulling state from AppShell.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "button",

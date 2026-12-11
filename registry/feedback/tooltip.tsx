@@ -10,7 +10,7 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * Standardised tooltip wrapper — consistent delay, positioning, sizing,
+ * Standardised tooltip wrapper: consistent delay, positioning, sizing,
  * and keyboard support across the app. Replaces the four-component
  * shadcn boilerplate at every call site.
  *
@@ -22,12 +22,12 @@ import { cn } from "@/lib/utils";
  *     <PinIcon />
  *   </Tooltip>
  *
- * Wrap your app once in <TooltipProvider> (shadcn's) — typically in
- * root layout — then use <Tooltip> anywhere.
+ * Wrap your app once in <TooltipProvider> (shadcn's): typically in
+ * root layout: then use <Tooltip> anywhere.
  */
 
 interface TooltipProps {
-  /** The element the tooltip describes — usually a Button. */
+  /** The element the tooltip describes: usually a Button. */
   children: React.ReactNode;
   /** Tooltip body. Pass null/undefined to skip rendering. */
   content: React.ReactNode;
@@ -39,7 +39,7 @@ interface TooltipProps {
   delayMs?: number;
   /** Additional class on the content. */
   className?: string;
-  /** Disabled — children render but the tooltip never opens. */
+  /** Disabled: children render but the tooltip never opens. */
   disabled?: boolean;
 }
 

@@ -55,7 +55,7 @@ interface PendingState extends ConfirmOptions {
 export function ConfirmDialogProvider({ children }: { children: React.ReactNode }) {
   const [pending, setPending] = React.useState<PendingState | null>(null);
   // Mirrors `pending.resolve` so `confirm()` can settle an outstanding promise
-  // without depending on (stale) render state — and without doing side effects
+  // without depending on (stale) render state: and without doing side effects
   // inside a state updater, which React may invoke twice in StrictMode.
   const pendingResolve = React.useRef<((value: boolean) => void) | null>(null);
 
@@ -63,7 +63,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
     (options) =>
       new Promise<boolean>((resolve) => {
         // Opening a second confirm while one is pending used to drop the first
-        // `resolve` on the floor — its caller's `await` (and any `finally`
+        // `resolve` on the floor: its caller's `await` (and any `finally`
         // cleanup) would hang forever. Settle it as "cancelled" first.
         pendingResolve.current?.(false);
         pendingResolve.current = resolve;

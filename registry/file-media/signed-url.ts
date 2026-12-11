@@ -63,10 +63,10 @@ function getBucket(): string {
 /**
  * Generate a presigned GET URL for a private object.
  *
- * ⚠️ SECURITY — THIS FUNCTION PERFORMS NO AUTHORIZATION. It will happily sign
+ * ⚠️ SECURITY: THIS FUNCTION PERFORMS NO AUTHORIZATION. It will happily sign
  * a URL for ANY key in the bucket, and the resulting URL bypasses your app
  * entirely. The CALLER MUST verify the current user is allowed to read `key`
- * before calling — otherwise any user who can guess or enumerate a key
+ * before calling: otherwise any user who can guess or enumerate a key
  * (`avatars/u_124.png`, `exports/<other-user-id>/...`) gets a working link.
  *
  *   const file = await db.file.findFirst({ where: { key, ownerId: session.user.id } });
@@ -87,7 +87,7 @@ export async function getPresignedDownloadUrl(
 interface PresignedUploadOptions {
   /** Folder-style prefix inside the bucket. Default: "uploads". */
   keyPrefix?: string;
-  /** Original filename — used for the extension only; key is randomised. */
+  /** Original filename: used for the extension only; key is randomised. */
   filename: string;
   /** Content type the client will PUT with. */
   contentType: string;
@@ -99,12 +99,12 @@ interface PresignedUploadOptions {
  * Generate a presigned PUT URL the browser can use to upload directly.
  *
  * ⚠️ A presigned PUT CANNOT enforce a size *cap*. SigV4 signs `content-length`
- * as an EXACT value, not a maximum — signing a 10 MB limit would make every
+ * as an EXACT value, not a maximum: signing a 10 MB limit would make every
  * upload that isn't exactly 10,000,000 bytes fail with
  * `403 SignatureDoesNotMatch`. That's why no size option exists here.
  *
  * To actually enforce a maximum, use `createPresignedUploadPost` below, which
- * uses POST policy conditions (`["content-length-range", 0, max]`) — the only
+ * uses POST policy conditions (`["content-length-range", 0, max]`): the only
  * presigned mechanism S3/R2 offers that expresses a range.
  */
 export async function getPresignedUploadUrl(
@@ -124,7 +124,7 @@ export async function getPresignedUploadUrl(
 }
 
 /**
- * Presigned POST — the size-enforcing alternative to `getPresignedUploadUrl`.
+ * Presigned POST: the size-enforcing alternative to `getPresignedUploadUrl`.
  * Returns `{ url, fields, key }`; the browser must send a `multipart/form-data`
  * POST with every entry of `fields` appended BEFORE the file:
  *
@@ -139,7 +139,7 @@ export async function getPresignedUploadUrl(
  *   form.append("file", file);                  // must be LAST
  *   await fetch(url, { method: "POST", body: form });
  *
- * S3/R2 rejects anything over `maxSizeBytes` with 400 EntityTooLarge — the cap
+ * S3/R2 rejects anything over `maxSizeBytes` with 400 EntityTooLarge: the cap
  * is enforced by the storage provider, not by trusting the client.
  */
 export async function createPresignedUploadPost(

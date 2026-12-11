@@ -20,7 +20,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 
 /**
  * Calendar-in-popover date picker bound to React Hook Form. Stores a Date in
- * form state (NOT an ISO string — convert on submit if your API wants ISO).
+ * form state (NOT an ISO string: convert on submit if your API wants ISO).
  *
  *   <FormDatePicker name="dueDate" label="Due date" />
  *   <FormDatePicker

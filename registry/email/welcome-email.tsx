@@ -40,7 +40,7 @@ export function WelcomeEmail({
 }: WelcomeEmailProps) {
   return (
     <BaseLayout
-      preview={`Welcome to ${brandName} — let's get you started`}
+      preview={`Welcome to ${brandName}: let's get you started`}
       logoUrl={logoUrl}
       brandName={brandName}
     >
@@ -53,7 +53,7 @@ export function WelcomeEmail({
       ) : null}
 
       <Text className="m-0 mb-6 text-base leading-6 text-gray-700">
-        Thanks for joining. Your account is ready — you can head to the dashboard whenever you're
+        Thanks for joining. Your account is ready: you can head to the dashboard whenever you're
         set to start exploring. If you need a hand, just reply to this email.
       </Text>
 

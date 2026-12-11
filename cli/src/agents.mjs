@@ -5,7 +5,7 @@
  *   - "skill"  → skill/SKILL.md  (YAML frontmatter; registers the /vibekit skill)
  *   - "agents" → skill/AGENTS.md (plain markdown; same rules, no frontmatter)
  *
- * Keep this table in sync with skill/README.md — it is the same mapping, and the
+ * Keep this table in sync with skill/README.md: it is the same mapping, and the
  * two drifting apart is exactly the manual-copy problem this CLI removes.
  */
 export const AGENTS = {
@@ -65,7 +65,7 @@ export const AGENTS = {
 
 /**
  * Markers we can look for in a project to guess which agent is already in use.
- * Ordered by specificity — first hit wins.
+ * Ordered by specificity: first hit wins.
  */
 const DETECTION_MARKERS = [
   [".claude", "claude"],

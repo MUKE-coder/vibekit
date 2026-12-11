@@ -1,7 +1,7 @@
 import { Redis } from "@upstash/redis";
 
 /**
- * Typed Redis cache wrappers — `cacheGet` / `cacheSet` for raw access,
+ * Typed Redis cache wrappers: `cacheGet` / `cacheSet` for raw access,
  * `withCache(key, ttl, fn)` for the common "cache-or-fetch" pattern, and
  * `invalidateCache(...keysOrTags)` for tag-based wildcards.
  *
@@ -51,7 +51,7 @@ export async function cacheSet<T>(key: string, value: T, ttlSeconds: number = DE
 
 /**
  * Cache-or-fetch: try the cache; on miss, run `fetcher`, cache the result
- * with `ttl`, and return it. Cache errors never break the request — the
+ * with `ttl`, and return it. Cache errors never break the request: the
  * fetcher always runs as a fallback.
  *
  *   const rows = await withCache("invoices:list", 60, () => db.invoice.findMany());
@@ -74,7 +74,7 @@ export async function withCache<T>(
 
 /**
  * Invalidate one or more cache keys. Patterns ending in `:*` are treated
- * as wildcards — every matching key is purged via SCAN. Use tags like
+ * as wildcards: every matching key is purged via SCAN. Use tags like
  * `tag:invoices:lists` and store entry keys keyed by tag for cheap
  * mass-invalidation.
  *
@@ -109,7 +109,7 @@ export async function invalidateCache(...keysOrPatterns: string[]): Promise<void
   }
 }
 
-/* ─────────── Tag helpers — cheap mass-invalidation ─────────── */
+/* ─────────── Tag helpers: cheap mass-invalidation ─────────── */
 
 /**
  * Add a cache `key` to a tag set so it can be invalidated en masse later.

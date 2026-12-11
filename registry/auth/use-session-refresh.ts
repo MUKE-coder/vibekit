@@ -6,10 +6,10 @@ import { useQueryClient } from "@tanstack/react-query";
 /**
  * Silent session refresh manager. Two responsibilities:
  *
- * 1. **Periodic refresh** — pings `/api/auth/get-session` on an interval
+ * 1. **Periodic refresh**: pings `/api/auth/get-session` on an interval
  *    (default: every 4 minutes) and invalidates the React Query cache so
  *    `useCurrentUser` re-pulls the fresh user.
- * 2. **Cross-tab broadcast** — listens on a BroadcastChannel so a
+ * 2. **Cross-tab broadcast**: listens on a BroadcastChannel so a
  *    sign-in / sign-out / role-change in one tab updates every other
  *    open tab without a page reload.
  *
@@ -75,7 +75,7 @@ export function useSessionRefresh(options: UseSessionRefreshOptions = {}) {
         await fetch(endpoint, { credentials: "include", cache: "no-store" });
         qc.invalidateQueries({ queryKey: ["session"] });
       } catch {
-        // Best-effort — silent failure
+        // Best-effort: silent failure
       }
     };
 

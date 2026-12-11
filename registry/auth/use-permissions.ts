@@ -11,7 +11,7 @@ import { useCurrentUser } from "@/hooks/use-current-user";
  *   if (can("delete", "invoice")) return <DeleteButton />;
  *   if (hasRole("OWNER")) return <DangerZone />;
  *
- * Server-side gating still happens in API routes via `requireRole` —
+ * Server-side gating still happens in API routes via `requireRole`: 
  * this is the UI surface that mirrors the same matrix.
  *
  * Customise the `MATRIX` constant below to match your project's roles

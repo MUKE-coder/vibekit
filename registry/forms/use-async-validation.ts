@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useDebounce } from "@/hooks/use-debounce";
 
 /**
- * Debounced async field validation — for "is this email taken?" /
+ * Debounced async field validation: for "is this email taken?" /
  * "is this slug available?" checks that need a server round-trip.
  * Pair with React Hook Form's `setError` / `clearErrors` so the result
  * surfaces alongside Zod's sync errors.

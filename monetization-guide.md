@@ -1,4 +1,4 @@
-# Monetization Guide — Stripe & Billing
+# Monetization Guide: Stripe & Billing
 
 > How to turn the app you built into the app that pays you.
 
@@ -9,8 +9,8 @@
 2. [Setting Up Stripe](#setting-up-stripe)
 3. [Creating Products and Prices](#creating-products)
 4. [Integrating Stripe in Your App](#integrating-stripe)
-5. [Stripe Webhooks — The Critical Piece](#webhooks)
-6. [Feature Gating — Locking Features Behind Plans](#feature-gating)
+5. [Stripe Webhooks: The Critical Piece](#webhooks)
+6. [Feature Gating: Locking Features Behind Plans](#feature-gating)
 7. [Billing Management Page](#billing-management)
 8. [Going from Test to Live Mode](#test-to-live)
 9. [Common Stripe Errors](#common-errors)
@@ -35,8 +35,8 @@ For a B2B SaaS app, use this as a starting point:
 
 ```
 FREE plan:    Core features, limited usage (e.g. 3 projects, no team features)
-PRO plan:     $19–$29/month — all features, reasonable limits
-TEAM plan:    $79–$99/month — everything in Pro plus team members and admin features
+PRO plan:     $19–$29/month: all features, reasonable limits
+TEAM plan:    $79–$99/month: everything in Pro plus team members and admin features
 ```
 
 **Do not have more than 3 tiers.** More tiers cause confusion and reduce conversions.
@@ -45,12 +45,12 @@ TEAM plan:    $79–$99/month — everything in Pro plus team members and admin 
 
 ## Setting Up Stripe {#setting-up-stripe}
 
-### Step 1 — Create Account
+### Step 1: Create Account
 1. Go to [stripe.com](https://stripe.com) and sign up
 2. Complete identity verification (required for live payments)
 3. Make sure you start in **Test Mode** (toggle in the top header)
 
-### Step 2 — Get API Keys
+### Step 2: Get API Keys
 1. Go to **Developers → API Keys**
 2. Copy your Publishable Key (starts with `pk_test_`)
 3. Click "Reveal" and copy your Secret Key (starts with `sk_test_`)
@@ -78,7 +78,7 @@ TEAM plan:    $79–$99/month — everything in Pro plus team members and admin 
   - Billing period: Monthly
   - Currency: USD
 3. Click **Save Product**
-4. Copy the **Price ID** (starts with `price_`) — you will need this in your code
+4. Copy the **Price ID** (starts with `price_`): you will need this in your code
 
 **Example for annual pricing:**
 Add a second price to the same product:
@@ -139,7 +139,7 @@ Create a /pricing page that:
 
 ---
 
-## Stripe Webhooks — The Critical Piece {#webhooks}
+## Stripe Webhooks: The Critical Piece {#webhooks}
 
 Webhooks are how Stripe tells your app that a payment succeeded or a subscription changed. **Without webhooks, your app will never know when someone pays.**
 
@@ -160,16 +160,16 @@ Steps 4–5 happen entirely outside the browser. If step 4 never reaches your ap
 **For Local Development:**
 1. Install Stripe CLI: [stripe.com/docs/stripe-cli](https://stripe.com/docs/stripe-cli)
 2. Run: `stripe listen --forward-to localhost:3000/api/webhooks/stripe`
-3. The CLI outputs a webhook secret starting with `whsec_` — add it to `.env.local`
+3. The CLI outputs a webhook secret starting with `whsec_`: add it to `.env.local`
 
 **For Production:**
 1. Stripe Dashboard → Developers → Webhooks → Add Endpoint
 2. URL: `https://yourdomain.com/api/webhooks/stripe`
 3. Events to select:
-   - `checkout.session.completed` — when a payment is made
-   - `customer.subscription.updated` — when a subscription changes
-   - `customer.subscription.deleted` — when a subscription is cancelled
-   - `invoice.payment_failed` — when a renewal fails
+   - `checkout.session.completed`: when a payment is made
+   - `customer.subscription.updated`: when a subscription changes
+   - `customer.subscription.deleted`: when a subscription is cancelled
+   - `invoice.payment_failed`: when a renewal fails
 4. Copy the Signing Secret and add to Vercel env vars
 
 ### Prompt for Claude Code
@@ -282,7 +282,7 @@ In the POST /api/projects route, before creating a new project:
 
 ## Billing Management Page {#billing-management}
 
-Every paying user needs a way to manage their subscription — upgrade, downgrade, cancel, and view invoices.
+Every paying user needs a way to manage their subscription: upgrade, downgrade, cancel, and view invoices.
 
 ### Prompt for Claude Code
 
@@ -315,26 +315,26 @@ The Stripe Customer Portal allows users to update payment method, cancel, and se
 
 When you are ready to accept real payments:
 
-### Step 1 — Switch to Live Mode in Stripe
+### Step 1: Switch to Live Mode in Stripe
 
 1. In Stripe dashboard, toggle to **Live Mode**
 2. Go to Developers → API Keys
 3. Copy your **Live** publishable and secret keys
 
-### Step 2 — Recreate Products in Live Mode
+### Step 2: Recreate Products in Live Mode
 
 Products created in Test Mode do not exist in Live Mode. You must recreate them:
 1. In Live Mode, go to Products → Add Product
 2. Create the same plans as in Test Mode
 3. Copy the new **live** Price IDs
 
-### Step 3 — Create Live Webhook
+### Step 3: Create Live Webhook
 
 1. Developers → Webhooks → Add Endpoint (in Live Mode)
 2. Same URL and events as your test webhook
 3. Copy the new signing secret
 
-### Step 4 — Update Vercel Environment Variables
+### Step 4: Update Vercel Environment Variables
 
 In Vercel, update your Production environment variables:
 ```
@@ -345,7 +345,7 @@ STRIPE_WEBHOOK_SECRET = whsec_...                  (live webhook secret)
 
 Keep Test keys in Preview and Development environments.
 
-### Step 5 — Test with a Real Card
+### Step 5: Test with a Real Card
 
 Make one real purchase with your own card to verify everything works end-to-end. Refund it immediately from the Stripe dashboard.
 
@@ -371,4 +371,4 @@ Fix: Check Stripe → Developers → Webhooks → your endpoint → Recent deliv
 
 ---
 
-*Part of the [VibeKit Framework](./README.md) — github.com/MUKE-coder/vibekit*
+*Part of the [VibeKit Framework](./README.md): github.com/MUKE-coder/vibekit*

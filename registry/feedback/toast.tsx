@@ -54,7 +54,7 @@ export function Toaster({ position = "bottom-right", hideCloseButton = false, ..
 }
 
 /**
- * Inline confirm via toast — useful for low-stakes confirms (e.g. "Remove
+ * Inline confirm via toast: useful for low-stakes confirms (e.g. "Remove
  * tag?") where a full dialog would be overkill. For high-stakes
  * destructive actions, use `confirm-dialog` (`MUKE-coder/vibekit/
  * confirm-dialog`) instead.
@@ -85,6 +85,6 @@ function confirmToast(
 
 /**
  * Re-export Sonner's `toast` with a `confirm` extension. Use exactly
- * like `import { toast } from "sonner"` — same methods, same types.
+ * like `import { toast } from "sonner"`: same methods, same types.
  */
 export const toast = Object.assign(sonnerToast, { confirm: confirmToast });

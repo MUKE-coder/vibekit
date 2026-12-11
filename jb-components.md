@@ -1,4 +1,4 @@
-# JB Component Registry — Reference Guide
+# JB Component Registry: Reference Guide
 
 > A decision guide for Claude Code. Before building any feature from scratch, check this file to see if a JB component already covers it. Using a JB component saves 60–80% of the tokens and produces battle-tested code.
 
@@ -10,9 +10,9 @@
 ## How To Use This File
 
 1. When planning a feature, search this file for a matching component.
-2. If one exists — **install it first**, read the installed files, then build on top. Do NOT write from scratch.
+2. If one exists: **install it first**, read the installed files, then build on top. Do NOT write from scratch.
 3. Copy the exact install command. Use the exact environment variables listed.
-4. Before installing, check **Prerequisites** — some components require others to be installed first (e.g. Stripe UI requires Better Auth + Zustand Cart).
+4. Before installing, check **Prerequisites**: some components require others to be installed first (e.g. Stripe UI requires Better Auth + Zustand Cart).
 
 ---
 
@@ -20,37 +20,37 @@
 
 | Need | Component | Install After |
 |---|---|---|
-| Marketing site / landing pages | Website UI | — |
-| Authentication (sign-in, sign-up, OAuth) | JB Better Auth UI | — |
+| Marketing site / landing pages | Website UI |: |
+| Authentication (sign-in, sign-up, OAuth) | JB Better Auth UI |: |
 | File uploads (S3 / R2) | File Storage UI | Better Auth |
 | Payment checkout (Stripe) | Stripe UI | Better Auth + Zustand Cart |
-| Mobile Money + Card checkout (African markets) | DGateway Shop | — |
-| Shopping cart (client-side) | Zustand Cart | — |
-| Advanced data table | Data Table | — |
-| Filterable dropdown with search | Searchable Select | — |
-| Interactive API documentation | Scalar API Docs | — |
-| Blog with MDX + syntax highlighting | MDX Blog | — |
-| Drag-and-drop board (CRM, Kanban, hiring) | Kanban Board (in-house) | — |
-| Rich text editing (notes, posts, messages) | Rich Text Editor (in-house) | — |
-| Team / org management with invites + roles | Organization & Team UI (in-house) | — |
-| Analytics dashboard with charts | Charts & Dashboard Grid (in-house) | — |
-| Multi-step wizard / onboarding flow | Multi-Step Form (in-house) | — |
-| ⌘K command palette | Command Palette (in-house) | — |
-| Bell-dropdown notifications | Notification Center (in-house) | — |
-| Tags input, phone input | Advanced Form Elements (in-house) | — |
-| Media library / file browser UI | File Manager (in-house) | — |
-| Invoice / receipt / report layouts | Printable Templates (in-house) | — |
-| Product cards & ecommerce grid | Product Card & Grid (in-house) | — |
-| Pricing tiers, plan comparison, billing history | SaaS Billing (in-house) | — |
-| Subscription status + usage meters | SaaS Subscription (in-house) | — |
-| API token management UI | SaaS Management (in-house) | — |
-| Animated stat counter on scroll | Animated Counter (in-house) | — |
-| Auto-scrolling logo / trusted-by strip | Logo Marquee (in-house) | — |
-| Alternating-layout vertical timeline (about/roadmap) | Alternating Timeline (in-house) | — |
-| Scroll-driven text reveal (manifesto hero) | Text Gradient Scroll (in-house) | — |
-| Blurred gradient backdrop orb | Blurred Orb (in-house) | — |
-| Designer-portfolio custom cursor | Custom Cursor (in-house) | — |
-| **Form primitives** (FormField, FormControl, FormMessage etc.) — `shadcn add form` is gone | **Form (shadcn fallback)** (in-house) — install in Phase 1 | — |
+| Mobile Money + Card checkout (African markets) | DGateway Shop |: |
+| Shopping cart (client-side) | Zustand Cart |: |
+| Advanced data table | Data Table |: |
+| Filterable dropdown with search | Searchable Select |: |
+| Interactive API documentation | Scalar API Docs |: |
+| Blog with MDX + syntax highlighting | MDX Blog |: |
+| Drag-and-drop board (CRM, Kanban, hiring) | Kanban Board (in-house) |: |
+| Rich text editing (notes, posts, messages) | Rich Text Editor (in-house) |: |
+| Team / org management with invites + roles | Organization & Team UI (in-house) |: |
+| Analytics dashboard with charts | Charts & Dashboard Grid (in-house) |: |
+| Multi-step wizard / onboarding flow | Multi-Step Form (in-house) |: |
+| ⌘K command palette | Command Palette (in-house) |: |
+| Bell-dropdown notifications | Notification Center (in-house) |: |
+| Tags input, phone input | Advanced Form Elements (in-house) |: |
+| Media library / file browser UI | File Manager (in-house) |: |
+| Invoice / receipt / report layouts | Printable Templates (in-house) |: |
+| Product cards & ecommerce grid | Product Card & Grid (in-house) |: |
+| Pricing tiers, plan comparison, billing history | SaaS Billing (in-house) |: |
+| Subscription status + usage meters | SaaS Subscription (in-house) |: |
+| API token management UI | SaaS Management (in-house) |: |
+| Animated stat counter on scroll | Animated Counter (in-house) |: |
+| Auto-scrolling logo / trusted-by strip | Logo Marquee (in-house) |: |
+| Alternating-layout vertical timeline (about/roadmap) | Alternating Timeline (in-house) |: |
+| Scroll-driven text reveal (manifesto hero) | Text Gradient Scroll (in-house) |: |
+| Blurred gradient backdrop orb | Blurred Orb (in-house) |: |
+| Designer-portfolio custom cursor | Custom Cursor (in-house) |: |
+| **Form primitives** (FormField, FormControl, FormMessage etc.), `shadcn add form` is gone | **Form (shadcn fallback)** (in-house), install in Phase 1 |: |
 
 ---
 
@@ -103,15 +103,15 @@ pnpm dlx shadcn@latest add https://ui-components.desishub.com/r/website-ui.json
 - Config: `.env.example`, Prisma schema, auth client configuration
 
 **Environment variables:**
-- `BETTER_AUTH_SECRET` — Random 32+ char string (generate at randomkeygen.com)
-- `BETTER_AUTH_URL` — Full app URL (e.g. `http://localhost:3000` in dev, `https://yourdomain.com` in prod)
-- `DATABASE_URL` — PostgreSQL connection string
-- `RESEND_FROM_EMAIL` — Verified sender address (e.g. `noreply@yourdomain.com`)
-- `RESEND_API_KEY` — From Resend dashboard
-- `GOOGLE_CLIENT_ID` — From Google Cloud Console (optional)
-- `GOOGLE_CLIENT_SECRET` — From Google Cloud Console (optional)
-- `GITHUB_CLIENT_ID` — From GitHub OAuth apps (optional)
-- `GITHUB_CLIENT_SECRET` — From GitHub OAuth apps (optional)
+- `BETTER_AUTH_SECRET`: Random 32+ char string (generate at randomkeygen.com)
+- `BETTER_AUTH_URL`: Full app URL (e.g. `http://localhost:3000` in dev, `https://yourdomain.com` in prod)
+- `DATABASE_URL`: PostgreSQL connection string
+- `RESEND_FROM_EMAIL`: Verified sender address (e.g. `noreply@yourdomain.com`)
+- `RESEND_API_KEY`: From Resend dashboard
+- `GOOGLE_CLIENT_ID`: From Google Cloud Console (optional)
+- `GOOGLE_CLIENT_SECRET`: From Google Cloud Console (optional)
+- `GITHUB_CLIENT_ID`: From GitHub OAuth apps (optional)
+- `GITHUB_CLIENT_SECRET`: From GitHub OAuth apps (optional)
 
 **When to use:** Every project that needs authentication. This is the default auth solution.
 
@@ -146,7 +146,7 @@ pnpm dlx shadcn@latest add https://better-auth-ui.desishub.com/r/auth-components
 - Schema: `File`, `StorageProvider`, `Category` Prisma models
 
 **Environment variables:**
-- `DATABASE_URL` — Database connection string
+- `DATABASE_URL`: Database connection string
 - **AWS S3 (if using):**
   - `AWS_S3_REGION`
   - `AWS_S3_BUCKET_NAME`
@@ -158,7 +158,7 @@ pnpm dlx shadcn@latest add https://better-auth-ui.desishub.com/r/auth-components
   - `CLOUDFLARE_R2_ENDPOINT`
   - `CLOUDFLARE_R2_BUCKET_NAME`
   - `CLOUDFLARE_R2_PUBLIC_DEV_URL`
-- `NEXT_PUBLIC_API_URL` — API base URL
+- `NEXT_PUBLIC_API_URL`: API base URL
 
 **When to use:** Apps requiring secure file uploads, multi-cloud storage flexibility, or file management dashboards. Default choice when user picks R2/S3 over UploadThing.
 
@@ -193,8 +193,8 @@ pnpm dlx shadcn@latest add https://file-storage.desishub.com/r/file-storage.json
 - Schema: `Category`, `Product`, `Order`, `OrderItem` Prisma models
 
 **Environment variables:**
-- `STRIPE_SECRET_KEY` — Server-side Stripe secret key (starts with `sk_test_` or `sk_live_`)
-- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` — Client-side publishable key (starts with `pk_test_` or `pk_live_`)
+- `STRIPE_SECRET_KEY`: Server-side Stripe secret key (starts with `sk_test_` or `sk_live_`)
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`: Client-side publishable key (starts with `pk_test_` or `pk_live_`)
 
 **When to use:** E-commerce platforms, SaaS payment systems, digital product stores needing full checkout flows with Stripe.
 
@@ -331,8 +331,8 @@ pnpm dlx shadcn@latest add https://ui-components.desishub.com/r/mdx-blog.json
 - Data: `data/shop-products.ts`
 
 **Environment variables:**
-- `DGATEWAY_API_URL` — DGateway API endpoint (e.g. `https://dgatewayapi.desispay.com`)
-- `DGATEWAY_API_KEY` — API auth key from DGateway Dashboard
+- `DGATEWAY_API_URL`: DGateway API endpoint (e.g. `https://dgatewayapi.desispay.com`)
+- `DGATEWAY_API_KEY`: API auth key from DGateway Dashboard
 
 **When to use:** African market payments, multi-currency transactions (UGX + USD), marketplaces targeting mobile money users, SaaS for East African customers.
 
@@ -400,7 +400,7 @@ pnpm dlx shadcn@latest add https://jb.desishub.com/r/searchable-select.json
 
 **Environment variables:** None required.
 
-**When to use:** E-commerce sites needing client-side cart management with persistent storage. Install this **before Stripe UI** — it's a prerequisite.
+**When to use:** E-commerce sites needing client-side cart management with persistent storage. Install this **before Stripe UI**: it's a prerequisite.
 
 **When NOT to use:** Server-side cart systems requiring real-time inventory sync, or when cart state must be shared across devices (use a database-backed cart).
 
@@ -421,7 +421,7 @@ pnpm dlx shadcn@latest add https://jb.desishub.com/r/zustand-cart.json
 
 > Components built and maintained as part of the VibeKit framework, hosted on the VibeKit landing site at `vibekit.desishub.com/r/{component}.json`.
 
-These are **in-house VibeKit components** — built when no JB or community component covers the use case, or when the use case is so cross-cutting (Kanban, org UI, charts) that every app rebuilt from scratch would need it.
+These are **in-house VibeKit components**: built when no JB or community component covers the use case, or when the use case is so cross-cutting (Kanban, org UI, charts) that every app rebuilt from scratch would need it.
 
 **Registry base:** `https://vibekit.desishub.com/r/{component}.json`
 **Index:** `https://vibekit.desishub.com/r` (returns JSON array of all available components)
@@ -430,7 +430,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 ### Rules
 
-1. **Check JB components first** — the JB registry above is the primary source. Only fall back to the in-house registry if no JB component exists for the need.
+1. **Check JB components first**: the JB registry above is the primary source. Only fall back to the in-house registry if no JB component exists for the need.
 2. **Install order:** In-house components are self-contained unless noted. No cross-component install order requirements.
 3. **File targets:** In-house components install to `components/{component-name}.tsx` by default.
 4. **Design tokens:** In-house components use shadcn/ui primitives and respect Tailwind v4 `@theme` tokens from `design-style-guide.md`.
@@ -439,7 +439,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 ### 11. Kanban Board
 
-**What it is:** Drag-and-drop board with column management, card creation, and swimlanes — built on dnd-kit.
+**What it is:** Drag-and-drop board with column management, card creation, and swimlanes: built on dnd-kit.
 
 **What it does:**
 - Drag-and-drop cards between columns with keyboard accessibility
@@ -451,7 +451,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 **When to use:** CRM pipelines, project management, content calendars, hiring boards, lightweight task trackers.
 
-**When NOT to use:** Linear-style nested tasks or Gantt timelines — use a dedicated PM library.
+**When NOT to use:** Linear-style nested tasks or Gantt timelines: use a dedicated PM library.
 
 **Install:** `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/kanban-board.json`
 
@@ -467,7 +467,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 - Formatting toolbar (bold, italic, headings, lists, code block, quote)
 - Image and link extensions
 - Placeholder text support
-- Controlled HTML in/out — drop into React Hook Form
+- Controlled HTML in/out: drop into React Hook Form
 
 **Environment variables:** None.
 
@@ -517,7 +517,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 **When to use:** Analytics dashboards, reporting screens, KPI overviews, admin metrics.
 
-**When NOT to use:** Single-chart pages — drop Recharts in directly.
+**When NOT to use:** Single-chart pages: drop Recharts in directly.
 
 **Install:** `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/charts-grid.json`
 
@@ -596,8 +596,8 @@ These are **in-house VibeKit components** — built when no JB or community comp
 **What it is:** Tags input and phone input with formatting and validation.
 
 **What it does:**
-- Tags input — badges, Enter to add, Backspace to remove
-- Phone input — country picker and live formatting
+- Tags input: badges, Enter to add, Backspace to remove
+- Phone input: country picker and live formatting
 - Keyboard accessible with ARIA roles
 - Drop-in inside React Hook Form
 
@@ -605,7 +605,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 **When to use:** Forms with tag selection, phone numbers, or chip-style inputs.
 
-**When NOT to use:** Plain text fields — use shadcn Input.
+**When NOT to use:** Plain text fields: use shadcn Input.
 
 **Install:** `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/advanced-form-elements.json`
 
@@ -621,13 +621,13 @@ These are **in-house VibeKit components** — built when no JB or community comp
 - Grid + list view toggle
 - File preview dialog with size, type, uploaded date
 - Search across name and tags
-- Upload button placeholder — wire to JB File Storage UI or UploadThing
+- Upload button placeholder: wire to JB File Storage UI or UploadThing
 
 **Environment variables:** None (storage env vars belong to the underlying upload component).
 
 **When to use:** Asset management screens, CMS media tabs, dashboards where users browse and manage files.
 
-**When NOT to use:** Single upload widgets — install JB File Storage UI directly.
+**When NOT to use:** Single upload widgets: install JB File Storage UI directly.
 
 **Install:** `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/file-manager.json`
 
@@ -649,7 +649,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 **When to use:** Anywhere the app emits invoices, receipts, or printable reports.
 
-**When NOT to use:** Interactive dashboards — these are layout-only.
+**When NOT to use:** Interactive dashboards: these are layout-only.
 
 **Install:** `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/printable-templates.json`
 
@@ -774,13 +774,13 @@ These are **in-house VibeKit components** — built when no JB or community comp
 - Counts up only after `useInView` triggers (one-shot)
 - Configurable `duration`, `prefix`, `suffix`
 - Locale-formatted numbers (12,345 not 12345)
-- Single `<span>` — drops into any layout
+- Single `<span>`: drops into any layout
 
 **Environment variables:** None.
 
 **When to use:** Marketing stat bands, milestone numbers on About pages, dashboard reveals.
 
-**When NOT to use:** Live numbers that change after first reveal — use state-driven content.
+**When NOT to use:** Live numbers that change after first reveal: use state-driven content.
 
 **Install:** `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/animated-counter.json`
 
@@ -836,7 +836,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 ### 29. Text Gradient Scroll
 
-**What it is:** Scroll-driven text reveal — paragraph fades word-by-word or letter-by-letter as the user scrolls past.
+**What it is:** Scroll-driven text reveal: paragraph fades word-by-word or letter-by-letter as the user scrolls past.
 
 **What it does:**
 - Word OR letter reveal granularity
@@ -848,7 +848,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 **When to use:** Hero mission statements, manifesto sections, editorial brand pages.
 
-**When NOT to use:** Critical product copy that must be readable from the first frame — accessibility risk on fast scrolls.
+**When NOT to use:** Critical product copy that must be readable from the first frame: accessibility risk on fast scrolls.
 
 **Install:** `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/text-gradient-scroll.json`
 
@@ -858,17 +858,17 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 ### 30. Blurred Orb
 
-**What it is:** Gradient-blurred backdrop element. Drop behind a hero or section for a soft glow accent — alternative to busy hero imagery.
+**What it is:** Gradient-blurred backdrop element. Drop behind a hero or section for a soft glow accent: alternative to busy hero imagery.
 
 **What it does:**
 - Three token-driven variants: `primary`, `accent`, `muted`
 - Configurable size via `className` (e.g. `h-[40rem] w-[40rem]`)
 - Override gradient via `style` for custom radial-gradients
-- `aria-hidden` + `pointer-events-none` — purely decorative
+- `aria-hidden` + `pointer-events-none`: purely decorative
 
 **Environment variables:** None.
 
-**When to use:** Hero backdrops, behind feature cards, beside CTAs — anywhere a flat hero needs depth.
+**When to use:** Hero backdrops, behind feature cards, beside CTAs: anywhere a flat hero needs depth.
 
 **When NOT to use:** Information-dense interfaces where the blur competes with content.
 
@@ -907,7 +907,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 ### 32. Form (shadcn fallback)
 
-**What it is:** The canonical shadcn Form primitives for React Hook Form. Provides `Form`, `FormField`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, and the `useFormField()` hook — everything the FORM RULES in `master_prompt.md` reference.
+**What it is:** The canonical shadcn Form primitives for React Hook Form. Provides `Form`, `FormField`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, and the `useFormField()` hook: everything the FORM RULES in `master_prompt.md` reference.
 
 **Why this exists separately:** Upstream shadcn removed `form` from the default registry. Every form pattern in the framework assumes these primitives at `components/ui/form.tsx`. Install this BEFORE writing any form.
 
@@ -923,7 +923,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 **When to use:** Every project that needs forms. Install in Phase 1 alongside Better Auth UI so all subsequent forms work out of the box.
 
-**When NOT to use:** Never skip — there's no upstream fallback. If you don't install this, every `<FormField>` / `<FormControl>` import will fail.
+**When NOT to use:** Never skip: there's no upstream fallback. If you don't install this, every `<FormField>` / `<FormControl>` import will fail.
 
 **Install:** `pnpm dlx shadcn@latest add https://vibekit.desishub.com/r/form.json`
 
@@ -931,7 +931,7 @@ These are **in-house VibeKit components** — built when no JB or community comp
 
 **Files added:** `components/ui/form.tsx`
 
-**Manual fallback (if the VibeKit registry is unreachable):** create `components/ui/form.tsx` with this exact source — it's the same canonical shadcn implementation, just hosted by VibeKit:
+**Manual fallback (if the VibeKit registry is unreachable):** create `components/ui/form.tsx` with this exact source: it's the same canonical shadcn implementation, just hosted by VibeKit:
 
 ```tsx
 "use client"
@@ -1110,4 +1110,4 @@ export {
 3. **Install the component first.** Run the install command and read the installed files before writing any new code.
 4. **Respect the install order.** Stripe UI needs Better Auth + Zustand Cart first. Don't skip prerequisites.
 5. **Match environment variables exactly.** Copy the env var names from this file into `.env.local` and `.env.example`.
-6. **Don't reinvent.** If a component exists, use it — do not write a parallel implementation.
+6. **Don't reinvent.** If a component exists, use it: do not write a parallel implementation.

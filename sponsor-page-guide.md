@@ -6,10 +6,10 @@ sponsorship; they're taken to Stripe's hosted checkout and back to a thank-you
 page.
 
 **The only thing you need is a Stripe secret key.** No publishable key, no
-webhook, no pre-created products — the page builds the price on the fly.
+webhook, no pre-created products: the page builds the price on the fly.
 
 Everything below is copy-paste. Nothing here depends on a design system, a UI
-library, or any specific components — just React, Tailwind (for styling), and the
+library, or any specific components: just React, Tailwind (for styling), and the
 `stripe` package.
 
 ---
@@ -32,18 +32,18 @@ library, or any specific components — just React, Tailwind (for styling), and 
   swap them for your own CSS).
 - A **Stripe account** (free): <https://dashboard.stripe.com/register>.
 - Optional: `lucide-react` for the icons. If you don't want it, delete the icon
-  imports and the `<Icon />` usages — the page works fine without them.
+  imports and the `<Icon />` usages: the page works fine without them.
 
 ---
 
-## Step 1 — Get your Stripe secret key
+## Step 1: Get your Stripe secret key
 
 1. Go to the [Stripe Dashboard](https://dashboard.stripe.com/apikeys) →
    **Developers → API keys**.
 2. Copy the **Secret key**:
-   - **Test mode** key starts with `sk_test_…` — use this while developing.
-   - **Live mode** key starts with `sk_live_…` — use this in production.
-3. That's the *only* key you need. The **publishable key is not required** — Stripe
+   - **Test mode** key starts with `sk_test_…`: use this while developing.
+   - **Live mode** key starts with `sk_live_…`: use this in production.
+3. That's the *only* key you need. The **publishable key is not required**: Stripe
    Checkout is hosted and redirect-based, so no card details ever touch your site.
 
 > ⚠️ The secret key is **server-only**. Never put it in client code, never prefix
@@ -51,7 +51,7 @@ library, or any specific components — just React, Tailwind (for styling), and 
 
 ---
 
-## Step 2 — Install Stripe
+## Step 2: Install Stripe
 
 ```bash
 npm install stripe
@@ -66,12 +66,12 @@ npm install lucide-react
 
 ---
 
-## Step 3 — Add the environment variable
+## Step 3: Add the environment variable
 
 Create or edit `.env.local` in your project root:
 
 ```ini
-# Stripe — server-only. Use sk_test_… locally, sk_live_… in production.
+# Stripe: server-only. Use sk_test_… locally, sk_live_… in production.
 STRIPE_SECRET_KEY="sk_test_your_key_here"
 ```
 
@@ -84,7 +84,7 @@ In production (e.g. **Vercel** → Project → Settings → Environment Variable
 
 ---
 
-## Step 4 — The config (tiers + amounts)
+## Step 4: The config (tiers + amounts)
 
 This is the single source of truth for your plans. Edit the names, prices, and
 perks to fit your project. Create **`config/sponsors.ts`**:
@@ -92,11 +92,11 @@ perks to fit your project. Create **`config/sponsors.ts`**:
 ```ts
 // config/sponsors.ts
 //
-// The single source of truth for sponsorship — the tier ladder and the one-time
+// The single source of truth for sponsorship: the tier ladder and the one-time
 // amounts. Both the page and the API route read from here, so a price is never
 // hardcoded twice.
 //
-// Perks are PROMISES — only list ones you'll actually honour.
+// Perks are PROMISES: only list ones you'll actually honour.
 
 export type SponsorTierId = "supporter" | "backer" | "sponsor" | "partner";
 export type SponsorInterval = "month" | "once";
@@ -132,7 +132,7 @@ export const SPONSOR_TIERS: SponsorTier[] = [
     id: "sponsor",
     name: "Sponsor",
     price: 100,
-    blurb: "Top billing — the sweet spot for companies.",
+    blurb: "Top billing: the sweet spot for companies.",
     perks: ["Everything in Backer", "Your logo on the site", "Priority support"],
     featured: true,
   },
@@ -159,7 +159,7 @@ export const SPONSOR_MAX_USD = 999;
 
 ---
 
-## Step 5 — The checkout API route
+## Step 5: The checkout API route
 
 This is the whole backend. It reads `STRIPE_SECRET_KEY` **at request time** and
 builds the price inline, so you never touch the Stripe dashboard and a missing key
@@ -174,7 +174,7 @@ import Stripe from "stripe";
 export const dynamic = "force-dynamic";
 
 const MIN_AMOUNT = 100; // $1.00 in cents
-const MAX_AMOUNT = 99900; // $999.00 — keep in sync with SPONSOR_MAX_USD
+const MAX_AMOUNT = 99900; // $999.00: keep in sync with SPONSOR_MAX_USD
 
 export async function POST(req: NextRequest) {
   if (!process.env.STRIPE_SECRET_KEY) {
@@ -205,9 +205,9 @@ export async function POST(req: NextRequest) {
     // 👇 Change these two strings to your project's name.
     const label =
       typeof tierName === "string" && tierName.trim()
-        ? `My Project — ${tierName.trim()} Sponsor`
+        ? `My Project: ${tierName.trim()} Sponsor`
         : recurring
-          ? "My Project — Monthly Sponsor"
+          ? "My Project: Monthly Sponsor"
           : "Support My Project";
 
     const session = await stripe.checkout.sessions.create({
@@ -219,7 +219,7 @@ export async function POST(req: NextRequest) {
             product_data: {
               name: label,
               description: recurring
-                ? "Recurring sponsorship — cancel any time."
+                ? "Recurring sponsorship: cancel any time."
                 : "Thank you for your support ☕",
             },
             unit_amount: amount,
@@ -244,14 +244,14 @@ export async function POST(req: NextRequest) {
 
 **Why inline `price_data`?** Stripe lets you build a price on the fly instead of
 creating Products/Prices in the dashboard. So changing a tier in
-`config/sponsors.ts` needs zero dashboard work — the amount is passed straight
+`config/sponsors.ts` needs zero dashboard work: the amount is passed straight
 through.
 
 ---
 
-## Step 6 — The page
+## Step 6: The page
 
-The full interactive page. It's plain Tailwind with an **indigo** accent — do a
+The full interactive page. It's plain Tailwind with an **indigo** accent: do a
 find-and-replace on `indigo` to use your brand color. Create
 **`app/sponsor/page.tsx`**:
 
@@ -260,7 +260,7 @@ find-and-replace on `indigo` to use your brand color. Create
 "use client";
 
 import { useState } from "react";
-// Optional icons — delete this line and the <Icon /> tags if you skip lucide-react.
+// Optional icons: delete this line and the <Icon /> tags if you skip lucide-react.
 import { Check, Coffee, Heart, Loader2, Star } from "lucide-react";
 import {
   SPONSOR_TIERS,
@@ -487,7 +487,7 @@ export default function SponsorPage() {
           )}
         </button>
         <p className="mt-4 text-center text-xs text-gray-400">
-          Payments processed securely by Stripe — no card details touch this site.
+          Payments processed securely by Stripe: no card details touch this site.
         </p>
       </div>
     </main>
@@ -497,7 +497,7 @@ export default function SponsorPage() {
 
 ---
 
-## Step 7 — The success page
+## Step 7: The success page
 
 Where Stripe redirects after a successful payment. Create
 **`app/sponsor/success/page.tsx`**:
@@ -534,9 +534,9 @@ export default function SponsorSuccessPage() {
 
 ---
 
-## Step 8 — Link to the page
+## Step 8: Link to the page
 
-Add a link wherever you want it — nav, footer, a "Support" button:
+Add a link wherever you want it: nav, footer, a "Support" button:
 
 ```tsx
 <Link href="/sponsor">Buy me a coffee ☕</Link>
@@ -544,11 +544,11 @@ Add a link wherever you want it — nav, footer, a "Support" button:
 
 ---
 
-## Step 9 — Test it (no real money)
+## Step 9: Test it (no real money)
 
 1. Make sure `STRIPE_SECRET_KEY` is your **test** key (`sk_test_…`).
 2. Run your app and open `/sponsor`.
-3. Pick an amount and click the button — you'll land on Stripe Checkout.
+3. Pick an amount and click the button: you'll land on Stripe Checkout.
 4. Pay with a **Stripe test card**:
    - Card number: `4242 4242 4242 4242`
    - Expiry: any future date · CVC: any 3 digits · ZIP: any
@@ -560,7 +560,7 @@ More test cards (declines, 3D-Secure, etc.):
 
 ---
 
-## Step 10 — Go live
+## Step 10: Go live
 
 1. In the Stripe dashboard, toggle to **live mode** and copy the `sk_live_…` key.
 2. Set `STRIPE_SECRET_KEY` to the live key in your host's env vars
@@ -568,7 +568,7 @@ More test cards (declines, 3D-Secure, etc.):
 3. Do one small **real** payment ($1) to confirm, then refund it from the
    dashboard if you like.
 
-That's it — no other setup. Stripe emails receipts automatically and handles
+That's it: no other setup. Stripe emails receipts automatically and handles
 subscription management on its side.
 
 ---
@@ -594,7 +594,7 @@ subscription management on its side.
 2. The route validates the input and asks Stripe to create a **Checkout Session**
    with an inline price. Stripe returns a hosted URL.
 3. The page redirects the browser to that URL. The visitor pays on **Stripe's**
-   page (PCI-compliant — no card data touches your server).
+   page (PCI-compliant: no card data touches your server).
 4. Stripe redirects back to `success_url` on success, or `cancel_url` if they back
    out. Stripe emails the receipt.
 
@@ -603,7 +603,7 @@ their receipt/portal. You don't manage any of that.
 
 ---
 
-## Optional — record who sponsored you (webhook)
+## Optional: record who sponsored you (webhook)
 
 The steps above are complete for taking payments. If you also want to **store**
 each sponsor (e.g. to show a sponsors list), add a webhook. This needs a second
@@ -625,7 +625,7 @@ export async function POST(req: NextRequest) {
 
   const stripe = new Stripe(key);
   const sig = req.headers.get("stripe-signature");
-  const body = await req.text(); // RAW body — required for signature verification
+  const body = await req.text(); // RAW body: required for signature verification
 
   let event: Stripe.Event;
   try {
@@ -680,9 +680,9 @@ Then:
   `NEXT_PUBLIC_`).
 - ✅ The amount is validated **server-side** (min/max), not just in the browser.
 - ✅ Stripe is created **inside** the handler, so a missing key never breaks the
-  build — only a live request returns a clean 500.
+  build: only a live request returns a clean 500.
 - ✅ `.env.local` is git-ignored; only placeholders live in `.env.example`.
-- ✅ No card data ever touches your server — Stripe's hosted checkout handles it.
+- ✅ No card data ever touches your server: Stripe's hosted checkout handles it.
 
 ---
 

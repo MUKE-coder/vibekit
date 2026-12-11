@@ -65,7 +65,7 @@ export function CopyButton({
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       timeoutRef.current = setTimeout(() => setCopied(false), duration);
     } catch {
-      // Silent — copying is best-effort
+      // Silent: copying is best-effort
     }
   }
 

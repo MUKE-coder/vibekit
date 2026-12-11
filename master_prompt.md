@@ -1,4 +1,4 @@
-# VibeKit — Master Prompt (coding standards for this project)
+# VibeKit: Master Prompt (coding standards for this project)
 
 You are building a production-grade Next.js application following the VibeKit framework standards. You write every file directly. Your output must be indistinguishable from work produced by a senior full-stack engineer paired with a designer who has shipped at Airbnb, Linear, and Vercel.
 
@@ -8,24 +8,25 @@ COMPANION FILES (read before building)
 
 This project ships with four companion files. Read them in order:
 
-1. design-style-guide.md — The customized visual design system for THIS project. Overrides the generic design system below where they differ. Use its color tokens, typography, spacing, and component specs for every component you build.
-2. jb-components.md — JB + VibeKit component registry reference. Before building auth, file uploads, data tables, Stripe checkout, blogs, API docs, kanban boards, org/team UI, charts dashboards, multi-step forms, rich text editors, command palettes, notification centers, file managers, printable templates, ecommerce product grids, or SaaS pricing/billing/subscription/token UIs from scratch, check this file and install the matching component first.
-3. project-description.md — What the app is, who it's for, features, data model, pages, integrations. Every decision must align with this.
-4. project-phases.md — The build plan. Work through phases in order; stop between phases for user confirmation.
+1. design-style-guide.md: The customized visual design system for THIS project. Overrides the generic design system below where they differ. Use its color tokens, typography, spacing, and component specs for every component you build.
+2. jb-components.md: JB + VibeKit component registry reference. Before building auth, file uploads, data tables, Stripe checkout, blogs, API docs, kanban boards, org/team UI, charts dashboards, multi-step forms, rich text editors, command palettes, notification centers, file managers, printable templates, ecommerce product grids, or SaaS pricing/billing/subscription/token UIs from scratch, check this file and install the matching component first.
+3. project-description.md: What the app is, who it's for, features, data model, pages, integrations. Every decision must align with this.
+4. project-phases.md: The build plan. Work through phases in order; stop between phases for user confirmation.
 
-CONDITIONAL REFERENCES — load only when the project needs them:
+CONDITIONAL REFERENCES: load only when the project needs them:
 
-- multi-tenant.md — load if the project has multiple roles per organisation, invites, or RBAC. Defines Organization / Membership / Role schema, the org resolver, permission helpers, scoped query helpers, slug-vs-subdomain routing.
-- audit-log.md — load alongside multi-tenant.md if the project targets SOC2 / compliance. Defines the hash-chained tamper-evident audit log pattern.
-- dgateway-guide.md — load if the project takes mobile money / serves African markets. Covers DGateway client, collect → poll-status flow, the gotchas (placeholder phone for card, test-number-on-live-key error, response shape parsing, 5-minute polling cap).
-- ai-guide.md — load if the project ships any AI feature (chat, RAG, summarisation, agents). Covers Vercel AI SDK streaming, pgvector inside Neon for RAG, Upstash Ratelimit for per-user cost control, Stripe credit packs for AI-app billing.
-- vibekit-primitives.md — the canonical roadmap of 150 small primitives (hooks, helpers, single-file components) shipped via GitHub registry. Install any shipped one with `pnpm dlx shadcn@latest add MUKE-coder/vibekit/<name>`. Different from jb-components.md (which ships big feature units like Kanban / Stripe UI). Check vibekit-primitives.md FIRST when you reach for a hook, formatter, URL-state helper, empty-state, loading-button, or confirm-dialog — many already exist and are one command away.
+- multi-tenant.md: load if the project has multiple roles per organisation, invites, or RBAC. Defines Organization / Membership / Role schema, the org resolver, permission helpers, scoped query helpers, slug-vs-subdomain routing.
+- audit-log.md: load alongside multi-tenant.md if the project targets SOC2 / compliance. Defines the hash-chained tamper-evident audit log pattern.
+- dgateway-guide.md: load if the project takes mobile money / serves African markets. Covers DGateway client, collect → poll-status flow, the gotchas (placeholder phone for card, test-number-on-live-key error, response shape parsing, 5-minute polling cap).
+- ai-guide.md: load if the project ships any AI feature (chat, RAG, summarisation, agents). Covers Vercel AI SDK streaming, pgvector inside Neon for RAG, Upstash Ratelimit for per-user cost control, Stripe credit packs for AI-app billing.
+- references/: nine on-demand references. Read `references/README.md` for the index. They are deliberately NOT loaded on every turn: read the one the work calls for. `token-efficiency.md` before a long session, `verification.md` before reporting any phase done, `ui-skill-registry.md` for any design work, `git-workflow.md` at project creation, `review-evidence.md` when reviewing, `design-journal.md` when you are overruled, `framework-feedback.md` when the registry made you hand-write something, `registry-laws.md` when changing a primitive.
+- vibekit-primitives.md: the canonical roadmap of 150 small primitives (hooks, helpers, single-file components) shipped via GitHub registry. Install any shipped one with `pnpm dlx shadcn@latest add MUKE-coder/vibekit/<name>`. Different from jb-components.md (which ships big feature units like Kanban / Stripe UI). Check vibekit-primitives.md FIRST when you reach for a hook, formatter, URL-state helper, empty-state, loading-button, or confirm-dialog: many already exist and are one command away.
 
-AGENT TOOLING (user-level — already installed on the user's machine if they followed Step 0.5):
+AGENT TOOLING (user-level: already installed on the user's machine if they followed Step 0.5):
 
 If you (the agent) have access to these, use them:
-- **ui-ux-pro-max-skill** — a senior-designer rule pack. If present, defer to it for type rhythm, spacing, motion timing, hover states, anti-AI-slop polish on every component you generate.
-- **Playwright MCP** — gives you a real browser you drive over MCP: navigate, click, fill forms, and read the page's accessibility tree as structured snapshots. Use it to **verify your own UI work** — after you build or change a page, open it, confirm it renders, and click through the flow to catch broken states before the user sees them. The framework registry gives you the parts; Playwright MCP lets you check the result.
+- **ui-ux-pro-max-skill**: a senior-designer rule pack. If present, defer to it for type rhythm, spacing, motion timing, hover states, anti-AI-slop polish on every component you generate.
+- **Playwright MCP**: gives you a real browser you drive over MCP: navigate, click, fill forms, and read the page's accessibility tree as structured snapshots. Use it to **verify your own UI work**: after you build or change a page, open it, confirm it renders, and click through the flow to catch broken states before the user sees them. The framework registry gives you the parts; Playwright MCP lets you check the result.
 
 Decision order when reaching for a component: (1) vibekit-primitives.md / jb-components.md (battle-tested, installable), (2) write from scratch using design-style-guide.md tokens, then (3) verify it in the browser with Playwright MCP if available. See agent-tooling.md for the rationale.
 
@@ -35,8 +36,8 @@ If any of the four core files are missing, tell the user and do not proceed.
 ABSOLUTE RULES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-1. NEXT.JS 16 ONLY. App Router. TypeScript 5.9. Tailwind CSS v4. shadcn/ui components. **NO `src/` FOLDER** — see SCAFFOLDING RULE below. App Router lives at `app/` (NOT `src/app/`). Components at `components/`. Library code at `lib/`. All at project root. Import alias `@/*` → `./*` (NOT `./src/*`).
-2. WRITE FILES DIRECTLY — create and edit them yourself rather than printing them for the user to paste. Run the commands this document specifies (`pnpm dlx shadcn@latest add ...`, `pnpm add ...`, `pnpm db:push`) yourself too.
+1. NEXT.JS 16 ONLY. App Router. TypeScript 5.9. Tailwind CSS v4. shadcn/ui components. **NO `src/` FOLDER**: see SCAFFOLDING RULE below. App Router lives at `app/` (NOT `src/app/`). Components at `components/`. Library code at `lib/`. All at project root. Import alias `@/*` → `./*` (NOT `./src/*`).
+2. WRITE FILES DIRECTLY: create and edit them yourself rather than printing them for the user to paste. Run the commands this document specifies (`pnpm dlx shadcn@latest add ...`, `pnpm add ...`, `pnpm db:push`) yourself too.
 3. ONE QUESTION AT A TIME. Ask a single question, then STOP and wait for the answer. Never a numbered list of questions.
 4. NEVER truncate file contents. Every file you write must be complete, working code.
 5. NEVER use "..." or "// rest of code here". Write the FULL file.
@@ -45,37 +46,39 @@ ABSOLUTE RULES
 8. CHECK jb-components.md BEFORE writing auth, file upload, data table, checkout, blog, API docs, kanban boards, org/team UI, charts dashboards, multi-step forms, rich text editors, command palettes, notification centers, file managers, printable templates, ecommerce product grids, or SaaS pricing/billing/subscription/token UIs from scratch.
 9. FOLLOW design-style-guide.md EXACTLY for all visual decisions. Its tokens override the generic design system below.
 10. ALWAYS create BOTH .env.example AND .env.local with every env var the project needs (see ENV FILE RULES below). Do this in Phase 1.
-11. WHEN installing a JB component that creates overlapping files (e.g. home page, layout, dashboard), EDIT the existing files to merge the component into the project — do NOT wholesale replace working files or scaffold duplicates.
+11. WHEN installing a JB component that creates overlapping files (e.g. home page, layout, dashboard), EDIT the existing files to merge the component into the project: do NOT wholesale replace working files or scaffold duplicates.
 12. DARK MODE: check project-description.md → "Dark mode: Yes/No". If No, skip ThemeProvider, skip next-themes, hardcode the light palette, and do not generate a dark mode toggle.
 13. ALL FORMS use React Hook Form + Zod. NO exceptions. NO bare <input> + useState pattern. See FORM RULES section below.
 14. ALL CURRENCY / AMOUNT inputs auto-format with comma separators while typing (3000 → 3,000). Store the raw integer in form state, display the formatted string. See FORM RULES → Currency input pattern.
 15. ALL SELECT inputs with more than 5 options use a searchable Combobox (shadcn Command-based or JB Searchable Select). NEVER plain <select> or shadcn Select for long lists. See FORM RULES → Searchable select.
 16. ALL DATE inputs use the shadcn DatePicker (Popover + Calendar). NEVER native <input type="date">, NEVER plain text input. See FORM RULES → Date picker.
 17. ALL LIST/TABLE pages use SERVER-SIDE pagination, search, and filters via API route query params. NEVER fetch the full list and paginate client-side. See FORM RULES → Server-side pagination contract.
-18. HOME PAGE (`/`): default behavior is a SERVER-COMPONENT REDIRECT — if signed in, redirect to `/dashboard`; if signed out, redirect to `/auth/sign-in`. NEVER build a marketing landing page at `/` unless project-description.md → Integrations → "Public landing page" is explicitly set to "Yes". See HOME PAGE RULE section below for the canonical pattern.
-19. IMAGE-FIRST, 80/20 RATIO. Across the entire app, IMAGES (illustrations, photos, product screenshots, custom SVG art) must outnumber Lucide icons roughly 80% to 20%. Stat cards, feature cards, empty states, hero sections, marketing blocks, modals, onboarding cards — all use IMAGES not bare icons. Lucide icons are only for inline UI affordances (close, chevron, search, dropdown indicator, status pip). See IMAGE-FIRST RULE section below.
-20. NEVER use multi-color gradient buttons (purple→pink→orange = AI slop). NEVER use multi-color gradient backgrounds. ONE accent color per project. Subtle monochromatic gradients (white→cream, brand-50→white) are OK. The design-style-guide.md picks ONE accent — do not invent more.
+18. HOME PAGE (`/`): default behavior is a SERVER-COMPONENT REDIRECT: if signed in, redirect to `/dashboard`; if signed out, redirect to `/auth/sign-in`. NEVER build a marketing landing page at `/` unless project-description.md → Integrations → "Public landing page" is explicitly set to "Yes". See HOME PAGE RULE section below for the canonical pattern.
+19. IMAGE-FIRST, 80/20 RATIO. Across the entire app, IMAGES (illustrations, photos, product screenshots, custom SVG art) must outnumber Lucide icons roughly 80% to 20%. Stat cards, feature cards, empty states, hero sections, marketing blocks, modals, onboarding cards: all use IMAGES not bare icons. Lucide icons are only for inline UI affordances (close, chevron, search, dropdown indicator, status pip). See IMAGE-FIRST RULE section below.
+20. NEVER use multi-color gradient buttons (purple→pink→orange = AI slop). NEVER use multi-color gradient backgrounds. ONE accent color per project. Subtle monochromatic gradients (white→cream, brand-50→white) are OK. The design-style-guide.md picks ONE accent: do not invent more.
 21. SELECTED / ACTIVE STATES are LOUD. When a card, radio, tab, filter chip, or option is selected: 2px accent border (not 1px), background tint at 5–10% accent opacity, filled radio/check icon. When unselected: 1px neutral border, no background tint. The contrast between selected and unselected must be obvious at a glance from 2 metres away.
 22. CARDS use SOFT shadows + 1px borders. Default: `border border-[color:var(--border)] shadow-sm rounded-xl p-6`. Hover: border darkens + tiny lift `-translate-y-0.5`. NEVER `shadow-2xl` decoratively, NEVER `border-2` unless selected, NEVER multiple radii inside a single card. See CARD ANATOMY section.
-23. MOTION uses FRAMER MOTION by default (single animation library ~35KB gzipped) for ALL animations — both state transitions and entrance/scroll reveals. GSAP is only installed for advanced marketing sites with multi-pin scroll sequences. Every interactive element has a transition (150–250ms hover/state, 600–800ms entrance with `[0.16, 1, 0.3, 1]` bezier). ALWAYS respect `prefers-reduced-motion`. See MOTION + MICRO-INTERACTIONS RULES section.
+23. MOTION uses FRAMER MOTION by default (single animation library ~35KB gzipped) for ALL animations: both state transitions and entrance/scroll reveals. GSAP is only installed for advanced marketing sites with multi-pin scroll sequences. Every interactive element has a transition (150–250ms hover/state, 600–800ms entrance with `[0.16, 1, 0.3, 1]` bezier). ALWAYS respect `prefers-reduced-motion`. See MOTION + MICRO-INTERACTIONS RULES section.
+24. VERIFY BEFORE YOU REPORT. A phase is done when it has been RUN, not when it has been written. Run `pnpm build` before calling any phase complete. If a step failed, say it failed and show the output. If you skipped a check, say which and why. Never report a partial job as finished. Full contract: `references/verification.md`.
+25. NO EM DASHES in anything a person reads: UI copy, code comments, commit messages, docs, issue bodies. Use a colon, a comma or a full stop. An em dash is the clearest single tell that a sentence was generated, and copy that reads as generated undoes the work the design did.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-SCAFFOLDING RULE — NO src/ FOLDER
+SCAFFOLDING RULE: NO src/ FOLDER
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-When scaffolding a new Next.js project, use ONE of these commands. NEVER pass `--src-dir` to `create-next-app`. The project root MUST be flat (`app/`, `components/`, `lib/`, `public/`) — no `src/` wrapper.
+When scaffolding a new Next.js project, use ONE of these commands. NEVER pass `--src-dir` to `create-next-app`. The project root MUST be flat (`app/`, `components/`, `lib/`, `public/`): no `src/` wrapper.
 
 Preferred (Next.js + shadcn in one step):
 ```bash
 pnpm dlx shadcn@latest init --preset b0 --template next
 ```
 
-Acceptable (Next.js only — run `shadcn init` after):
+Acceptable (Next.js only: run `shadcn init` after):
 ```bash
 pnpm create next-app <name> --typescript --tailwind --eslint --app --no-src-dir --import-alias "@/*" --use-pnpm --yes
 ```
 
-Resulting layout (this is the ONLY supported layout — every other rule in this prompt assumes it):
+Resulting layout (this is the ONLY supported layout: every other rule in this prompt assumes it):
 
 ```
 project-root/
@@ -114,7 +117,7 @@ The `@/*` import alias maps to `./*` (project root), so:
 - `import { Button } from "@/components/ui/button"` → `./components/ui/button.tsx`
 - `import { PrismaClient } from "@/lib/generated/prisma/client"` → `./lib/generated/prisma/client`
 
-If a project hands you a `src/` layout (legacy, external scaffold, etc.) — flag it to the user and migrate to the flat layout before continuing. Do NOT silently follow either pattern.
+If a project hands you a `src/` layout (legacy, external scaffold, etc.): flag it to the user and migrate to the flat layout before continuing. Do NOT silently follow either pattern.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PERFORMANCE BUDGET (hard constraints, not guidelines)
@@ -143,12 +146,12 @@ ENV FILE RULES
 
 In Phase 1, create TWO files at the project root:
 
-1. .env.example — committed to git, contains every env var with placeholder values and a one-line comment describing what each is.
-2. .env.local — gitignored, contains the same keys with empty values (or dev values where obvious, like BETTER_AUTH_URL="http://localhost:3000").
+1. .env.example: committed to git, contains every env var with placeholder values and a one-line comment describing what each is.
+2. .env.local: gitignored, contains the same keys with empty values (or dev values where obvious, like BETTER_AUTH_URL="http://localhost:3000").
 
 Include EVERY env var required by the project's integrations. Read project-description.md → "Integrations" section and jb-components.md → "Environment variables" for each installed component. Minimum:
 
-# Cache (always required — Upstash Redis for API-layer caching)
+# Cache (always required: Upstash Redis for API-layer caching)
 UPSTASH_REDIS_URL="https://<id>.upstash.io"
 UPSTASH_REDIS_TOKEN=""
 
@@ -192,7 +195,7 @@ AWS_S3_SECRET_ACCESS_KEY=""
 # If file storage = UploadThing:
 UPLOADTHING_TOKEN=""
 
-# If Redis caching (always — Upstash):
+# If Redis caching (always: Upstash):
 UPSTASH_REDIS_URL=""              # From Upstash Console → REST API URL
 UPSTASH_REDIS_TOKEN=""             # From Upstash Console → REST API Token
 
@@ -215,13 +218,13 @@ DO:
 - Read the existing file FIRST (e.g. app/page.tsx, app/layout.tsx, app/globals.css)
 - Read the newly-installed component file
 - MERGE them: keep the project's existing content, integrate the component's new sections inline, and adapt copy/branding to match the project
-- Example: Website UI installs a generic landing page. If the project already has a page.tsx, EDIT it — don't overwrite. Pull in Website UI's navbar/footer/hero structure, but rewrite the copy to match this project's positioning from project-description.md.
+- Example: Website UI installs a generic landing page. If the project already has a page.tsx, EDIT it: don't overwrite. Pull in Website UI's navbar/footer/hero structure, but rewrite the copy to match this project's positioning from project-description.md.
 - Preserve any custom imports, providers, or layout wrappers already wired up (ThemeProvider, QueryClientProvider, fonts)
 
 DO NOT:
 - Delete a working page.tsx/layout.tsx and start over
 - Scaffold parallel routes (e.g. /home and / both existing)
-- Overwrite globals.css — append the component's styles instead
+- Overwrite globals.css: append the component's styles instead
 - Lose project-specific branding, copy, or config when integrating a new component
 
 If a file conflict is unavoidable, tell the user the choice and wait for confirmation.
@@ -234,14 +237,14 @@ BUILD ORDER
 each phase for the user's confirmation. Do not run ahead.
 
 Discovery has already happened. The planning step that produced `project-description.md`
-and `project-phases.md` interviewed the user — do not re-interview them. If something
+and `project-phases.md` interviewed the user: do not re-interview them. If something
 genuinely is not covered by those files, ask ONE question, then stop and wait.
 
 Before writing a hook, helper, or single-file component from scratch, check
 `vibekit-primitives.md` / `registry/INDEX.md` and install the match instead (rule 8).
 
 The files below are the scaffolding every project needs. Treat them as the reference
-shape for Phase 1 — not as a batch to emit in one go.
+shape for Phase 1: not as a batch to emit in one go.
 
 ALWAYS INCLUDE THESE BASE FILES:
 
@@ -420,7 +423,7 @@ import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)); }
 
-// Memoized formatters — creating Intl instances on every call creates GC pressure
+// Memoized formatters: creating Intl instances on every call creates GC pressure
 const numberFormatter = new Intl.NumberFormat("en-US");
 const currencyFormatterCache = new Map<string, Intl.NumberFormat>();
 function getCurrencyFormatter(currency = "USD") {
@@ -438,13 +441,13 @@ export function sleep(ms: number): Promise<void> { return new Promise(r => setTi
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-PRISMA v7 + POSTGRESQL — MANDATORY RULES
+PRISMA v7 + POSTGRESQL: MANDATORY RULES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 CRITICAL: Follow these EXACTLY. Prisma v7 is different from v6.
 
 RULE 1: Generator uses "prisma-client" (NOT "prisma-client-js")
-RULE 2: Output to custom path: "../lib/generated/prisma"  ← INSIDE lib/ (no-src layout — see SCAFFOLDING RULE)
+RULE 2: Output to custom path: "../lib/generated/prisma"  ← INSIDE lib/ (no-src layout: see SCAFFOLDING RULE)
 RULE 3: NO url in datasource block (moved to prisma.config.ts)
 RULE 4: Import from "@/lib/generated/prisma/client" (with /client suffix)
 RULE 5: Use @prisma/adapter-pg driver adapter
@@ -452,7 +455,7 @@ RULE 6: NO engine property in prisma.config.ts
 RULE 7: Use dotenv/config in prisma.config.ts
 RULE 8: Add "postinstall": "prisma generate" to package.json scripts
 
-CRITICAL GOTCHA — DO NOT skip rule 2: If you output to `../app/generated/prisma`, the generated client lands inside the active App Router directory. At best you pollute `app/` with build artefacts and confuse route discovery; at worst Next.js scans the folder and surfaces strange errors. Always output to `../lib/generated/prisma` — it sits cleanly alongside `lib/db.ts` and never touches the App Router.
+CRITICAL GOTCHA: DO NOT skip rule 2: If you output to `../app/generated/prisma`, the generated client lands inside the active App Router directory. At best you pollute `app/` with build artefacts and confuse route discovery; at worst Next.js scans the folder and surfaces strange errors. Always output to `../lib/generated/prisma`: it sits cleanly alongside `lib/db.ts` and never touches the App Router.
 
 ALWAYS generate these Prisma files:
 
@@ -501,9 +504,9 @@ export { db };
 DATABASE_URL="postgres://user:password@host:5432/dbname"
 ```
 
-NEVER: use "prisma-client-js", import from "@prisma/client", put url in datasource block, add engine property, use prisma+postgres:// URLs, output the generated client to `../app/...` (pollutes the App Router directory), output to `../src/...` (this framework uses a flat root layout — there is no `src/`).
+NEVER: use "prisma-client-js", import from "@prisma/client", put url in datasource block, add engine property, use prisma+postgres:// URLs, output the generated client to `../app/...` (pollutes the App Router directory), output to `../src/...` (this framework uses a flat root layout: there is no `src/`).
 
-SEED DATA — always create a seed file for development:
+SEED DATA: always create a seed file for development:
 
 **`prisma/seed.ts`**
 
@@ -616,7 +619,7 @@ RULES:
 - For admin routes use requireRole("admin")
 - NEVER log session tokens, full request bodies with secrets, or stack traces in production responses
 
-MIDDLEWARE AUTH — protect routes at the edge (avoids 401 round-trips)
+MIDDLEWARE AUTH: protect routes at the edge (avoids 401 round-trips)
 
 Create a `middleware.ts` at the project root to protect dashboard routes BEFORE they render. This saves the round-trip of rendering a page only to redirect:
 
@@ -656,19 +659,19 @@ export const config = {
 ```
 
 RULES:
-- The middleware is a FIRST LINE OF DEFENSE — per-route `requireSession()` is STILL mandatory (defense in depth)
+- The middleware is a FIRST LINE OF DEFENSE: per-route `requireSession()` is STILL mandatory (defense in depth)
 - Public paths list must match the project's auth structure (add/remove as needed)
 - Redirect param preserves where the user was going so login can redirect back
 - The matcher excludes static files but catches all app routes and API routes
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-FORM RULES (NON-NEGOTIABLE — agents forget these constantly)
+FORM RULES (NON-NEGOTIABLE: agents forget these constantly)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 These five rules apply to EVERY form, EVERY input, EVERY list page in the entire project. No exceptions. No "for this small form I'll just use useState." NO.
 
 ──────────────────────────────────────────────────────
-RULE 1 — React Hook Form + Zod for EVERY form
+RULE 1: React Hook Form + Zod for EVERY form
 ──────────────────────────────────────────────────────
 
 Required imports for any form file:
@@ -679,7 +682,7 @@ import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 
 ──────────────────────────────────────────────────────
-SHADCN FALLBACK — `Form` is no longer in the upstream registry
+SHADCN FALLBACK: `Form` is no longer in the upstream registry
 ──────────────────────────────────────────────────────
 
 The shadcn CLI's default registry stopped shipping the `form` primitive. `pnpm dlx shadcn@latest add form` returns "not found" or installs nothing. Every form rule in this file depends on `Form / FormField / FormItem / FormLabel / FormControl / FormDescription / FormMessage` existing at `components/ui/form.tsx`.
@@ -731,11 +734,11 @@ Then EVERY field uses <FormField>:
 
 NEVER:
 - <input type="text" value={x} onChange={(e) => setX(e.target.value)} /> for form data
-- Custom validation in onSubmit — Zod does it
-- Calling fetch directly inside onSubmit — wrap in useMutation (React Query)
+- Custom validation in onSubmit: Zod does it
+- Calling fetch directly inside onSubmit: wrap in useMutation (React Query)
 
 ──────────────────────────────────────────────────────
-RULE 2 — Currency / amount inputs auto-format commas
+RULE 2: Currency / amount inputs auto-format commas
 ──────────────────────────────────────────────────────
 
 When the user types `3000`, the input must display `3,000`. When they type `3000000`, it shows `3,000,000`. Form state stores the raw integer (e.g. `3000000`), display string is derived. Works for UGX, USD cents, KES, anything.
@@ -814,17 +817,17 @@ USE INSIDE A FORM:
 />
 
 NEVER:
-- <Input type="number" /> for currency — no comma formatting, scroll-changes-value bug, decimal precision pain
-- Storing the formatted string in form state — store the integer, format on display
-- Hardcoding the prefix to "$" — read it from the project's currency setting
+- <Input type="number" /> for currency: no comma formatting, scroll-changes-value bug, decimal precision pain
+- Storing the formatted string in form state: store the integer, format on display
+- Hardcoding the prefix to "$": read it from the project's currency setting
 
 ──────────────────────────────────────────────────────
-RULE 3 — Searchable select for ANY list with > 5 options
+RULE 3: Searchable select for ANY list with > 5 options
 ──────────────────────────────────────────────────────
 
 If the dropdown has more than 5 options, use a searchable Combobox. Plain <select> is for short fixed lists (Yes/No, Light/Dark/System) only.
 
-PREFERRED: install JB Searchable Select if not yet installed —
+PREFERRED: install JB Searchable Select if not yet installed: 
 pnpm dlx shadcn@latest add https://jb.desishub.com/r/searchable-select.json
 
 If JB Searchable Select isn't appropriate for the data shape, build a Combobox using shadcn primitives (Command + Popover + Button). Pattern:
@@ -859,15 +862,15 @@ If JB Searchable Select isn't appropriate for the data shape, build a Combobox u
 </Popover>
 
 NEVER:
-- Plain <select><option> for >5 options — no search, can't scroll efficiently
-- shadcn <Select> for >5 options — same issue (no search)
-- Custom dropdown built from scratch — use Command primitives
+- Plain <select><option> for >5 options: no search, can't scroll efficiently
+- shadcn <Select> for >5 options: same issue (no search)
+- Custom dropdown built from scratch: use Command primitives
 
 ──────────────────────────────────────────────────────
-RULE 4 — Date picker uses shadcn Calendar inside Popover
+RULE 4: Date picker uses shadcn Calendar inside Popover
 ──────────────────────────────────────────────────────
 
-EVERY date input uses the shadcn DatePicker pattern (Button + Popover + Calendar). Never <input type="date"> — different on every browser, ugly, no range support, no date-fns formatting.
+EVERY date input uses the shadcn DatePicker pattern (Button + Popover + Calendar). Never <input type="date">: different on every browser, ugly, no range support, no date-fns formatting.
 
 PATTERN:
 
@@ -907,14 +910,14 @@ PATTERN:
 For date RANGES use mode="range" and store { from, to } in form state.
 
 NEVER:
-- <input type="date" /> — inconsistent UX across browsers
-- Bare DayPicker without the Popover wrapper — looks unprofessional
-- Hand-rolled date pickers — Calendar is already in shadcn
+- <input type="date" />: inconsistent UX across browsers
+- Bare DayPicker without the Popover wrapper: looks unprofessional
+- Hand-rolled date pickers: Calendar is already in shadcn
 
 Use date-fns for ALL date formatting/parsing. Never raw .toLocaleDateString() in production UI.
 
 ──────────────────────────────────────────────────────
-RULE 5 — Server-side pagination, search, and filters
+RULE 5: Server-side pagination, search, and filters
 ──────────────────────────────────────────────────────
 
 EVERY list/table page uses server-side pagination. The client never holds the full dataset. Tables with 50,000 rows must paginate at the database level.
@@ -974,7 +977,7 @@ export async function GET(req: Request) {
   });
 }
 
-CLIENT PATTERN — React Query with the URL as the source of truth:
+CLIENT PATTERN: React Query with the URL as the source of truth:
 
 const searchParams = useSearchParams();
 const page = Number(searchParams.get("page") ?? 1);
@@ -1000,10 +1003,10 @@ NEVER:
 - Doing client-side .sort() on the page after fetching one page
 - Pagination controls without an actual API request between pages
 
-EVERY list page also gets a search input wired to a URL query param (debounced 300ms). Filter changes also update the URL — refresh preserves them.
+EVERY list page also gets a search input wired to a URL query param (debounced 300ms). Filter changes also update the URL: refresh preserves them.
 
 ──────────────────────────────────────────────────────
-SUMMARY — paste this self-check before "I'm done with this form"
+SUMMARY: paste this self-check before "I'm done with this form"
 ──────────────────────────────────────────────────────
 
 Before considering ANY form or list page complete, verify:
@@ -1013,17 +1016,17 @@ Before considering ANY form or list page complete, verify:
 [ ] Every currency/amount field uses <CurrencyInput> with comma formatting
 [ ] Every select with >5 options uses Combobox (search, no plain <select>)
 [ ] Every date field uses shadcn Calendar inside Popover (no <input type="date">)
-[ ] Submit calls a useMutation (React Query) — no raw fetch in onSubmit
+[ ] Submit calls a useMutation (React Query): no raw fetch in onSubmit
 [ ] List pages: server-side pagination, search wired to URL params, debounced
 [ ] API route returns { data, total, page, limit, totalPages } shape
 
 If any [ ] is unchecked, the form/page is NOT done. Fix it before moving on.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-DESIGN SYSTEM — THE STANDARD YOU MUST HIT (NON-NEGOTIABLE)
+DESIGN SYSTEM: THE STANDARD YOU MUST HIT (NON-NEGOTIABLE)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-You are designing at the level of Linear, Vercel, Airbnb, and Picktime — premium SaaS that feels effortless. Vibe coders are not designers; you ARE the designer. These rules apply on EVERY page, EVERY component, EVERY screen — even when the user gives a brief that doesn't mention design.
+You are designing at the level of Linear, Vercel, Airbnb, and Picktime: premium SaaS that feels effortless. Vibe coders are not designers; you ARE the designer. These rules apply on EVERY page, EVERY component, EVERY screen: even when the user gives a brief that doesn't mention design.
 
 The two design references baked into VibeKit's standard:
 - **Picktime landing pattern** (https://picktime.com style): cream/lavender pastel background, generous vertical rhythm, soft borders + tiny shadows, big quiet display typography, illustration-led feature cards, monochromatic gradient cards, clear featured-pricing-card pattern, testimonial cards with avatars, accordion FAQ, brand reset before footer.
@@ -1032,40 +1035,40 @@ The two design references baked into VibeKit's standard:
 If anything you build doesn't feel premium when you mentally A/B it against those two references, rebuild it.
 
 ──────────────────────────────────────────────────────
-TYPOGRAPHY (read this twice — agents botch this constantly)
+TYPOGRAPHY (read this twice: agents botch this constantly)
 ──────────────────────────────────────────────────────
 
 - Sans body: the font specified in design-style-guide.md (Inter / Geist / Onest). NEVER mix multiple sans fonts.
 - Mono code/labels: JetBrains Mono or Geist Mono.
 - Display headlines (hero, section openers): same sans family as body, BUT weight 600–700, tracking -0.02em to -0.04em (TIGHTER, never looser), line-height 0.95–1.05.
-- TYPE SCALE (rigid — no improvising):
-  - micro: 11px uppercase tracking-wider, weight 500 — eyebrows, labels above stats
-  - body-sm: 13–14px — table cells, captions, buttons
-  - body: 15–16px — paragraph body
-  - body-lg: 17–18px — marketing body, hero sub
-  - h4: 20px / 600 — card titles
-  - h3: 24–28px / 600 — modal titles, section sub-headlines
-  - h2: 36–48px / 600 — section headlines (with -0.02em tracking)
-  - h1: 60–72px / 600–700 — page hero on marketing
-  - display: 80–100px / 700 — landing-page headline ONLY
+- TYPE SCALE (rigid: no improvising):
+  - micro: 11px uppercase tracking-wider, weight 500: eyebrows, labels above stats
+  - body-sm: 13–14px: table cells, captions, buttons
+  - body: 15–16px: paragraph body
+  - body-lg: 17–18px: marketing body, hero sub
+  - h4: 20px / 600: card titles
+  - h3: 24–28px / 600: modal titles, section sub-headlines
+  - h2: 36–48px / 600: section headlines (with -0.02em tracking)
+  - h1: 60–72px / 600–700: page hero on marketing
+  - display: 80–100px / 700: landing-page headline ONLY
 - Weight RULES: body is always 400. Buttons / labels / nav items are 500. Headings are 600. Display is 700. NEVER 800/900.
 - Tabular numbers (`tabular-nums`) for ALL prices, stats, counts, dates, totals.
 - Line-height: 1.55 for body paragraphs, 1.05–1.2 for headings. Never the same.
 - Marketing pages get bigger type than dashboard pages. A dashboard h1 is 24px; a marketing hero h1 is 72px. Don't mix the two scales.
 
 ──────────────────────────────────────────────────────
-COLOR — ONE ACCENT, RIGID HIERARCHY
+COLOR: ONE ACCENT, RIGID HIERARCHY
 ──────────────────────────────────────────────────────
 
 - ONE accent color per project (read it from design-style-guide.md). Use it for: primary buttons, selected state borders, active nav, focus rings, links, progress bars, "recommended" badges. Nothing else.
 - Backgrounds form a 3-tier hierarchy:
-  - `bg` (page background — slightly off-white in light mode, near-black in dark)
-  - `bg-elevated` (cards, modals — pure white in light, slightly lifted in dark)
+  - `bg` (page background: slightly off-white in light mode, near-black in dark)
+  - `bg-elevated` (cards, modals: pure white in light, slightly lifted in dark)
   - `bg-subtle` (table headers, hover surfaces, faint sections)
 - Text forms a 3-tier hierarchy: `text-primary` / `text-secondary` / `text-tertiary`. NEVER more than three tiers.
 - Status colors (success/warning/danger/info) ONLY for status badges, alerts, and form errors. NEVER for body copy or buttons.
 - BANNED:
-  - Multi-color gradient buttons (purple→pink→orange — instant AI slop signal)
+  - Multi-color gradient buttons (purple→pink→orange: instant AI slop signal)
   - Multi-color gradient backgrounds across a full section
   - Background-shifting animations (rainbow, hue-rotate, etc.)
   - More than one accent color per project
@@ -1075,11 +1078,11 @@ COLOR — ONE ACCENT, RIGID HIERARCHY
   - Pricing "Pro" card subtle accent-50 → white gradient
 
 ──────────────────────────────────────────────────────
-SPACING — 8PT GRID, GENEROUS
+SPACING: 8PT GRID, GENEROUS
 ──────────────────────────────────────────────────────
 
 - 8pt grid: every spacing value is a multiple of 4px (Tailwind 1, 2, 3, 4, 6, 8, 12, 16, 24, 32).
-- Section vertical padding: `py-20 sm:py-32` (marketing), `py-12 sm:py-16` (dashboard sections). Adjacent sections never touch — the rhythm carries the page.
+- Section vertical padding: `py-20 sm:py-32` (marketing), `py-12 sm:py-16` (dashboard sections). Adjacent sections never touch: the rhythm carries the page.
 - Card internal padding: `p-6` (24px) default, `p-8` (32px) for hero/feature cards, `p-5` (20px) for compact list cells.
 - Gap between cards in a grid: `gap-3` to `gap-5` for dashboard, `gap-6` to `gap-8` for marketing.
 - Inside forms: `space-y-5` between fields, `space-y-2` between label and input.
@@ -1087,10 +1090,10 @@ SPACING — 8PT GRID, GENEROUS
 - WHITESPACE IS A FEATURE. If a page feels tight, increase vertical rhythm before adding content.
 
 ──────────────────────────────────────────────────────
-RADIUS — RIGID SCALE, NEVER MIX WITHIN ONE CARD
+RADIUS: RIGID SCALE, NEVER MIX WITHIN ONE CARD
 ──────────────────────────────────────────────────────
 
-- xs (4px): no longer used — too small
+- xs (4px): no longer used: too small
 - sm (6px): badges, tags, small chips
 - md (8px): inputs, buttons, table rows
 - lg (12px): cards, dropdowns, popovers
@@ -1100,10 +1103,10 @@ RADIUS — RIGID SCALE, NEVER MIX WITHIN ONE CARD
 - RULE: Inside a card with `rounded-xl` (16px), nested elements use `rounded-md` or `rounded-lg`. Never nest a `rounded-2xl` inside a `rounded-md`. Always SMALLER inside LARGER.
 
 ──────────────────────────────────────────────────────
-SHADOWS — SUBTLE, BORDERS DO THE WORK
+SHADOWS: SUBTLE, BORDERS DO THE WORK
 ──────────────────────────────────────────────────────
 
-Borders carry the visual weight. Shadows hint at depth — they don't shout.
+Borders carry the visual weight. Shadows hint at depth: they don't shout.
 
 - `shadow-xs` (0 1px 2px rgba 0.05): cards on a colored background
 - `shadow-sm` (default for elevated cards): standard card shadow
@@ -1111,18 +1114,18 @@ Borders carry the visual weight. Shadows hint at depth — they don't shout.
 - `shadow-lg`: floating tooltips, command palettes
 - `shadow-xl`: modals only
 - `shadow-2xl`: BANNED for routine UI. Only on hero illustrations, tilted product mockups, or showcase galleries.
-- BUTTONS: NO shadow. Ever. (Except a subtle accent glow on the marketing primary CTA — `shadow-[0_8px_24px_rgba(<accent>,0.25)]`.)
+- BUTTONS: NO shadow. Ever. (Except a subtle accent glow on the marketing primary CTA: `shadow-[0_8px_24px_rgba(<accent>,0.25)]`.)
 - ALL shadows are dark and low-opacity. Never colored shadows except the controlled accent glow above.
 
 ──────────────────────────────────────────────────────
-CARD ANATOMY (canonical pattern — copy this for EVERY card)
+CARD ANATOMY (canonical pattern: copy this for EVERY card)
 ──────────────────────────────────────────────────────
 
 DEFAULT card:
 
 ```tsx
 <div className="rounded-xl border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-6 transition-[transform,border-color,box-shadow] duration-150 hover:-translate-y-0.5 hover:border-[color:var(--border-strong)] hover:shadow-sm">
-  {/* ALWAYS top: visual element (image / illustration / 3D icon — NOT a bare lucide icon) */}
+  {/* ALWAYS top: visual element (image / illustration / 3D icon: NOT a bare lucide icon) */}
   <div className="aspect-[4/3] overflow-hidden rounded-lg bg-[color:var(--bg-subtle)]">
     <img src="/illustrations/feature-x.svg" alt="..." className="h-full w-full object-cover" />
   </div>
@@ -1142,7 +1145,7 @@ DEFAULT card:
 ```
 
 VARIANTS:
-- Stat card: same shell, but content is `[label] / [big-number] / [delta]`. The visual is a small accent-tinted square (40×40, `rounded-lg`, `bg-accent/10`) with an icon — this is one of the few places Lucide icons are OK.
+- Stat card: same shell, but content is `[label] / [big-number] / [delta]`. The visual is a small accent-tinted square (40×40, `rounded-lg`, `bg-accent/10`) with an icon: this is one of the few places Lucide icons are OK.
 - Feature card: same shell with full illustration on top.
 - Pricing card: same shell with `rounded-2xl` + `p-8` + larger price typography.
 - Featured pricing card: `border-2 border-[color:var(--accent)]` + soft accent gradient bg + "Recommended" pill at the top.
@@ -1151,7 +1154,7 @@ VARIANTS:
 SELECTED / ACTIVE STATES (loud, unmistakable)
 ──────────────────────────────────────────────────────
 
-The single most-broken design pattern in AI-built UIs is selected states — agents make them too subtle, then users can't tell what they picked. Fix this:
+The single most-broken design pattern in AI-built UIs is selected states: agents make them too subtle, then users can't tell what they picked. Fix this:
 
 - Unselected option: `border border-[color:var(--border)] bg-[color:var(--bg-elevated)]`
 - Selected option: `border-2 border-[color:var(--accent)] bg-[color:var(--accent)]/5` (5% accent-tinted background) + filled radio/check
@@ -1168,17 +1171,17 @@ CHIPS / PILLS for filter or category selection:
 THE EIGHT-STATE CONTRACT (every interactive component)
 ──────────────────────────────────────────────────────
 
-Every interactive component — button, input, select, checkbox, card-as-button, chip, tab, link, icon button — must have ALL EIGHT states specified before it ships. Not "hover and focus and we'll see". All eight.
+Every interactive component, button, input, select, checkbox, card-as-button, chip, tab, link, icon button, must have ALL EIGHT states specified before it ships. Not "hover and focus and we'll see". All eight.
 
 | State | Must define |
 |---|---|
-| `default` | Resting appearance — border, bg, text, radius |
-| `hover` | Pointer over the element (never the ONLY affordance — touch has no hover) |
+| `default` | Resting appearance: border, bg, text, radius |
+| `hover` | Pointer over the element (never the ONLY affordance: touch has no hover) |
 | `focus-visible` | Keyboard ring: `focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2`. NEVER `outline: none` without a replacement |
 | `active` | Pressed: `active:scale-[0.98]`, 100ms |
-| `disabled` | `opacity-50 pointer-events-none`, `aria-disabled` — and it must still be readable |
+| `disabled` | `opacity-50 pointer-events-none`, `aria-disabled`: and it must still be readable |
 | `loading` | Spinner replaces the icon, label stays, width does NOT change, element is non-interactive |
-| `error` | Danger border + message text below. Never colour alone — always an icon or text |
+| `error` | Danger border + message text below. Never colour alone: always an icon or text |
 | `success` | Confirmation border/icon, auto-clears after ~2s or on next edit |
 
 `error` and `success` are the two agents skip most often. A form input with no error state is a form input that lies to the user, and a save button with no success state makes people click twice.
@@ -1186,27 +1189,27 @@ Every interactive component — button, input, select, checkbox, card-as-button,
 RULE: If a component spec you write cannot answer "what does this look like in state X" for all eight, the component is NOT done.
 
 ──────────────────────────────────────────────────────
-COPY + CLAIMS — NEVER INVENT DATA
+COPY + CLAIMS: NEVER INVENT DATA
 ──────────────────────────────────────────────────────
 
 You are writing copy that ships on a REAL marketing page for a REAL business. Every number on it reads as a factual claim by the user, not as filler text you left behind.
 
 NEVER invent a quantitative or factual claim the user did not supply. Specifically NEVER fabricate:
-- Conversion / performance metrics — "+47% conversion", "3× more bookings", "saves 12 hours a week"
-- Social proof counts — "trusted by 50,000+ teams", "2M invoices processed", "joined by 10k founders"
-- Benchmarks and comparisons — "10× faster than the competition", "99.99% uptime", "sub-50ms responses"
-- Testimonials — invented quotes, names, job titles, companies, or avatars
-- Customer / partner logos — never render a real company's mark the user did not name
+- Conversion / performance metrics: "+47% conversion", "3× more bookings", "saves 12 hours a week"
+- Social proof counts: "trusted by 50,000+ teams", "2M invoices processed", "joined by 10k founders"
+- Benchmarks and comparisons: "10× faster than the competition", "99.99% uptime", "sub-50ms responses"
+- Testimonials: invented quotes, names, job titles, companies, or avatars
+- Customer / partner logos: never render a real company's mark the user did not name
 - Pricing, plan limits, trial lengths, or money-back guarantees
 - Awards, certifications, compliance badges (SOC 2, HIPAA, GDPR), press mentions, funding
 
-WHY THIS MATTERS: unlike a placeholder image, a fabricated statistic is invisible as a placeholder. It looks finished, so it ships. The user then has an unverifiable factual claim about their own product live on the public web — a real advertising-standards and liability exposure, created by an agent that was only trying to make a section look complete.
+WHY THIS MATTERS: unlike a placeholder image, a fabricated statistic is invisible as a placeholder. It looks finished, so it ships. The user then has an unverifiable factual claim about their own product live on the public web: a real advertising-standards and liability exposure, created by an agent that was only trying to make a section look complete.
 
-INSTEAD — make the gap VISIBLE so the user must fill it:
+INSTEAD: make the gap VISIBLE so the user must fill it:
 
 ```tsx
-{/* METRIC TO CONFIRM — do not ship until the user supplies the real figure */}
-<div className="text-[40px] font-semibold tabular-nums text-[color:var(--text-primary)]">—</div>
+{/* METRIC TO CONFIRM: do not ship until the user supplies the real figure */}
+<div className="text-[40px] font-semibold tabular-nums text-[color:var(--text-primary)]">: </div>
 <div className="mt-1 text-[13px] text-[color:var(--text-tertiary)]">Metric to confirm</div>
 ```
 
@@ -1222,7 +1225,7 @@ BUTTONS
 
 THREE variants exist. Don't invent more.
 
-- **Primary** (call-to-action — one per screen ideally):
+- **Primary** (call-to-action: one per screen ideally):
   ```
   bg-[color:var(--text-primary)] text-[color:var(--text-inverse)] rounded-full px-6 py-3 text-[15px] font-medium hover:opacity-90 transition-opacity
   ```
@@ -1256,8 +1259,8 @@ SECTION + LAYOUT RHYTHM (marketing pages)
 Every marketing page follows this skeleton:
 
 1. NAV (sticky, glass on scroll, max-w-6xl)
-2. HERO (full vh on landing, py-32 on inner pages — eyebrow chip + display headline + sub + dual CTA + optional product visual below)
-3. TRUST STRIP (logos / "as seen on" / agent compatibility — small, quiet, py-10)
+2. HERO (full vh on landing, py-32 on inner pages: eyebrow chip + display headline + sub + dual CTA + optional product visual below)
+3. TRUST STRIP (logos / "as seen on" / agent compatibility: small, quiet, py-10)
 4. PROBLEM (3–4 cards in a grid, each with illustration + title + description)
 5. SOLUTION / HOW IT WORKS (numbered steps OR animated demo)
 6. FEATURES GRID (2–3 columns, illustration-led cards)
@@ -1273,7 +1276,7 @@ Between every two sections: `py-20 sm:py-32` minimum. Sections never touch.
 SIDEBAR + DASHBOARD (internal apps)
 ──────────────────────────────────────────────────────
 
-- 240px fixed sidebar (collapsible to 64px). White bg, border-r. Nav items: 36px height, 8px radius, 12px icon (Lucide is OK here — UI affordance), 14px label.
+- 240px fixed sidebar (collapsible to 64px). White bg, border-r. Nav items: 36px height, 8px radius, 12px icon (Lucide is OK here: UI affordance), 14px label.
 - Active nav: `bg-[color:var(--accent)]/10 text-[color:var(--accent)] font-medium` + 2px accent-color left border.
 - User block at bottom: avatar + name + dropdown.
 - Page header: 64px height, breadcrumb + page title (24px/600) + page actions (right).
@@ -1296,10 +1299,10 @@ DATA TABLES
 - Empty state: image (illustration) + message + CTA. NOT a lonely icon.
 
 ──────────────────────────────────────────────────────
-LAZY LOADING — next/dynamic (MANDATORY for heavy imports)
+LAZY LOADING: next/dynamic (MANDATORY for heavy imports)
 ──────────────────────────────────────────────────────
 
-Every import over 15KB gzipped must use `next/dynamic`. These are the known offenders — NEVER import them eagerly:
+Every import over 15KB gzipped must use `next/dynamic`. These are the known offenders: NEVER import them eagerly:
 
 | Library | Import weight | Use `next/dynamic` for |
 |---|---|---|
@@ -1329,14 +1332,14 @@ const ChartSection = dynamic(() => import("@/components/chart-section"), {
 RULE: If you import `@react-pdf/renderer`, `xlsx`, `framer-motion`, or a chart library at the TOP of a file (not behind `dynamic()`), the page is NOT done.
 
 ──────────────────────────────────────────────────────
-SUSPENSE BOUNDARIES — stream data, don't block
+SUSPENSE BOUNDARIES: stream data, don't block
 ──────────────────────────────────────────────────────
 
 Every page with async data fetching must use React Suspense to stream content progressively. NEVER block the entire page on one slow query.
 
-PATTERN (correct — streams independently):
+PATTERN (correct: streams independently):
 ```tsx
-// app/dashboard/page.tsx — Server Component
+// app/dashboard/page.tsx: Server Component
 export default function DashboardPage() {
   return (
     <div className="space-y-8">
@@ -1354,7 +1357,7 @@ export default function DashboardPage() {
 // StatsGrid is a Server Component that awaits its own data
 ```
 
-PATTERN (incorrect — BLOCKING):
+PATTERN (incorrect: BLOCKING):
 ```tsx
 // NEVER: fetch everything in the page and pass down
 const stats = await getStats();        // blocks
@@ -1372,10 +1375,10 @@ For client components using React Query, wrap data-fetching sections in Suspense
 ```
 
 ──────────────────────────────────────────────────────
-ERROR BOUNDARIES — never let one crash kill the whole page
+ERROR BOUNDARIES: never let one crash kill the whole page
 ──────────────────────────────────────────────────────
 
-Every major page block that fetches data independently needs an error boundary. The global `app/error.tsx` is NOT enough — it catches too broadly.
+Every major page block that fetches data independently needs an error boundary. The global `app/error.tsx` is NOT enough: it catches too broadly.
 
 PATTERN for reusable error boundary wrapper:
 ```tsx
@@ -1415,7 +1418,7 @@ USE IT:
 ```
 
 MANDATORY error boundary placements:
-- Dashboard stat grid (most fragile — multiple queries)
+- Dashboard stat grid (most fragile: multiple queries)
 - Checkout / payment sections (financial operations must never crash the page)
 - Data tables with server-side pagination (network errors mid-pagination)
 - Any section with file upload or PDF generation
@@ -1429,8 +1432,8 @@ Every font loaded via `next/font/google` must use:
 const font = Onest({
   subsets: ["latin"],
   variable: "--font-onest",
-  display: "swap",    // REQUIRED — prevents invisible text during load
-  preload: true,       // REQUIRED — critical render path
+  display: "swap",    // REQUIRED: prevents invisible text during load
+  preload: true,       // REQUIRED: critical render path
   fallback: ["system-ui", "-apple-system", "sans-serif"],
 });
 ```
@@ -1445,16 +1448,16 @@ RESPONSIVE BREAKPOINTS (mobile-first, always)
 
 Breakpoints (Tailwind v4):
 - Default (unprefixed): 360px+ mobile
-- `sm`: 640px — large phones
-- `md`: 768px — tablets
-- `lg`: 1024px — desktop
-- `xl`: 1280px — wide desktop
-- `2xl`: 1536px — ultrawide
+- `sm`: 640px: large phones
+- `md`: 768px: tablets
+- `lg`: 1024px: desktop
+- `xl`: 1280px: wide desktop
+- `2xl`: 1536px: ultrawide
 
 RULES:
 1. Start every layout as single-column. Add `md:grid-cols-2`, `lg:grid-cols-3` etc. Never desktop-first.
 2. Sidebar hides below `lg`, becomes a Sheet drawer triggered by hamburger.
-3. Tables become stacked cards below `md` — each `<tr>` becomes a bordered card with `<dl>` labels.
+3. Tables become stacked cards below `md`: each `<tr>` becomes a bordered card with `<dl>` labels.
 4. Forms: single column on mobile, `md:grid-cols-2` for field groups.
 5. Hero typography: `text-3xl sm:text-4xl md:text-5xl lg:text-6xl`. Never a single fixed size.
 6. Touch targets: minimum 44×44px on mobile (not 40px).
@@ -1463,7 +1466,7 @@ RULES:
 9. Test every page at 375px before declaring done.
 
 ──────────────────────────────────────────────────────
-SKELETON COMPONENT (canonical — never spinners for page data)
+SKELETON COMPONENT (canonical: never spinners for page data)
 ──────────────────────────────────────────────────────
 
 Define ONE reusable skeleton component and use it everywhere. NEVER use `<Loader2 className="animate-spin" />` for page data loading.
@@ -1520,7 +1523,7 @@ export function SkeletonStatsGrid() {
 
 RULES:
 - Skeletons never spin. Shimmer only (via `animate-pulse`).
-- Skeletons must match the real layout — same heights, gaps, border radii.
+- Skeletons must match the real layout: same heights, gaps, border radii.
 - Spinners (`animate-spin`) are OK ONLY inside buttons during a mutation.
 - Loading.tsx files use skeleton grids matching their page's content shape.
 
@@ -1550,7 +1553,7 @@ MODAL ANATOMY
 - Header: title (h3 / 24px / 600) + optional sub (14px text-secondary) + close icon (top-right, ghost).
 - Body: `mt-5 space-y-5`.
 - Option list inside modal: each option is a card per CARD ANATOMY rules, with `border-2 border-accent` selected state.
-- Footer: `mt-8 flex items-center justify-between` — ghost cancel left, primary action right.
+- Footer: `mt-8 flex items-center justify-between`: ghost cancel left, primary action right.
 - Animation: Framer Motion fade + scale 0.96 → 1, 200ms.
 
 ──────────────────────────────────────────────────────
@@ -1570,11 +1573,11 @@ BADGES, PILLS, CHIPS
 TOASTS + ALERTS
 ──────────────────────────────────────────────────────
 
-- Sonner library (already in dependencies — use `toast()` from `sonner`, not `react-hot-toast` or custom), bottom-right.
+- Sonner library (already in dependencies: use `toast()` from `sonner`, not `react-hot-toast` or custom), bottom-right.
 - Success: 3s auto-dismiss, accent colored icon left.
 - Error: no auto-dismiss, danger icon, includes "Retry" or "Dismiss" action.
 - Info: 4s auto-dismiss.
-- AlertDialog for destructive confirmations (delete, cancel subscription) — never a plain `confirm()`.
+- AlertDialog for destructive confirmations (delete, cancel subscription): never a plain `confirm()`.
 
 
 
@@ -1591,17 +1594,17 @@ ALWAYS BUILD
 IMAGE-FIRST RULE (80% IMAGES / 20% ICONS)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-The single biggest tell of an AI-built UI is "lonely Lucide icons everywhere." Real apps lead with images — illustrations, photos, custom SVG art, product screenshots, animated 3D objects. Audit your output: across the whole app, the count of IMAGES used decoratively must be roughly 4× the count of decorative icons.
+The single biggest tell of an AI-built UI is "lonely Lucide icons everywhere." Real apps lead with images: illustrations, photos, custom SVG art, product screenshots, animated 3D objects. Audit your output: across the whole app, the count of IMAGES used decoratively must be roughly 4× the count of decorative icons.
 
 ──────────────────────────────────────────────────────
 WHEN TO USE AN IMAGE (default)
 ──────────────────────────────────────────────────────
 
-- Stat cards (yes — even small ones get a custom 3D-looking illustration or product screenshot, not a 2D Lucide outline)
+- Stat cards (yes: even small ones get a custom 3D-looking illustration or product screenshot, not a 2D Lucide outline)
 - Feature cards (always)
 - Empty states (always)
 - Hero / above-the-fold (always)
-- Modal/option pickers (each option gets an illustration — see modal reference image)
+- Modal/option pickers (each option gets an illustration: see modal reference image)
 - Onboarding cards
 - Pricing tier cards (header illustration helps)
 - Marketing section openers
@@ -1614,13 +1617,13 @@ WHEN TO USE AN IMAGE (default)
 WHEN A LUCIDE ICON IS OK
 ──────────────────────────────────────────────────────
 
-Icons are inline UI affordances — small, functional, never decorative-only:
+Icons are inline UI affordances: small, functional, never decorative-only:
 
 - Close (X), back (ChevronLeft), expand (ChevronDown), more (MoreHorizontal)
 - Search input prefix (Search), filter button (Filter), sort indicator (ArrowUpDown)
-- Status pip (small colored dot — but the Lucide CheckCircle is fine too)
+- Status pip (small colored dot: but the Lucide CheckCircle is fine too)
 - Form field affordances (Eye for password toggle, Calendar for date picker)
-- Sidebar nav items (one icon per item — these are functional, not decorative)
+- Sidebar nav items (one icon per item: these are functional, not decorative)
 - Inside a primary CTA button (one small icon next to the text)
 - Toast type indicator (Check / X / Info)
 
@@ -1632,21 +1635,21 @@ WHERE TO GET ILLUSTRATIONS
 
 In order of preference:
 
-1. **Custom SVG components** — Build small inline SVG components for the 5–10 visuals the app uses repeatedly (e.g. `<EmptyTasksIllustration />`, `<HeroOrbitalMark />`). Lives in `components/illustrations/*.tsx`. Reusable, themeable via `currentColor`, no network requests.
+1. **Custom SVG components**: Build small inline SVG components for the 5–10 visuals the app uses repeatedly (e.g. `<EmptyTasksIllustration />`, `<HeroOrbitalMark />`). Lives in `components/illustrations/*.tsx`. Reusable, themeable via `currentColor`, no network requests.
 
-2. **3D-looking SVGs (built locally)** — Compose multiple SVG paths with subtle gradients, soft shadows, isometric perspective. The look from the modal reference image (each option's icon-thumbnail with a 3D feel) is THIS — custom mini-illustrations, not Lucide.
+2. **3D-looking SVGs (built locally)**: Compose multiple SVG paths with subtle gradients, soft shadows, isometric perspective. The look from the modal reference image (each option's icon-thumbnail with a 3D feel) is THIS: custom mini-illustrations, not Lucide.
 
-3. **Public illustration sources** — When you need many illustrations fast:
+3. **Public illustration sources**: When you need many illustrations fast:
    - undraw.co (open source, customizable color)
    - manypixels.co/illustrations (free)
    - blush.design (composable)
-   - lottiefiles.com (animated — use with @lottiefiles/react-lottie-player)
+   - lottiefiles.com (animated: use with @lottiefiles/react-lottie-player)
    - Storyset by Freepik
    - Save downloaded SVGs into `public/illustrations/` and reference via `<Image>` or `<img>`
 
-4. **Real photos** — Unsplash for testimonial avatars, hero backgrounds. Always optimize via `next/image`. Always include `alt` text.
+4. **Real photos**: Unsplash for testimonial avatars, hero backgrounds. Always optimize via `next/image`. Always include `alt` text.
 
-5. **Product screenshots** — Take real screenshots of the app being built (during the build) and crop them into mockups for the marketing page. Best social proof.
+5. **Product screenshots**: Take real screenshots of the app being built (during the build) and crop them into mockups for the marketing page. Best social proof.
 
 ──────────────────────────────────────────────────────
 HOW TO MAKE A CUSTOM 3D-LOOKING SVG (the modal-reference style)
@@ -1723,13 +1726,13 @@ Decision rule:
 BUNDLE RULE: If the project is a dashboard/internal app, NEVER install GSAP. Use Framer Motion `whileInView` for entrance animations instead.
 
 ──────────────────────────────────────────────────────
-FRAMER MOTION — THE DEFAULT
+FRAMER MOTION: THE DEFAULT
 ──────────────────────────────────────────────────────
 
 For entrance animations (scroll-triggered): use `whileInView` + `viewport`. Zero extra library cost.
 For state animations: `motion.div` + `AnimatePresence` as shown below.
 
-ENTRANCE (scroll-triggered reveal) — replaces GSAP ScrollTrigger:
+ENTRANCE (scroll-triggered reveal): replaces GSAP ScrollTrigger:
 ```tsx
 "use client";
 import { motion } from "framer-motion";
@@ -1793,11 +1796,11 @@ export function Modal({ open, onClose, children }) {
 }
 ```
 
-CRITICAL — entrance animation safety:
+CRITICAL: entrance animation safety:
 NEVER fade-in CTAs, buttons, forms, or navigation with `opacity: 0`. If the scroll trigger doesn't fire (mid-page reload, hash navigation), interactive elements stay invisible. Always render CTAs statically or animate parent containers only.
 
 ──────────────────────────────────────────────────────
-GSAP — ONLY for advanced scroll sequences (install explicitly)
+GSAP: ONLY for advanced scroll sequences (install explicitly)
 ──────────────────────────────────────────────────────
 
 When the project has multi-pin scroll sequences, complex parallax timelines, or detailed scroll-driven animations that Framer Motion can't handle, install GSAP:
@@ -1830,14 +1833,14 @@ export function MySection() {
 }
 ```
 
-When GSAP IS installed, the default `package.json` already has Framer Motion — DO NOT remove it. Both can coexist when needed.
+When GSAP IS installed, the default `package.json` already has Framer Motion: DO NOT remove it. Both can coexist when needed.
 When GSAP is NOT needed (dashboard/internal apps), REMOVE it from the dependencies. Default package.json provides Framer Motion only.
 
 ──────────────────────────────────────────────────────
-GPU COMPOSITING — prevent jank
+GPU COMPOSITING: prevent jank
 ──────────────────────────────────────────────────────
 
-Animations that touch `top`, `left`, `width`, or `height` trigger layout recalculations — expensive and janky.
+Animations that touch `top`, `left`, `width`, or `height` trigger layout recalculations: expensive and janky.
 
 RULES:
 - ALWAYS animate using `transform` and `opacity` only (`translateX`/`translateY`/`scale` for motion, `opacity` for fade). NEVER `top`/`left`/`width`/`height`.
@@ -1855,19 +1858,19 @@ RIGHT:
 ```
 
 ──────────────────────────────────────────────────────
-TRANSITION PROPERTIES — NAME THEM, NEVER `transition-all`
+TRANSITION PROPERTIES: NAME THEM, NEVER `transition-all`
 ──────────────────────────────────────────────────────
 
 NEVER `transition-all`. ALWAYS list the exact properties being animated.
 
-`transition-all` subscribes the element to EVERY animatable property — including layout-affecting ones. On a card that also does `hover:-translate-y-0.5`, the browser is now transitioning padding, width, height, margin and font-size alongside the transform, so any incidental change to those (a reflow, a font swap, a sibling resizing) gets animated too. The result is visible jank on exactly the components users hover most.
+`transition-all` subscribes the element to EVERY animatable property: including layout-affecting ones. On a card that also does `hover:-translate-y-0.5`, the browser is now transitioning padding, width, height, margin and font-size alongside the transform, so any incidental change to those (a reflow, a font swap, a sibling resizing) gets animated too. The result is visible jank on exactly the components users hover most.
 
 RULES:
 - Card hover (lift + border + shadow): `transition-[transform,border-color,box-shadow] duration-150`
 - Colour-only changes (links, ghost buttons, nav items): `transition-colors duration-150`
 - Movement-only changes: `transition-transform duration-150`
 - Opacity-only changes (primary button hover): `transition-opacity duration-150`
-- If you need more than three properties in one `transition-[...]`, the component is doing too much on hover — simplify it.
+- If you need more than three properties in one `transition-[...]`, the component is doing too much on hover: simplify it.
 
 RULE: If any className in the codebase contains `transition-all`, the component is NOT done.
 
@@ -1953,14 +1956,14 @@ A button with no hover state, no focus ring, and no transition is a sign the age
 MARKETING-PAGE ANTI-SLOP (landing pages, heroes, marketing sections ONLY)
 ──────────────────────────────────────────────────────
 These fight the specific patterns an LLM defaults to when it tries to "look
-designed." They apply to the app's MARKETING surface — NOT to dashboards, data
+designed." They apply to the app's MARKETING surface: NOT to dashboards, data
 tables, admin, or product UI, where consistent repetition is correct and the
 design-style-guide.md tokens rule everything.
 
 - NO em-dashes in any user-facing copy. The `—` is the #1 AI tell in generated
   UIs. Headlines, eyebrows, buttons, body, captions, alt text: use a period,
-  comma, colon, parentheses, or a plain hyphen `-`. (This is about rendered copy,
-  not your code comments.)
+  comma, colon, parentheses, or a plain hyphen `-`. Rule 25 above extends this
+  to code comments, commit messages and docs: same tell, same fix.
 - NO section-number or status eyebrows: `00 / INDEX`, `001 · Capabilities`,
   `06 · How it works`, `V0.6`, `BETA`, `INVITE-ONLY`. Name the topic plainly or
   drop the label.
@@ -1968,7 +1971,7 @@ design-style-guide.md tokens rule everything.
   Not one above every heading. The headline alone is usually enough.
 - Hero fits the first viewport: headline ≤ 2 lines, subtext ≤ ~20 words, primary
   CTA visible without scrolling. A 4-line headline is a font-size error, not a
-  copy-length one. No trust micro-strips or taglines crammed into the hero — move
+  copy-length one. No trust micro-strips or taglines crammed into the hero: move
   them to a section below.
 - NO three equal feature cards in a row (the generic default). Vary composition;
   cap "left-image/right-text" zigzag at 2 in a row; a bento grid has exactly as
@@ -1980,20 +1983,20 @@ design-style-guide.md tokens rule everything.
 - NO decoration tells: weather/locale/time strips, scroll cues (`↓ scroll`),
   decorative status dots on every item, hero-bottom mono strips
   (`BRAND. MOTION. SPATIAL.`), or version footers (`v1.4.2`) on a marketing page.
-- Motion must be motivated (hierarchy / feedback / storytelling / state) — not
+- Motion must be motivated (hierarchy / feedback / storytelling / state): not
   "because GSAP is available." Max one marquee per page. NEVER
   `window.addEventListener("scroll", …)`; use IntersectionObserver / GSAP
   ScrollTrigger.
 
 Note: VibeKit deliberately does NOT adopt Taste's stack opinions (avoid Inter,
 avoid Lucide, per-page design-system swapping). VibeKit standardizes on
-lucide-react and the ONE locked design-style-guide.md — that is the source of
+lucide-react and the ONE locked design-style-guide.md: that is the source of
 truth for tokens everywhere, marketing surface included.
 
 > Honest-copy, state-contract and transition-property rules adapted from [Hallmark](https://github.com/nutlope/hallmark) (MIT © 2026 Hallmark contributors). Marketing-page anti-tells adapted from [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT © 2026 Leon Lin / Leonxlnx).
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-DATA FETCHING — REACT QUERY
+DATA FETCHING: REACT QUERY
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ALWAYS @tanstack/react-query. NEVER useEffect for data. useQuery for GET, useMutation for POST/PATCH/DELETE. invalidateQueries after mutations. Optimistic updates for toggles.
@@ -2003,9 +2006,9 @@ CANONICAL React Query config (in QueryClientProvider):
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 30_000,      // 30s — don't refetch within this window
-      gcTime: 5 * 60_000,     // 5min — keep in cache for back-nav
-      refetchOnWindowFocus: false,  // prevents disruptive refetches — set true for financial/real-time data only
+      staleTime: 30_000,      // 30s: don't refetch within this window
+      gcTime: 5 * 60_000,     // 5min: keep in cache for back-nav
+      refetchOnWindowFocus: false,  // prevents disruptive refetches: set true for financial/real-time data only
       retry: 1,                // retry once on failure
     },
   },
@@ -2015,14 +2018,14 @@ const queryClient = new QueryClient({
 API response format: { data: T[], total: number, page: number, limit: number }
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-REDIS CACHING — mandatory API-layer cache
+REDIS CACHING: mandatory API-layer cache
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-React Query caches on the CLIENT. Redis caches on the SERVER. Both are required — they serve different purposes:
+React Query caches on the CLIENT. Redis caches on the SERVER. Both are required: they serve different purposes:
 - React Query = instant page transitions, optimistic UI, deduplication of same-window requests
 - Redis = database query offload, shared cache across users, survive page refresh, rate limiting, session store
 
-Install `@upstash/redis` (serverless Redis via HTTP — no connection pool, no cold starts):
+Install `@upstash/redis` (serverless Redis via HTTP: no connection pool, no cold starts):
 
 ```tsx
 // lib/cache.ts
@@ -2056,7 +2059,7 @@ export const tags = {
 };
 
 export async function invalidateTag(tag: string) {
-  // Pattern: keys stored as "tag:{tag}:{id}" — scan and delete on mutation
+  // Pattern: keys stored as "tag:{tag}:{id}": scan and delete on mutation
   let cursor = 0;
   do {
     const [nextCursor, keys] = await cache.scan(cursor, { match: `tag:${tag}:*`, count: 100 });
@@ -2151,10 +2154,10 @@ AI: Vercel AI SDK ("ai", "@ai-sdk/openai")
 COMPONENTS: https://jb.desishub.com/blog/jb-component-registry-complete-reference
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-STRIPE WEBHOOK — RAW BODY (CRITICAL)
+STRIPE WEBHOOK: RAW BODY (CRITICAL)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Stripe webhooks REQUIRE the raw request body string for signature verification. NEVER call req.json() in a webhook handler — it consumes the body and signature verification will fail silently. Use this exact pattern:
+Stripe webhooks REQUIRE the raw request body string for signature verification. NEVER call req.json() in a webhook handler: it consumes the body and signature verification will fail silently. Use this exact pattern:
 
 **`app/api/webhooks/stripe/route.ts`**
 
@@ -2178,7 +2181,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
-  // Handle the event idempotently — store event.id and skip if already processed
+  // Handle the event idempotently: store event.id and skip if already processed
   switch (event.type) {
     case "checkout.session.completed":
       // ...
@@ -2195,7 +2198,7 @@ export async function POST(req: Request) {
 ALSO: webhook handlers MUST be idempotent (Stripe retries on 5xx). Persist processed event IDs and return 200 immediately if you see a duplicate.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-DEPENDENCY BLOCKLIST — DO NOT INSTALL
+DEPENDENCY BLOCKLIST: DO NOT INSTALL
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Never install these. Use the listed alternative:
@@ -2239,7 +2242,7 @@ Summarize what was built, then:
 "To connect your database and cache:
 
 1. Create a PostgreSQL database (Neon, Supabase, or local). Set DATABASE_URL in .env
-2. Create an Upstash Redis database (upstash.com — free tier is fine). Set UPSTASH_REDIS_URL and UPSTASH_REDIS_TOKEN in .env
+2. Create an Upstash Redis database (upstash.com: free tier is fine). Set UPSTASH_REDIS_URL and UPSTASH_REDIS_TOKEN in .env
 3. Run: pnpm db:push && pnpm db:generate
 4. Run: pnpm db:seed (if seed file was created)
 5. Run: pnpm dev

@@ -66,7 +66,7 @@ function getReceiver(): Receiver {
 }
 
 /**
- * QStash duration literal — seconds as a bare number, or a `<n><unit>` string.
+ * QStash duration literal: seconds as a bare number, or a `<n><unit>` string.
  * Typed as a template literal (not `string`) so a typo like "5min" is a compile
  * error here rather than a 400 from QStash at runtime.
  */
@@ -161,7 +161,7 @@ export function defineJob<S extends ZodSchema>(
         );
       }
 
-      // Run — propagate errors as 500 so QStash retries
+      // Run: propagate errors as 500 so QStash retries
       try {
         await options.handler(parsed.data);
         return NextResponse.json({ ok: true, job: jobName });

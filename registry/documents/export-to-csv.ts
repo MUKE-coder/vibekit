@@ -1,5 +1,5 @@
 /**
- * Lightweight CSV export. No xlsx dependency, no server round-trip — runs
+ * Lightweight CSV export. No xlsx dependency, no server round-trip: runs
  * client-side and triggers a download.
  *
  *   exportToCSV(invoices, {

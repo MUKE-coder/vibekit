@@ -9,7 +9,7 @@
  *   2. INDEX.md section counts drifting from reality
  *   3. a source file present on disk but declared by no item (never installed)
  *   4. a declared file that doesn't exist (install fails)
- *   5. two items sharing a name — shadcn is flat-namespaced, so one silently
+ *   5. two items sharing a name: shadcn is flat-namespaced, so one silently
  *      overwrites the other
  *   6. an import that no item declares, which is a broken install for every user
  */
@@ -52,7 +52,7 @@ for (const cat of categories) {
     // 5. Global name uniqueness.
     if (itemsByName.has(item.name)) {
       fail(
-        `Duplicate item name "${item.name}" in registry/${cat} and registry/${itemsByName.get(item.name).cat} — ` +
+        `Duplicate item name "${item.name}" in registry/${cat} and registry/${itemsByName.get(item.name).cat}: ` +
           `shadcn installs are flat-namespaced, so one would overwrite the other`,
       );
     }
@@ -84,7 +84,7 @@ for (const cat of categories) {
     if (!/\.tsx?$/.test(entry)) continue;
     const rel = `registry/${cat}/${entry}`;
     if (!declaredFiles.has(rel)) {
-      fail(`${rel} exists but no item declares it — it will never be installed`);
+      fail(`${rel} exists but no item declares it: it will never be installed`);
     }
   }
 }
@@ -92,7 +92,7 @@ for (const cat of categories) {
 // ── 6. Every bare npm import must be declared in the item's dependencies ────
 // Docblock examples contain illustrative imports, so comments are stripped first.
 // React and Next are peer-provided by any Next.js app, so they are never
-// declared per-item. Node builtins are resolved by the runtime — matched via
+// declared per-item. Node builtins are resolved by the runtime: matched via
 // the real builtin list so that unprefixed forms (`crypto`, `stream`) are
 // recognised too, not just `node:crypto`.
 const PEER_PROVIDED = /^(react$|react-dom|react\/|next$|next\/)/;
@@ -116,7 +116,7 @@ for (const [name, item] of itemsByName) {
 
     // Three import forms, all of which install-break identically if undeclared:
     //   static      `import x from "pkg"` / `export … from "pkg"`
-    //   dynamic     `import("pkg")`  — used for client-side code splitting
+    //   dynamic     `import("pkg")` : used for client-side code splitting
     //   commonjs    `require("pkg")`
     // Missing the dynamic form let an undeclared `import("qrcode")` pass.
     const specifiers = [
@@ -135,7 +135,7 @@ for (const [name, item] of itemsByName) {
 
       if (!declared.has(pkg)) {
         fail(
-          `Item "${name}" imports "${pkg}" in ${file.path} but does not declare it in "dependencies" — ` +
+          `Item "${name}" imports "${pkg}" in ${file.path} but does not declare it in "dependencies": ` +
             `installing it would produce a file importing a package the user never installed`,
         );
       }
@@ -146,7 +146,7 @@ for (const [name, item] of itemsByName) {
 // ── 1 & 2. INDEX.md must match the registry ────────────────────────────────
 const indexPath = path.join(registryDir, "INDEX.md");
 if (!fs.existsSync(indexPath)) {
-  fail("registry/INDEX.md is missing — it is the discovery surface /vibekit-find greps");
+  fail("registry/INDEX.md is missing: it is the discovery surface /vibekit-find greps");
 } else {
   const lines = fs.readFileSync(indexPath, "utf8").split(/\r?\n/);
 
@@ -179,7 +179,7 @@ if (!fs.existsSync(indexPath)) {
       listedNames.add(entry[1]);
       if (!itemsByName.has(entry[1])) {
         fail(
-          `INDEX.md advertises "${entry[1]}" but no registry item has that name — ` +
+          `INDEX.md advertises "${entry[1]}" but no registry item has that name: ` +
             `the documented install command would 404`,
         );
       }
@@ -189,7 +189,7 @@ if (!fs.existsSync(indexPath)) {
 
   for (const name of itemsByName.keys()) {
     if (!listedNames.has(name)) {
-      fail(`Registry item "${name}" is missing from INDEX.md — agents grep that file to discover it`);
+      fail(`Registry item "${name}" is missing from INDEX.md: agents grep that file to discover it`);
     }
   }
 
@@ -200,13 +200,13 @@ if (!fs.existsSync(indexPath)) {
 
 // ── Report ─────────────────────────────────────────────────────────────────
 if (errors.length > 0) {
-  console.error(`\n✖ Registry validation failed — ${errors.length} problem(s):\n`);
+  console.error(`\n✖ Registry validation failed: ${errors.length} problem(s):\n`);
   for (const e of errors) console.error(`  • ${e}`);
   console.error("");
   process.exit(1);
 }
 
 console.log(
-  `✓ Registry valid — ${itemsByName.size} items across ${categories.length} categories, ` +
+  `✓ Registry valid: ${itemsByName.size} items across ${categories.length} categories, ` +
     `${declaredFiles.size} files, INDEX.md in sync`,
 );

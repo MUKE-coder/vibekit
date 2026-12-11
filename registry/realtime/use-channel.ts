@@ -53,7 +53,7 @@ export function useChannel(channelName: string, options: UseChannelOptions = {})
   // event → Set<Handler>
   const handlersRef = useRef<Map<string, Set<Handler>>>(new Map());
 
-  // Single SSE connection — dispatches to per-event handler sets
+  // Single SSE connection: dispatches to per-event handler sets
   useSseChannel(
     subscribeUrl(channelName),
     (msg) => {

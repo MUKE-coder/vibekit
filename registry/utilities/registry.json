@@ -58,7 +58,7 @@
       "name": "rate-limit",
       "type": "registry:lib",
       "title": "rateLimit (Upstash)",
-      "description": "Per-route rate limiter backed by Upstash Ratelimit. Uses the framework's locked Redis env vars. Cached limiter instances per (tokens, window) combination — call from any route without re-instantiating clients.",
+      "description": "Per-route rate limiter backed by Upstash Ratelimit. Uses the framework's locked Redis env vars. Cached limiter instances per (tokens, window) combination: call from any route without re-instantiating clients.",
       "dependencies": ["@upstash/ratelimit", "@upstash/redis"],
       "files": [
         {
@@ -129,7 +129,7 @@
       "name": "tenant-scope",
       "type": "registry:lib",
       "title": "scopedDb (multi-tenant Prisma extension)",
-      "description": "Wrap `db` once per request with the current orgId — every subsequent `findMany`/`findFirst`/`count`/`update`/`delete` auto-filters by that scope, and `create`/`createMany`/`upsert` inject the orgId into data. Configurable column name, included/excluded model lists. Removes manual `where: { orgId }` boilerplate.",
+      "description": "Wrap `db` once per request with the current orgId: every subsequent `findMany`/`findFirst`/`count`/`update`/`delete` auto-filters by that scope, and `create`/`createMany`/`upsert` inject the orgId into data. Configurable column name, included/excluded model lists. Removes manual `where: { orgId }` boilerplate.",
       "registryDependencies": ["MUKE-coder/vibekit/db"],
       "files": [
         {

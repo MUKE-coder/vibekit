@@ -7,12 +7,12 @@ import { useChannel } from "@/hooks/use-channel";
 /**
  * "User is typing…" indicator backed by `use-channel`. Two pieces:
  *
- *   1. `useTypingPublisher(channelName, me)` — hook that exposes
+ *   1. `useTypingPublisher(channelName, me)`: hook that exposes
  *      `notifyTyping()` you call on every keystroke. Throttled to one
  *      broadcast every `throttleMs`, and auto-emits a "stopped" event
  *      after `stopAfterMs` of inactivity.
  *
- *   2. `<TypingIndicator>` — UI that renders the active typers via
+ *   2. `<TypingIndicator>`: UI that renders the active typers via
  *      "Alice is typing…", "Alice and Bob are typing…", or "3 people
  *      are typing…". Subscribes to the same channel.
  *
@@ -78,7 +78,7 @@ export function useTypingPublisher(
 
 interface TypingIndicatorProps {
   channelName: string;
-  /** The viewer — their own typing is filtered out of the display. */
+  /** The viewer: their own typing is filtered out of the display. */
   me?: TypingActor | null;
   /** ms before a typer is considered idle and removed. Default: 4000. */
   expireAfterMs?: number;

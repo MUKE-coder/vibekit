@@ -79,7 +79,7 @@ interface PurgeOptions {
   /**
    * Models to cascade-delete alongside the user row. Each entry runs
    * `db[name].deleteMany({ where: { userId } })`. Order matters if
-   * your FKs are restrictive — delete leaves before the user row.
+   * your FKs are restrictive: delete leaves before the user row.
    */
   cascadeModels?: string[];
 }
@@ -105,7 +105,7 @@ export async function purgeExpiredAccounts(options: PurgeOptions = {}): Promise<
           try {
             await delegate.deleteMany({ where: { userId: user.id } });
           } catch {
-            /* model may not have userId — skip */
+            /* model may not have userId: skip */
           }
         }
         await tx.user.delete({ where: { id: user.id } });

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Inline-edit table cell with optimistic save, Esc-to-cancel, and
- * Enter-to-commit. Drop into a TanStack Table cell renderer — no
+ * Enter-to-commit. Drop into a TanStack Table cell renderer: no
  * dialog, no separate edit mode, just click + type.
  *
  *   columnHelper.accessor("title", {
@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
  * Behaviour:
  *   - Click to enter edit mode (or Tab into it)
  *   - Enter commits, Esc cancels back to the prior value
- *   - Optimistic UI — shows the new value immediately, reverts on error
+ *   - Optimistic UI: shows the new value immediately, reverts on error
  *   - Inline spinner while save is in flight; red border + error toast on failure
  *   - `validate` runs before save and blocks commit on a string error
  */

@@ -6,7 +6,7 @@ import { Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Maintenance-mode lockout — a full-page block screen that fades over
+ * Maintenance-mode lockout: a full-page block screen that fades over
  * the app when the `MAINTENANCE_MODE` env var (or feature flag) is on.
  * Pair with an allowlist so admins can still access the dashboard
  * during a maintenance window.
@@ -42,7 +42,7 @@ import { cn } from "@/lib/utils";
  * module is `"use client"`, so a non-`NEXT_PUBLIC_` var like
  * `MAINTENANCE_MODE` would be inlined as `undefined` in the client bundle,
  * and a server layout importing from here would get a client reference
- * rather than a callable function — maintenance mode would never engage.
+ * rather than a callable function: maintenance mode would never engage.
  */
 
 interface MaintenanceModeProps {
@@ -95,7 +95,7 @@ export function MaintenanceMode({
  * allowlisted. Pair with the `banner` component or render in the topbar.
  */
 export function MaintenanceBanner({
-  message = "Maintenance mode is ON — non-admin users see the lockout screen.",
+  message = "Maintenance mode is ON: non-admin users see the lockout screen.",
   className,
 }: {
   message?: React.ReactNode;

@@ -5,9 +5,9 @@ import DOMPurify from "isomorphic-dompurify";
  * (works on server AND client) with two opinionated profiles you'll
  * reach for again and again:
  *
- *   - `sanitizeHtml(input)`     — rich text (allows headings, lists, links, images, bold/italic)
- *   - `sanitizeHtmlStrict(input)` — strips ALL HTML, returns plain text
- *   - `sanitizeUrl(input)`      — allows http(s) + mailto only; everything else returns ""
+ *   - `sanitizeHtml(input)`    : rich text (allows headings, lists, links, images, bold/italic)
+ *   - `sanitizeHtmlStrict(input)`: strips ALL HTML, returns plain text
+ *   - `sanitizeUrl(input)`     : allows http(s) + mailto only; everything else returns ""
  *
  * USE IT EVERY TIME you render `dangerouslySetInnerHTML` from a value
  * that touched a user. NEVER trust client-submitted HTML.
@@ -42,7 +42,7 @@ export function sanitizeHtml(input: string): string {
   return html;
 }
 
-/** Strip all HTML — returns plain text only. */
+/** Strip all HTML: returns plain text only. */
 export function sanitizeHtmlStrict(input: string): string {
   if (!input) return "";
   return DOMPurify.sanitize(input, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] }) as string;
@@ -50,7 +50,7 @@ export function sanitizeHtmlStrict(input: string): string {
 
 /**
  * Sanitise a URL. Allows http, https, mailto, tel, same-origin relative
- * paths and fragments. Returns "" for anything else — including
+ * paths and fragments. Returns "" for anything else: including
  * `javascript:` (the classic XSS vector for unsanitised hrefs) and
  * protocol-relative `//host` (open redirect).
  */
@@ -58,7 +58,7 @@ export function sanitizeUrl(input: string): string {
   if (!input) return "";
   const trimmed = input.trim();
   // Protocol-relative URLs (`//evil.com`, and `/\evil.com` which browsers
-  // normalise the same way) LOOK relative but navigate off-site — the classic
+  // normalise the same way) LOOK relative but navigate off-site: the classic
   // open-redirect bypass. A safe relative URL has exactly ONE leading slash.
   if (/^\/[/\\]/.test(trimmed)) return "";
   // Relative URLs and fragments are fine

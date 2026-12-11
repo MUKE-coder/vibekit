@@ -4,7 +4,7 @@
 
 ---
 
-## Quick Diagnosis — Start Here
+## Quick Diagnosis: Start Here
 
 **Answer these questions before scrolling:**
 
@@ -23,11 +23,11 @@
 
 ## Prisma output collides with the App Router {#prisma-app-collision}
 
-> The framework uses a flat root layout — App Router at `app/` (no `src/`). Prisma's output path must NEVER point into `app/`. See the [`SCAFFOLDING RULE`](./master_prompt.md) in master_prompt.md for the full layout.
+> The framework uses a flat root layout: App Router at `app/` (no `src/`). Prisma's output path must NEVER point into `app/`. See the [`SCAFFOLDING RULE`](./master_prompt.md) in master_prompt.md for the full layout.
 
 ### Symptom
 
-- Routes in `app/` behave oddly — 404s, stale builds, weird discovery failures
+- Routes in `app/` behave oddly: 404s, stale builds, weird discovery failures
 - Sometimes `pnpm build` succeeds but the build output only shows `/404` under `Route (pages)`
 - Generated Prisma files appear under `app/generated/...` instead of somewhere sensible
 - No error message, no warning. The build looks fine.
@@ -77,7 +77,7 @@ Restart `pnpm dev`. Routes should behave normally.
 
 This is the canonical Prisma v7 setup in `master_prompt.md`. Projects scaffolded with the older `../src/generated/prisma` or `../app/generated/prisma` paths need a one-time migration.
 
-> **Legacy `src/` projects:** if your project still uses `src/app/` (an older layout — the framework no longer scaffolds this way), move to the flat root layout before continuing. The framework assumes no `src/` everywhere.
+> **Legacy `src/` projects:** if your project still uses `src/app/` (an older layout: the framework no longer scaffolds this way), move to the flat root layout before continuing. The framework assumes no `src/` everywhere.
 
 ---
 
@@ -87,7 +87,7 @@ This is the canonical Prisma v7 setup in `master_prompt.md`. Projects scaffolded
 
 - You renamed `middleware.ts` to `proxy.ts` (Next 16 deprecated the old name)
 - Build output shows `ƒ Proxy (Middleware)`
-- But in `next dev` with Turbopack, protected routes return 200 with their normal content — the proxy never executes
+- But in `next dev` with Turbopack, protected routes return 200 with their normal content: the proxy never executes
 - Production build is fine. Only dev is broken.
 
 ### Cause
@@ -99,7 +99,7 @@ Next 16.2.x has a known bug where `proxy.ts` is recognised at build time but nev
 **Stay on `middleware.ts` until Next patches dev-mode `proxy.ts` loading.** Ignore the deprecation warning for now.
 
 ```bash
-# Rename back (flat layout — files live at the project root)
+# Rename back (flat layout: files live at the project root)
 mv proxy.ts middleware.ts
 ```
 
@@ -112,7 +112,7 @@ The framework's default templates intentionally keep `middleware.ts` for this re
 ### Symptom
 Claude Code keeps trying the same fix over and over. The error changes slightly each time but the problem persists. You have been in the same conversation for 30+ minutes.
 
-### Fix — The Hard Reset Protocol
+### Fix: The Hard Reset Protocol
 
 1. **Stop.** Do not send another message in the current conversation.
 2. Open a **brand new** Claude Code conversation.
@@ -143,13 +143,13 @@ Rules:
 
 ### Why This Works
 
-Each new conversation starts fresh — Claude Code does not carry over its failed assumptions from the previous session. You are giving it a clean slate with complete context instead of a confused history.
+Each new conversation starts fresh: Claude Code does not carry over its failed assumptions from the previous session. You are giving it a clean slate with complete context instead of a confused history.
 
 ---
 
 ## Something I Changed Broke It {#something-broke}
 
-### Strategy — Isolate the Change
+### Strategy: Isolate the Change
 
 1. Identify exactly which Claude Code prompt caused the breakage
 2. In your new prompt, say:
@@ -200,7 +200,7 @@ Show me the current content of:
 - For production: is `https://yourdomain.com/api/auth/callback/google` also added?
 - Are `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` correctly set?
 
-**Common mistake:** Google OAuth redirect URIs must match exactly — including `http` vs `https` and with or without trailing slash.
+**Common mistake:** Google OAuth redirect URIs must match exactly: including `http` vs `https` and with or without trailing slash.
 
 ---
 
@@ -212,7 +212,7 @@ Protected pages are redirecting to /login even when the user is authenticated.
 
 Check the middleware or session check on the page at [/path].
 Show me the current protection logic.
-The user IS logged in — the issue is how the session is being read on this page.
+The user IS logged in: the issue is how the session is being read on this page.
 Do not change authentication or any other pages.
 ```
 
@@ -304,7 +304,7 @@ If it does not exist, return a 404 error: "[parentModel] not found".
 
 1. In your Vercel project, go to **Deployments**
 2. Click on the failing deployment
-3. Click **"View Build Logs"** — scroll to the bottom to find the error
+3. Click **"View Build Logs"**: scroll to the bottom to find the error
 4. Copy the exact error message and use it in a rescue prompt
 
 ---
@@ -313,7 +313,7 @@ If it does not exist, return a 404 error: "[parentModel] not found".
 
 **Checklist:**
 - [ ] DNS records added in Cloudflare (A record for apex, CNAME for www)
-- [ ] Records set to **DNS only** (grey cloud) — NOT proxied (orange cloud)
+- [ ] Records set to **DNS only** (grey cloud): NOT proxied (orange cloud)
 - [ ] Waited 10+ minutes for DNS propagation
 - [ ] Domain added in Vercel → Settings → Domains with green checkmark
 - [ ] SSL certificate is provisioned (Vercel does this automatically after DNS verification)
@@ -330,7 +330,7 @@ If it does not exist, return a 404 error: "[parentModel] not found".
 
 1. In Resend dashboard, verify your domain has status **"Verified"** (not "Pending")
 2. Check all three DNS records are added in Cloudflare and propagated
-3. Make sure `RESEND_FROM` is set to an address at your verified domain (e.g. `noreply@yourdomain.com`) — NOT `onboarding@resend.dev`
+3. Make sure `RESEND_FROM` is set to an address at your verified domain (e.g. `noreply@yourdomain.com`): NOT `onboarding@resend.dev`
 4. Check your email content does not have spam trigger words
 
 ---
@@ -387,7 +387,7 @@ Add detailed console.log statements to log:
 3. Whether the database update was attempted
 4. Any errors caught
 
-Do not change the business logic — only add logging.
+Do not change the business logic: only add logging.
 ```
 
 ---
@@ -400,7 +400,7 @@ Do not change the business logic — only add logging.
 
 **Fix:**
 ```
-The page at [/path] is not styled — Tailwind classes are not being applied.
+The page at [/path] is not styled: Tailwind classes are not being applied.
 Check that:
 1. The page component is in the correct directory
 2. The Tailwind config includes this directory in the content paths
@@ -433,7 +433,7 @@ Show me what was changed.
 **Rescue prompt:**
 ```
 The page at [/path] is not properly responsive on mobile (under 640px width).
-The specific problem is: [describe — text overflows, layout breaks, etc.]
+The specific problem is: [describe: text overflows, layout breaks, etc.]
 
 Fix the mobile layout for this page only.
 Do not change: desktop layout, any other pages, or any backend code.
@@ -442,14 +442,14 @@ Use Tailwind responsive prefixes: sm:, md:, lg:
 
 ---
 
-## Escalation — When Nothing Works
+## Escalation: When Nothing Works
 
 If you have tried everything above and are still stuck:
 
 1. **Export your project** from Claude Code as a ZIP
 2. **Open a new Claude Code project** and import the ZIP (fresh start, same code)
 3. **Describe only the one specific problem** in your first message
-4. **Do not mention the history** of failed attempts — let Claude Code approach it fresh
+4. **Do not mention the history** of failed attempts: let Claude Code approach it fresh
 
 If the problem is truly blocking:
 - Post in the Claude Code Discord community
@@ -458,4 +458,4 @@ If the problem is truly blocking:
 
 ---
 
-*Part of the [VibeKit Framework](./README.md) — github.com/MUKE-coder/vibekit*
+*Part of the [VibeKit Framework](./README.md): github.com/MUKE-coder/vibekit*

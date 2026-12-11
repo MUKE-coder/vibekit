@@ -16,7 +16,7 @@ import { useCallback, useEffect, useState } from "react";
  *
  *   <th style={{ width: widths.customer }}>Customer</th>
  *
- * The hook is one piece — column layout state is rarely useful split.
+ * The hook is one piece: column layout state is rarely useful split.
  * Width-only drag handlers ship as a helper (`columnResizeHandlers`)
  * so tables built on raw `<table>` markup can wire a drag column.
  */

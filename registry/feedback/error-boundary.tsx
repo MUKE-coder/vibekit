@@ -10,9 +10,9 @@ interface ErrorBoundaryProps {
   children: React.ReactNode;
   /** Custom fallback. Receives error + retry callback. Defaults to a styled card. */
   fallback?: (error: Error, retry: () => void) => React.ReactNode;
-  /** Called when an error is caught — wire to Sentry / your monitoring lib. */
+  /** Called when an error is caught: wire to Sentry / your monitoring lib. */
   onError?: (error: Error, info: React.ErrorInfo) => void;
-  /** Reset key — when this value changes, the boundary clears its error state.
+  /** Reset key: when this value changes, the boundary clears its error state.
    *  Pass a route key, query params, or any value that should re-mount on change. */
   resetKey?: unknown;
   className?: string;
@@ -25,7 +25,7 @@ interface ErrorBoundaryState {
 /**
  * React error boundary with a styled default fallback (matches the design
  * tokens) and a `retry` callback that clears the boundary's error state.
- * Drop one at every major page block — Suspense handles loading, this
+ * Drop one at every major page block: Suspense handles loading, this
  * handles render errors.
  *
  *   <ErrorBoundary onError={Sentry.captureException}>

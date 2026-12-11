@@ -4,13 +4,13 @@ import { BaseLayout } from "./base-layout";
 /**
  * Invoice notification email. Two variants in one template:
  *
- *   - status="paid"     — "Payment received" success email
- *   - status="due"      — "Invoice ready" / payment-request email
- *   - status="overdue"  — gentle reminder
+ *   - status="paid"    : "Payment received" success email
+ *   - status="due"     : "Invoice ready" / payment-request email
+ *   - status="overdue" : gentle reminder
  *
  *   await sendEmail({
  *     to: customer.email,
- *     subject: "Invoice INV-2026-001 — $1,240 due",
+ *     subject: "Invoice INV-2026-001: $1,240 due",
  *     react: (
  *       <InvoiceEmail
  *         status="due"
@@ -44,7 +44,7 @@ interface InvoiceEmailProps {
   /** Sender (the business issuing the invoice). */
   issuerName?: string;
   amount: string;
-  /** ISO-ish display string — already formatted. */
+  /** ISO-ish display string: already formatted. */
   dueDate?: string;
   /** Link to view / pay the invoice. */
   viewUrl: string;
@@ -70,7 +70,7 @@ export function InvoiceEmail({
 
   return (
     <BaseLayout
-      preview={`${headline} — ${amount}`}
+      preview={`${headline}: ${amount}`}
       logoUrl={logoUrl}
       brandName={issuerName}
       supportText={`Questions? Reply to this email and ${issuerName} will get back to you.`}
@@ -149,7 +149,7 @@ const HEADLINES = {
 
 const INTROS = {
   paid: (name: string, issuer: string, _date?: string) =>
-    `Thanks, ${name} — ${issuer} has received your payment. The receipt is below for your records.`,
+    `Thanks, ${name}: ${issuer} has received your payment. The receipt is below for your records.`,
   due: (name: string, issuer: string, date?: string) =>
     `Hi ${name}, here's a new invoice from ${issuer}${date ? `, due ${date}` : ""}. Click below to view the full breakdown and pay online.`,
   overdue: (name: string, issuer: string, date?: string) =>

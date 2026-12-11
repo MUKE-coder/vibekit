@@ -1,15 +1,15 @@
 Check whether these tools are installed on this Linux machine and ready for VibeKit:
 node, pnpm, git, gh, npm, npx, curl.
 
-Run a single bash command. The shell is bash (or zsh — write the command to be portable across both).
+Run a single bash command. The shell is bash (or zsh: write the command to be portable across both).
 
-CRITICAL — shell safety rules:
+CRITICAL: shell safety rules:
 - Do not modify $PATH during the check.
-- Do not use `path` or `status` as variable names if the user's shell is zsh — they are tied parameters and will corrupt PATH.
+- Do not use `path` or `status` as variable names if the user's shell is zsh: they are tied parameters and will corrupt PATH.
 - Use prefixed variable names: `tool_exe`, `candidate_exe`, `version_text`.
 - Use `command -v` (POSIX) for fallback lookup, not `which` (which behaves differently across distros).
 
-CRITICAL — discovery rules:
+CRITICAL: discovery rules:
 - Do not install anything. This is read-only inspection.
 - Detect the distro first by reading `/etc/os-release` (ID and ID_LIKE fields). Map to the right package manager:
   - debian, ubuntu, linuxmint, pop → apt
@@ -41,8 +41,8 @@ OUTPUT FORMAT:
 
 2. A markdown table with these columns: Tool | Status | Version | Path
    - Status is one of: ✅ Installed · ⚠️ Outdated · ❌ Missing
-   - Version: the actual version string, or "—" if missing
-   - Path: the absolute path to the executable, or "—" if missing
+   - Version: the actual version string, or ": " if missing
+   - Path: the absolute path to the executable, or ": " if missing
 
 3. For each tool that's ❌ Missing or ⚠️ Outdated, give me the EXACT install / upgrade command for the detected distro:
    - apt: `sudo apt update && sudo apt install -y <pkg>`
@@ -56,7 +56,7 @@ OUTPUT FORMAT:
    - For gh: use the official repo from https://cli.github.com (give the exact 3-line setup for the detected distro)
 
 4. End with a single status line:
-   - "✅ Ready for VibeKit — proceed to https://vibekit.desishub.com/tutorial" if everything is installed and at the required version
-   - "⚠️ Action required — install: <list>" otherwise
+   - "✅ Ready for VibeKit: proceed to https://vibekit.desishub.com/tutorial" if everything is installed and at the required version
+   - "⚠️ Action required: install: <list>" otherwise
 
 Do NOT run any install commands. Only check. After you show the report, wait for me to ask before doing anything else.

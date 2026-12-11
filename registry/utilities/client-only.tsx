@@ -11,7 +11,7 @@ interface ClientOnlyProps {
 /**
  * Defers rendering of `children` until after mount on the client. Use it to
  * dodge hydration mismatches when a child reads from window / localStorage /
- * navigator / Date.now() / Math.random() — anything whose server snapshot
+ * navigator / Date.now() / Math.random(): anything whose server snapshot
  * can't match the client.
  *
  *   <ClientOnly fallback={<Skeleton />}>

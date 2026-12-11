@@ -1,4 +1,4 @@
-# Invoice Pro — Design Style Guide
+# Invoice Pro: Design Style Guide
 
 > Single source of truth for all visual and interaction decisions in Invoice Pro. Reference this file before writing any UI code.
 >
@@ -9,13 +9,13 @@
 
 ## 1. Design Philosophy
 
-Invoice Pro is a premium B2B SaaS product for professionals who send invoices. The UI must feel **trustworthy, refined, and effortless** — the kind of tool you'd expect to pay for.
+Invoice Pro is a premium B2B SaaS product for professionals who send invoices. The UI must feel **trustworthy, refined, and effortless**: the kind of tool you'd expect to pay for.
 
 **Three core principles:**
 
-1. **Premium minimalism** — Generous whitespace, sharp typography, subtle shadows. No decoration without purpose.
-2. **Indigo as the hero** — One bold primary color on a warm neutral canvas. The indigo signals action, brand, and identity. Everything else stays quiet.
-3. **Quiet confidence** — Refined borders, soft shadows, precise alignment. No gradients, no emoji in UI, no playful flourishes. It should feel like a tool, not a toy.
+1. **Premium minimalism**: Generous whitespace, sharp typography, subtle shadows. No decoration without purpose.
+2. **Indigo as the hero**: One bold primary color on a warm neutral canvas. The indigo signals action, brand, and identity. Everything else stays quiet.
+3. **Quiet confidence**: Refined borders, soft shadows, precise alignment. No gradients, no emoji in UI, no playful flourishes. It should feel like a tool, not a toy.
 
 ---
 
@@ -56,7 +56,7 @@ Apply via `className={onest.variable}` on the root layout and reference it in Ta
 | `body-sm` | 13px | 400 | 1.5 | 0 | Secondary info, table data |
 | `caption` | 12px | 500 | 1.4 | 0.01em | Meta, timestamps, badges |
 | `micro` | 11px | 600 | 1.3 | 0.04em | Uppercase labels, eyebrows (uppercase) |
-| `tabular` | 14px | 500 | 1.5 | 0 | Numbers, amounts — use `font-variant-numeric: tabular-nums` |
+| `tabular` | 14px | 500 | 1.5 | 0 | Numbers, amounts: use `font-variant-numeric: tabular-nums` |
 | `invoice-total` | 28px | 700 | 1.1 | -0.02em | Invoice total amount |
 
 **Rules:**
@@ -76,7 +76,7 @@ Apply via `className={onest.variable}` on the root layout and reference it in Ta
 | `primary-50` | `#EEF2FF` | Subtle backgrounds, focus rings, selected rows |
 | `primary-100` | `#E0E7FF` | Hover surfaces, avatar bg, soft highlights |
 | `primary-500` | `#6366F1` | Secondary action accents, links in body copy |
-| `primary-600` | `#4F46E5` | **Primary brand** — buttons, active states, logo, primary CTA |
+| `primary-600` | `#4F46E5` | **Primary brand**: buttons, active states, logo, primary CTA |
 | `primary-700` | `#4338CA` | Button hover / pressed |
 | `primary-900` | `#312E81` | Deep shadow text (rarely) |
 
@@ -151,7 +151,7 @@ Apply via `className={onest.variable}` on the root layout and reference it in Ta
 - Section-to-section gap: `32px`
 - Card internal padding: `24px` (default), `32px` (hero/primary cards)
 
-**Density: Comfortable** — rows are `48px` tall, not `32px`. Breathable.
+**Density: Comfortable**: rows are `48px` tall, not `32px`. Breathable.
 
 ---
 
@@ -160,7 +160,7 @@ Apply via `className={onest.variable}` on the root layout and reference it in Ta
 | Token | Value | Usage |
 |-------|-------|-------|
 | `radius-sm` | 6px | Inputs, small chips, tag pills |
-| `radius` | 8px | **Default** — buttons, badges, small cards |
+| `radius` | 8px | **Default**: buttons, badges, small cards |
 | `radius-md` | 10px | Medium cards, modals content |
 | `radius-lg` | 12px | Main dashboard cards, table containers |
 | `radius-xl` | 16px | Modal outer shell, large feature cards |
@@ -189,9 +189,9 @@ shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.15)  // Focus rings only
 - Dropdowns & popovers: `shadow-md` + `border border-neutral-200`
 - Modals: `shadow-xl`
 - Focus rings: `shadow-focus` instead of outline
-- **Inputs have NO shadow** — use border only
+- **Inputs have NO shadow**: use border only
 
-**Philosophy**: Borders do most of the work. Shadows are subtle — a hint of depth, not a cloud.
+**Philosophy**: Borders do most of the work. Shadows are subtle: a hint of depth, not a cloud.
 
 ---
 
@@ -203,10 +203,10 @@ shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.15)  // Focus rings only
 
 | State | Requirement |
 |---|---|
-| `default` | Resting appearance — bg, border, text, radius |
+| `default` | Resting appearance: bg, border, text, radius |
 | `hover` | Pointer affordance. Never the only affordance (touch devices have no hover) |
 | `focus-visible` | `shadow-focus` ring, always visible, never removed without a replacement |
-| `active` | Pressed feedback — `scale(0.98)` or a darker step, 100ms |
+| `active` | Pressed feedback: `scale(0.98)` or a darker step, 100ms |
 | `disabled` | `neutral-200` bg / `neutral-400` text, `aria-disabled`, still legible |
 | `loading` | Spinner replaces icon, label stays, element width does not change |
 | `error` | `error-600` border + message text below (`13px`, `error-600`). Never colour alone |
@@ -332,7 +332,7 @@ shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.15)  // Focus rings only
 - Last column padding: `24px` right
 - Sort indicators: `neutral-400` chevron, `primary-600` when active
 - Sticky header when scrolling
-- Zebra striping: **off** — rely on dividers only (cleaner)
+- Zebra striping: **off**: rely on dividers only (cleaner)
 
 **Row actions (kebab menu)**: icon button on hover reveal, dropdown right-aligned.
 
@@ -347,7 +347,7 @@ shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.15)  // Focus rings only
 - Dot: `6px` circle, `6px` right margin, flex-inline
 - Background + text: see §3 Invoice Status Colors
 
-**Example** — Paid:
+**Example**: Paid:
 ```
 bg-success-50 text-success-600 border border-success-600/10
 ● Paid
@@ -555,14 +555,14 @@ PDFs use `@react-pdf/renderer` with its own `StyleSheet`. Keep PDF styling **clo
 - Card: white, `border: 1px solid #E4E4E7`, `radius: 12px`
 - Header: uses brand color if set, else `#4F46E5`
 - Body padding: `24px`
-- Typography: system font stack (Onest doesn't render in email clients) — `font-family: 'Onest', -apple-system, 'Segoe UI', Roboto, sans-serif` with fallbacks
+- Typography: system font stack (Onest doesn't render in email clients): `font-family: 'Onest', -apple-system, 'Segoe UI', Roboto, sans-serif` with fallbacks
 - Buttons: solid `primary-600`, white text, `12px 24px` padding, `radius: 8px`, `font-size: 14px`, `weight: 500`
 - Footer: `caption` size, `neutral-500` color, centered
 - **Currency**: always use the brand's currency symbol via `data.currency`, never hardcode `$`
 
 ---
 
-## 14. Tailwind Configuration (v4 — CSS-first)
+## 14. Tailwind Configuration (v4: CSS-first)
 
 Tailwind v4 uses a CSS-first configuration model. ALL custom tokens go in `globals.css` via the `@theme` directive. No `tailwind.config.ts` file is created or needed.
 
@@ -610,15 +610,15 @@ Add this to your `app/globals.css` inside an `@theme` block:
 }
 ```
 
-For neutrals, use Tailwind's built-in `zinc` scale directly (`text-zinc-700`, `bg-zinc-50`) — it matches exactly.
+For neutrals, use Tailwind's built-in `zinc` scale directly (`text-zinc-700`, `bg-zinc-50`): it matches exactly.
 
-**IMPORTANT:** Do NOT create a `tailwind.config.ts`. Tailwind v4 ignores it unless you explicitly import it. All configuration is CSS-first. If a shadcn/ui install script creates a `tailwind.config.ts`, delete it — the `@theme` block in `globals.css` replaces it.
+**IMPORTANT:** Do NOT create a `tailwind.config.ts`. Tailwind v4 ignores it unless you explicitly import it. All configuration is CSS-first. If a shadcn/ui install script creates a `tailwind.config.ts`, delete it: the `@theme` block in `globals.css` replaces it.
 
 ---
 
 ## 15. Responsive Breakpoints
 
-**Mobile-first — every layout starts as single-column.**
+**Mobile-first: every layout starts as single-column.**
 
 | Breakpoint | Width | Target |
 |---|---|---|
@@ -634,27 +634,27 @@ For neutrals, use Tailwind's built-in `zinc` scale directly (`text-zinc-700`, `b
 - Sidebar: hidden below `lg` → Sheet drawer. `lg:flex` + `w-64` when visible.
 - Data tables: on `md` and below, convert each row to a stacked card (border + label:value layout)
 - Marketing section padding: `py-16 sm:py-24 lg:py-32`
-- Hero text: `text-3xl sm:text-4xl md:text-5xl lg:text-6xl` — fluid, never a single size
+- Hero text: `text-3xl sm:text-4xl md:text-5xl lg:text-6xl`: fluid, never a single size
 - Touch targets: minimum `44×44px` on mobile, `40×40px` on desktop
 - Modals: go full-screen below `sm` (`fixed inset-0 m-0 rounded-none`), centered card above `sm`
-- Grid layouts: `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4` — add breakpoints in order
+- Grid layouts: `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`: add breakpoints in order
 - Tables: horizontal scroll wrapper below `md` (`overflow-x-auto`) OR card conversion
 
 **Test every page at 375px before considering it done.** The most common responsive bugs (overflow, tiny touch targets, broken nav) all appear at 375px first.
 
-**Layout-safety mechanics — the five rules that prevent 90% of mobile breakage:**
+**Layout-safety mechanics, the five rules that prevent 90% of mobile breakage:**
 
-1. **`overflow-x: clip` on BOTH `html` and `body`** — not just one. Setting it on a single element leaves the other free to scroll, so the horizontal scrollbar still appears. `clip` rather than `hidden`, because `hidden` creates a scroll container and silently breaks `position: sticky` on descendants.
-2. **No clickable text may wrap to two lines** in nav items or CTA buttons. A wrapped label doubles the control's height, breaks the nav baseline, and makes the tap target ambiguous. Shorten the copy or reduce the item count — never let it wrap.
-3. **Any grid track containing an image needs `minmax(0, 1fr)`, never bare `1fr`.** A bare `1fr` track resolves to `minmax(auto, 1fr)`, and `auto` refuses to shrink below the content's intrinsic size — so a wide image forces the whole grid past the viewport and produces horizontal overflow. `minmax(0, 1fr)` lets the track shrink.
+1. **`overflow-x: clip` on BOTH `html` and `body`**: not just one. Setting it on a single element leaves the other free to scroll, so the horizontal scrollbar still appears. `clip` rather than `hidden`, because `hidden` creates a scroll container and silently breaks `position: sticky` on descendants.
+2. **No clickable text may wrap to two lines** in nav items or CTA buttons. A wrapped label doubles the control's height, breaks the nav baseline, and makes the tap target ambiguous. Shorten the copy or reduce the item count: never let it wrap.
+3. **Any grid track containing an image needs `minmax(0, 1fr)`, never bare `1fr`.** A bare `1fr` track resolves to `minmax(auto, 1fr)`, and `auto` refuses to shrink below the content's intrinsic size: so a wide image forces the whole grid past the viewport and produces horizontal overflow. `minmax(0, 1fr)` lets the track shrink.
 4. **Display-size headings need `overflow-wrap: anywhere; min-width: 0`.** At 375px a single long word (a product name, a URL, a compound noun) in a 48px+ heading will overflow the viewport with no break opportunity.
-5. **Section headers collapse to a single column on mobile.** The desktop "title left / action right" split leaves both halves too narrow below `sm` — stack them.
+5. **Section headers collapse to a single column on mobile.** The desktop "title left / action right" split leaves both halves too narrow below `sm`: stack them.
 
 ```css
 /* globals.css */
 html,
 body {
-  overflow-x: clip; /* both — one alone is not enough */
+  overflow-x: clip; /* both: one alone is not enough */
 }
 
 /* Grid tracks that hold images */
@@ -674,7 +674,7 @@ h2,
 ```
 
 ```tsx
-{/* Section header — stacks below sm, splits above */}
+{/* Section header: stacks below sm, splits above */}
 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
   <h2 className="text-2xl font-semibold">Invoices</h2>
   <Button>New invoice</Button>
@@ -688,7 +688,7 @@ h2,
 - Focus rings: visible on all interactive elements (`shadow-focus`), never removed
 - Icons used alone: include `aria-label` or `sr-only` text
 - Form fields: always have a `<label>` linked via `htmlFor`
-- Status badges: don't rely on color alone — include text + dot
+- Status badges: don't rely on color alone: include text + dot
 - Semantic HTML: use `<button>` for actions, `<a>` for navigation
 
 ---
@@ -709,6 +709,6 @@ h2,
 - Use gradients outside of marketing hero / Pro pricing card
 - Mix border radius within a single container
 - Use bright/saturated colors outside the semantic tokens
-- Hardcode `$` — always reference brand currency
+- Hardcode `$`: always reference brand currency
 - Use font weights above 600 in app chrome (700 reserved for invoice totals and marketing display)
 - Write custom CSS when a utility class exists

@@ -3,7 +3,7 @@ import { Redis } from "@upstash/redis";
 
 /**
  * Per-route rate limiting backed by Upstash. Builds a `Ratelimit` from
- * UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN — the env vars the
+ * UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN: the env vars the
  * framework already locks in master_prompt.md → REDIS CACHING.
  *
  *   import { rateLimit } from "@/lib/rate-limit";
@@ -40,7 +40,7 @@ export type RateWindow =
 interface RateLimitOptions {
   tokens: number;
   window: RateWindow;
-  /** Optional analytics flag — Upstash dashboard shows the events. Default: true. */
+  /** Optional analytics flag: Upstash dashboard shows the events. Default: true. */
   analytics?: boolean;
   /** Optional prefix to namespace this limiter in Redis. Default: 'ratelimit'. */
   prefix?: string;

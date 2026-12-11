@@ -1,5 +1,5 @@
 /**
- * Server-side activity broadcaster — emit one event on every mutation
+ * Server-side activity broadcaster: emit one event on every mutation
  * and the rest of the system fans out (in-app notify, audit log,
  * realtime channel update). Designed to be the single funnel through
  * which every "something happened" passes.
@@ -39,7 +39,7 @@
  *   });
  *
  * The three sinks (publish / persist / notify) run in parallel.
- * Errors from any one don't block the others — activity broadcasting
+ * Errors from any one don't block the others: activity broadcasting
  * is best-effort and never blocks the mutation it follows.
  */
 
@@ -50,9 +50,9 @@ export interface ActivityEvent {
   organizationId: string;
   /** Who did it. Null for system actions (cron, webhook handlers). */
   actorId?: string | null;
-  /** Affected resource identifier — e.g. "invoice:abc123". */
+  /** Affected resource identifier: e.g. "invoice:abc123". */
   resource?: string;
-  /** Arbitrary JSON payload — keep it small. */
+  /** Arbitrary JSON payload: keep it small. */
   data?: Record<string, unknown>;
   /** Server-set; included in the event passed to sinks. */
   occurredAt?: Date;

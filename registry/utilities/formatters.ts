@@ -1,7 +1,7 @@
 /**
  * Centralised formatters. Locale + timezone aware. Wrap the Intl APIs so
  * every component has one place to look for currency, date, and number
- * formatting — no more drift between pages.
+ * formatting: no more drift between pages.
  *
  *   formatCurrency(1234.5, "USD")           // "$1,234.50"
  *   formatCurrency(15000, "UGX")            // "USh 15,000"

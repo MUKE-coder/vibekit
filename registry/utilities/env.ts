@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Zod-validated environment variables. Fails fast at boot if anything
- * required is missing or malformed — better than a `process.env.X is
+ * required is missing or malformed: better than a `process.env.X is
  * undefined` runtime crash three pages into your app.
  *
  * USAGE
@@ -17,7 +17,7 @@ import { z } from "zod";
  *      inlines them at build time.
  *
  *   3. Validation runs once at module load. If any required var is missing,
- *      `z.parse` throws and the process exits — better an immediate failure
+ *      `z.parse` throws and the process exits: better an immediate failure
  *      than silent `undefined` propagation.
  */
 
@@ -27,7 +27,7 @@ const serverSchema = z.object({
   DATABASE_URL: z.string().url().describe("Neon Postgres connection string"),
   BETTER_AUTH_SECRET: z.string().min(32, "BETTER_AUTH_SECRET must be at least 32 chars"),
   BETTER_AUTH_URL: z.string().url(),
-  // Optional integrations — add as your project uses them:
+  // Optional integrations: add as your project uses them:
   UPSTASH_REDIS_REST_URL: z.string().url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
@@ -45,7 +45,7 @@ const clientSchema = z.object({
 // ── Wiring ────────────────────────────────────────────────────────────
 
 // We can't read `process.env.NEXT_PUBLIC_*` dynamically at runtime in the
-// browser — Next inlines them at build time. So we must build the object
+// browser: Next inlines them at build time. So we must build the object
 // explicitly so each key is statically traceable.
 const clientEnv = {
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
@@ -71,7 +71,7 @@ if (!parsedClient.success) {
   const message = parsedClient.error.issues
     .map((i) => `  • ${i.path.join(".")}: ${i.message}`)
     .join("\n");
-  // Don't crash the app for missing public vars — surface a console error
+  // Don't crash the app for missing public vars: surface a console error
   // so the build logs are loud, but let the page render.
   console.error(`❌ Invalid client env vars:\n${message}`);
 }

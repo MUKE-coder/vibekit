@@ -6,7 +6,7 @@ import { File as FileIcon, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Generic drag-drop zone. Headless-ish — handles the drag-over visual,
+ * Generic drag-drop zone. Headless-ish: handles the drag-over visual,
  * file-type / size validation, and gives you back `{ accepted, rejected }`.
  * Use this when you need to wire something custom (e.g. an avatar
  * cropper) and don't want the full `ImageUpload` / `FormFileUpload`
@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
  *   />
  *
  * `multiple` is on by default. Pass `multiple={false}` for single-file
- * pickers — the zone only accepts the first dropped/selected file.
+ * pickers: the zone only accepts the first dropped/selected file.
  */
 
 export interface DropzoneRejection {

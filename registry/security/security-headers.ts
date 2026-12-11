@@ -106,7 +106,7 @@ export function withSecurityHeaders(
     }
 
     // Fail CLOSED. A missing Origin used to skip the check entirely, which let
-    // any client that simply omits the header through — exactly the request an
+    // any client that simply omits the header through: exactly the request an
     // attacker controls. Modern browsers always send Origin on state-changing
     // requests; Sec-Fetch-Site is the fallback signal, and Referer the last one.
     const sourceOrigin = origin ?? refererOrigin(req.headers.get("referer"));

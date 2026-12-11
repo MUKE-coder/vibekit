@@ -17,7 +17,7 @@ interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "ti
 }
 
 /**
- * Standard page header — drop at the top of every dashboard / detail page so
+ * Standard page header: drop at the top of every dashboard / detail page so
  * the title, breadcrumbs, and primary actions sit in a predictable place.
  *
  *   <PageHeader

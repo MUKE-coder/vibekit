@@ -16,13 +16,13 @@ import { useQueryClient, type QueryKey } from "@tanstack/react-query";
  *     <Link href={`/invoices/${id}`}>{invoice.title}</Link>
  *   </PrefetchOnHover>
  *
- * The prefetch fires AT MOST once per cooldown window — moving the
+ * The prefetch fires AT MOST once per cooldown window: moving the
  * mouse over a list of 100 rows won't fire 100 prefetches. Touch
  * devices get the prefetch on focus instead (no hover).
  */
 
 interface PrefetchOnHoverProps {
-  /** React Query key — usually a `keys.entity.detail(id)` call. */
+  /** React Query key: usually a `keys.entity.detail(id)` call. */
   queryKey: QueryKey;
   /** Fetcher invoked on hover. */
   queryFn: () => Promise<unknown>;
@@ -63,7 +63,7 @@ export function PrefetchOnHover({
 
 /**
  * Hook variant for when you don't want to add a wrapper element. Returns
- * `{ onMouseEnter, onFocus }` handlers — spread onto whatever you're
+ * `{ onMouseEnter, onFocus }` handlers: spread onto whatever you're
  * prefetching for.
  *
  *   const { onMouseEnter, onFocus } = usePrefetchOnHover({

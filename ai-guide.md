@@ -1,6 +1,6 @@
-# AI & RAG Guide — Vercel AI SDK + pgvector + Credit Packs
+# AI & RAG Guide: Vercel AI SDK + pgvector + Credit Packs
 
-> Most new SaaS in 2026 ships at least one AI feature — chat, summarisation, semantic search, agentic workflows. Without locked patterns, every project re-invents streaming, RAG, model selection, cost control, and billing. This guide is the framework's canonical AI layer.
+> Most new SaaS in 2026 ships at least one AI feature: chat, summarisation, semantic search, agentic workflows. Without locked patterns, every project re-invents streaming, RAG, model selection, cost control, and billing. This guide is the framework's canonical AI layer.
 >
 > **The stack:** Vercel AI SDK (provider-agnostic streaming) + pgvector inside Neon Postgres (no separate vector DB) + Upstash Ratelimit (per-user cost control) + Stripe credit packs (the indie-friendly billing model).
 
@@ -10,7 +10,7 @@
 
 | Layer | Tech | Why |
 |---|---|---|
-| Streaming + tool use | `ai` (Vercel AI SDK) | Provider-agnostic — swap models without rewriting |
+| Streaming + tool use | `ai` (Vercel AI SDK) | Provider-agnostic: swap models without rewriting |
 | Anthropic models | `@ai-sdk/anthropic` | Claude Opus 4.7 (1M context), Sonnet 4.6, Haiku 4.5 |
 | OpenAI models | `@ai-sdk/openai` | gpt-5, gpt-5-mini, o-series for reasoning |
 | Embeddings | `@ai-sdk/openai` (text-embedding-3-small) OR Voyage | Cheap, fast, high quality |
@@ -54,7 +54,7 @@ Already in the framework: `@upstash/redis`, `zod`, `react-hook-form`.
 
 ---
 
-## Streaming chat — the canonical pattern
+## Streaming chat: the canonical pattern
 
 ### Server route: `app/api/chat/route.ts`
 
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
   const session = await auth.api.getSession({ headers: req.headers });
   if (!session?.user) return new Response("Unauthorized", { status: 401 });
 
-  // Per-user rate limit (independent of cost — prevents abuse)
+  // Per-user rate limit (independent of cost: prevents abuse)
   const rl = await ratelimit.limit(`chat:${session.user.id}`);
   if (!rl.success) return new Response("Rate limit exceeded", { status: 429 });
 
@@ -90,7 +90,7 @@ export async function POST(req: Request) {
     model: anthropic("claude-sonnet-4-6"),
     system: "You are a helpful assistant. Be concise.",
     messages: convertToCoreMessages(messages),
-    maxTokens: 1024, // hard cap — protects against runaway responses
+    maxTokens: 1024, // hard cap: protects against runaway responses
   });
 
   return result.toDataStreamResponse();
@@ -140,7 +140,7 @@ export function Chat() {
 
 ## Structured outputs (the right way to call an LLM as an API)
 
-When the LLM should return data (not prose), use `generateObject` with a Zod schema — never parse JSON from a chat response yourself.
+When the LLM should return data (not prose), use `generateObject` with a Zod schema: never parse JSON from a chat response yourself.
 
 ```ts
 import { generateObject } from "ai";
@@ -176,7 +176,7 @@ export async function extractInvoice(imageUrl: string) {
 }
 ```
 
-Zod validates the model's output — invalid responses throw, no try/catch JSON parsing.
+Zod validates the model's output: invalid responses throw, no try/catch JSON parsing.
 
 ---
 
@@ -231,13 +231,13 @@ export async function indexDocument(opts: {
   content: string;
   source: string;
 }) {
-  // Chunk long content — embedding models have token limits.
+  // Chunk long content: embedding models have token limits.
   // Simple 1000-char chunks with 200-char overlap. Use a real chunker (e.g. langchain text splitter) for production.
   const chunks = chunkText(opts.content, 1000, 200);
 
   for (const chunk of chunks) {
     const { embedding } = await embed({ model: EMBEDDING_MODEL, value: chunk });
-    // Prisma can't insert vector via the typed client (Unsupported field) — use raw SQL
+    // Prisma can't insert vector via the typed client (Unsupported field): use raw SQL
     await db.$executeRaw`
       INSERT INTO "Document" (id, "organizationId", source, title, content, embedding, "createdAt")
       VALUES (
@@ -336,7 +336,7 @@ export async function POST(req: Request) {
 
 ### Why credit packs over subscriptions for AI
 
-In 2026, AI-app billing has shifted. Subscriptions ($20/month) hide cost from heavy users and over-charge light ones. **Credit packs** (one-time purchases — $5 for 100 credits, $20 for 500) align cost with usage and have eaten the AI-indie market.
+In 2026, AI-app billing has shifted. Subscriptions ($20/month) hide cost from heavy users and over-charge light ones. **Credit packs** (one-time purchases: $5 for 100 credits, $20 for 500) align cost with usage and have eaten the AI-indie market.
 
 Use one or the other depending on the project:
 
@@ -471,7 +471,7 @@ export async function POST(req: NextRequest) {
     const packId = session.metadata?.packId;
 
     if (userId && credits > 0) {
-      // Idempotency — don't double-credit on webhook retries
+      // Idempotency: don't double-credit on webhook retries
       const existing = await db.creditTransaction.findFirst({
         where: { stripeId: session.id },
       });
@@ -506,7 +506,7 @@ Before shipping any AI feature, confirm:
 - [ ] System prompt + retrieved context capped (don't blow up on a 10MB document)
 - [ ] Embedding job throttled (don't index 100k chunks in one request)
 - [ ] Webhook handler is idempotent (Stripe retries on 5xx)
-- [ ] You're using the smallest model that produces acceptable quality — verify with eval before defaulting to Opus
+- [ ] You're using the smallest model that produces acceptable quality: verify with eval before defaulting to Opus
 
 ---
 

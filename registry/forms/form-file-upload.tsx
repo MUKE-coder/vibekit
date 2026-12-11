@@ -18,7 +18,7 @@ import { uploadFile, UploadError } from "@/lib/upload-file";
 
 /**
  * Drag-drop FILE upload field bound to React Hook Form. The companion
- * for `image-upload` — same upload mechanics, but optimised for arbitrary
+ * for `image-upload`: same upload mechanics, but optimised for arbitrary
  * file types (PDFs, documents, archives) and storing just the {key, url}
  * pair in form state.
  *
@@ -52,7 +52,7 @@ interface FormFileUploadProps {
   description?: React.ReactNode;
   /** Sign endpoint that returns { url, key, publicUrl }. */
   endpoint: string;
-  /** MIME types CSV — what the browser will allow in its picker. */
+  /** MIME types CSV: what the browser will allow in its picker. */
   accept?: string;
   /** Max single-file size in megabytes. Default: 20. */
   maxSizeMb?: number;
@@ -138,7 +138,7 @@ function FileUploadInner({
     const files = Array.from(filesList);
     // `items` is captured at render time and does NOT update between awaits in
     // this loop, so `onChange([...items, entry])` per iteration would overwrite
-    // the previous file instead of appending. Accumulate locally instead —
+    // the previous file instead of appending. Accumulate locally instead: 
     // dropping 3 files must keep all 3 in form state.
     const accumulated: UploadedFile[] = [...items];
 

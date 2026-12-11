@@ -11,7 +11,7 @@ interface AvatarProps extends React.ComponentProps<typeof ShadAvatar> {
   name: string;
   /** Optional explicit initials override (max 2 chars). Defaults to deriving from `name`. */
   initials?: string;
-  /** Optional status indicator (e.g. "online" / "away") — small dot on bottom-right. */
+  /** Optional status indicator (e.g. "online" / "away"): small dot on bottom-right. */
   status?: "online" | "away" | "busy" | "offline" | null;
   /** Visual size token. Default: md. */
   size?: "xs" | "sm" | "md" | "lg" | "xl";
@@ -43,7 +43,7 @@ function deriveInitials(name: string): string {
 
 /**
  * Drop-in Avatar with auto-initials fallback and an optional status dot.
- * Wraps the shadcn primitive — same API surface, but you don't write the
+ * Wraps the shadcn primitive: same API surface, but you don't write the
  * fallback boilerplate at every call site.
  */
 export function Avatar({
@@ -78,7 +78,7 @@ export function Avatar({
 interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Maximum visible avatars before showing a `+N` count. Default: 4. */
   max?: number;
-  /** Avatars to display — pass the children as `<Avatar>` nodes. */
+  /** Avatars to display: pass the children as `<Avatar>` nodes. */
   children: React.ReactNode;
   size?: AvatarProps["size"];
 }

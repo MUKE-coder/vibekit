@@ -18,7 +18,7 @@
       "name": "confirm-dialog",
       "type": "registry:component",
       "title": "ConfirmDialog (imperative)",
-      "description": "Imperative `await confirm({ title, description })` API backed by AlertDialog. Drop the provider at the app root, then call useConfirm() from anywhere — no JSX boilerplate.",
+      "description": "Imperative `await confirm({ title, description })` API backed by AlertDialog. Drop the provider at the app root, then call useConfirm() from anywhere: no JSX boilerplate.",
       "registryDependencies": ["alert-dialog"],
       "files": [
         {
@@ -122,7 +122,7 @@
       "name": "tooltip",
       "type": "registry:component",
       "title": "Tooltip (standardised wrapper)",
-      "description": "Wraps the shadcn Tooltip primitives — consistent delay, sizing, alignment. Replaces the four-component boilerplate at every call site. Re-exports TooltipProvider for one-import convenience.",
+      "description": "Wraps the shadcn Tooltip primitives: consistent delay, sizing, alignment. Replaces the four-component boilerplate at every call site. Re-exports TooltipProvider for one-import convenience.",
       "registryDependencies": ["tooltip"],
       "files": [
         {

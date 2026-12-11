@@ -11,7 +11,7 @@ import { db } from "@/lib/db";
  * Verifies the app can reach its backing services (DB + Redis). Returns
  * 200 with the per-check status when all pass, 503 when any fail. Use
  * this for orchestrator readiness probes (Kubernetes, Vercel cron
- * guards) — separate from `healthz` (liveness only).
+ * guards): separate from `healthz` (liveness only).
  *
  * If your project doesn't use Redis, delete the redis block. If it adds
  * another dependency (Resend, S3, etc.), append another check below.

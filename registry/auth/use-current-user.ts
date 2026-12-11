@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
  * Defaults to the Better Auth endpoint at `/api/auth/get-session`. Override
  * via the `endpoint` option if your auth client uses a different path.
  *
- * Cached forever in React Query until invalidated — most apps will want to
+ * Cached forever in React Query until invalidated: most apps will want to
  * invalidate after sign-in / sign-out using `queryClient.invalidateQueries({ queryKey: ["session"] })`.
  */
 

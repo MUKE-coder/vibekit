@@ -14,7 +14,7 @@ declare module "*/generated/prisma" {
    * Shape of the callback Prisma hands to a `query` extension. Typed precisely
    * (rather than left as `unknown`) so that primitives destructuring
    * `{ model, operation, args, query }` are checked instead of silently
-   * degrading to `any` — that degradation would hide the exact class of bug
+   * degrading to `any`: that degradation would hide the exact class of bug
    * this harness exists to catch.
    */
   export interface OperationContext {
@@ -62,7 +62,7 @@ declare module "*/generated/prisma" {
     type PrismaClientKnownRequestError = Error & { code?: string; meta?: Record<string, unknown> };
     type Middleware = (params: unknown, next: (params: unknown) => Promise<unknown>) => Promise<unknown>;
     type TransactionClient = Omit<PrismaClient, "$transaction" | "$connect" | "$disconnect">;
-    /** JSON null sentinels — real Prisma exports these as runtime values. */
+    /** JSON null sentinels: real Prisma exports these as runtime values. */
     const JsonNull: unique symbol;
     const DbNull: unique symbol;
     const AnyNull: unique symbol;

@@ -10,7 +10,7 @@ import { useEffect, useRef } from "react";
  *   useEventListener("click", onClick, buttonRef);             // element ref
  *   useEventListener("scroll", onScroll, undefined, { passive: true });
  *
- * The callback is captured in a ref so consumers don't need to memoise it —
+ * The callback is captured in a ref so consumers don't need to memoise it: 
  * the listener stays attached across re-renders and always calls the latest fn.
  */
 

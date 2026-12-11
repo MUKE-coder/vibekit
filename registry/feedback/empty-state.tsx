@@ -2,11 +2,11 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Optional icon / illustration. Use an image or React node — not a bare Lucide icon (per the framework's image-first rule). */
+  /** Optional icon / illustration. Use an image or React node: not a bare Lucide icon (per the framework's image-first rule). */
   icon?: React.ReactNode;
   title: string;
   description?: string;
-  /** Primary CTA — usually a `<Button>`. */
+  /** Primary CTA: usually a `<Button>`. */
   action?: React.ReactNode;
   /** Secondary CTA. */
   secondaryAction?: React.ReactNode;

@@ -13,7 +13,7 @@ import { createHmac, timingSafeEqual } from "crypto";
  *   });
  *   if (!isValid) return new Response("Bad signature", { status: 401 });
  *
- * Stripe is special — its SDK has `stripe.webhooks.constructEvent()`
+ * Stripe is special: its SDK has `stripe.webhooks.constructEvent()`
  * which handles timestamp + replay protection. Use that for Stripe and
  * this helper for everything else.
  *
@@ -58,7 +58,7 @@ export function verifyHmacSignature({
 
   const expected = createHmac(algorithm, secret).update(payload, "utf8").digest(encoding);
 
-  // Constant-time comparison — guards against timing-attack signature leaks
+  // Constant-time comparison: guards against timing-attack signature leaks
   const a = Buffer.from(sig, encoding);
   const b = Buffer.from(expected, encoding);
   if (a.length !== b.length) return false;
@@ -66,7 +66,7 @@ export function verifyHmacSignature({
 }
 
 /**
- * Convenience wrapper that throws a 401 Response on failure — fits the
+ * Convenience wrapper that throws a 401 Response on failure: fits the
  * route-handler early-return style:
  *
  *   const body = await req.text();

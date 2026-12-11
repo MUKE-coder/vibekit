@@ -9,7 +9,7 @@ import { buildPrismaWhere, buildPrismaOrderBy } from "@/lib/build-prisma-where";
  * Bundles the standard moves every list route needs: parse + validate the
  * incoming search params, build a Prisma `where` from the typed filter
  * schema, build an `orderBy`, run findMany + count in parallel, return
- * `{ data, total, page, pageSize, totalPages }` — the shape
+ * `{ data, total, page, pageSize, totalPages }`: the shape
  * `usePaginatedQuery` expects.
  *
  *   // app/api/invoices/route.ts
@@ -51,11 +51,11 @@ interface PrismaFindManyArgs {
 interface FetchTableOptions<S extends ZodSchema> {
   /** Zod schema for the query string. Must include `page`, `pageSize`, `sort`, `dir`, `q`. */
   schema: S;
-  /** Prisma `findMany` adapter — call your delegate here. */
+  /** Prisma `findMany` adapter: call your delegate here. */
   findMany: (args: PrismaFindManyArgs) => Promise<unknown[]>;
   /** Prisma `count` adapter. */
   count: (args: Pick<PrismaFindManyArgs, "where">) => Promise<number>;
-  /** buildPrismaWhere schema — keep this in sync with what the client sends. */
+  /** buildPrismaWhere schema: keep this in sync with what the client sends. */
   prismaSchema: Parameters<typeof buildPrismaWhere>[0]["schema"];
   /** Optional extra `where` clauses ANDed in (e.g. tenant scope). */
   baseWhere?: Record<string, unknown>;

@@ -16,7 +16,7 @@ async function version() {
 
 function usage() {
   log(`
-${bold("vibekit")} ${dim("— scaffold the VibeKit framework into a project")}
+${bold("vibekit")} ${dim(": scaffold the VibeKit framework into a project")}
 
 ${bold("Usage")}
   ${cyan("npx vibekit init")} ${dim("[options]")}
@@ -44,7 +44,7 @@ ${bold("Examples")}
 `);
 }
 
-/** Minimal flag parser — avoids a dependency for six options. */
+/** Minimal flag parser: avoids a dependency for six options. */
 function parseArgs(argv) {
   const options = { _: [] };
 

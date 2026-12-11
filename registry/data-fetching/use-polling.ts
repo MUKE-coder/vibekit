@@ -77,7 +77,7 @@ export function usePolling(
 
 /**
  * Run a callback on an interval, pausing on hidden tabs. Use when you
- * don't have a React Query key — e.g. WebSocket health checks, raw fetch
+ * don't have a React Query key: e.g. WebSocket health checks, raw fetch
  * loops, periodic side effects.
  */
 export function usePollingFn(

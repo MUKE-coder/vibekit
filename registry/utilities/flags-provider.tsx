@@ -18,7 +18,7 @@ import type { FlagsSnapshot } from "@/lib/feature-flags";
  *   // any client component:
  *   const enabled = useFlag("newPricing");
  *
- * Server-only `isEnabled(...)` calls do NOT need a provider — they read
+ * Server-only `isEnabled(...)` calls do NOT need a provider: they read
  * env + the evaluate() callback directly.
  */
 

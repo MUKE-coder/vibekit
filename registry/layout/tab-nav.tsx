@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /**
  * URL-synced tab navigation for detail-page sections. Two modes:
  *
- * 1) **Pathname mode** — each tab has its own route (`/invoices/[id]/overview`,
+ * 1) **Pathname mode**: each tab has its own route (`/invoices/[id]/overview`,
  *    `/invoices/[id]/activity`). The active tab matches the URL pathname.
  *    Use real `<Link>` navigation; the layout component matches the slug
  *    to figure out which tab is active.
@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
  *        ]}
  *      />
  *
- * 2) **Query-param mode** — single page; tabs swap via `?tab=` search param
+ * 2) **Query-param mode**: single page; tabs swap via `?tab=` search param
  *    so back-button works and the URL is shareable.
  *
  *      <TabNav
@@ -42,7 +42,7 @@ export interface TabItem {
   badge?: string | number;
   /** Hide the tab entirely (handy for role-based filtering). */
   hidden?: boolean;
-  /** Disable the tab — renders but isn't clickable. */
+  /** Disable the tab: renders but isn't clickable. */
   disabled?: boolean;
 }
 

@@ -23,7 +23,7 @@
       "name": "use-presence",
       "type": "registry:hook",
       "title": "usePresence (Upstash Redis-backed)",
-      "description": "Active-viewer presence — beats a heartbeat endpoint on a configurable interval AND when the tab regains focus, polls a members endpoint for the live list. Returns `{ users, others, isLoading }`. Server endpoints sketched in the file's JSDoc.",
+      "description": "Active-viewer presence: beats a heartbeat endpoint on a configurable interval AND when the tab regains focus, polls a members endpoint for the live list. Returns `{ users, others, isLoading }`. Server endpoints sketched in the file's JSDoc.",
       "dependencies": ["@tanstack/react-query"],
       "files": [
         {
@@ -37,7 +37,7 @@
       "name": "use-channel",
       "type": "registry:hook",
       "title": "useChannel (transport-agnostic pub/sub)",
-      "description": "Subscribe / publish on a named realtime channel, backed by `useSseChannel` for ingress and a configurable POST endpoint for egress. Returns `{ subscribe(event, handler), publish(event, data) }` — handler-based, multiple event types per channel. Foundation for typing, comments, live cursors, lock takeovers.",
+      "description": "Subscribe / publish on a named realtime channel, backed by `useSseChannel` for ingress and a configurable POST endpoint for egress. Returns `{ subscribe(event, handler), publish(event, data) }`: handler-based, multiple event types per channel. Foundation for typing, comments, live cursors, lock takeovers.",
       "registryDependencies": ["MUKE-coder/vibekit/sse-channel"],
       "files": [
         {
@@ -65,7 +65,7 @@
       "name": "collaborative-lock",
       "type": "registry:component",
       "title": "useCollaborativeLock + <LockBanner> + <LockBadge>",
-      "description": "Soft-lock primitive for collaborative documents. `useCollaborativeLock(channel, { me })` returns `{ state, holder, acquire, release, takeover }`. `<LockBanner>` shows 'Alice is editing — Take over' to others; `<LockBadge>` shows the holder in a row/list.",
+      "description": "Soft-lock primitive for collaborative documents. `useCollaborativeLock(channel, { me })` returns `{ state, holder, acquire, release, takeover }`. `<LockBanner>` shows 'Alice is editing: Take over' to others; `<LockBadge>` shows the holder in a row/list.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["button", "MUKE-coder/vibekit/use-channel"],
       "files": [
@@ -80,7 +80,7 @@
       "name": "activity-broadcast",
       "type": "registry:lib",
       "title": "defineActivityBroadcaster (parallel-sink fanout)",
-      "description": "Server-side helper. `defineActivityBroadcaster({ publish, persist, notify, onError })` returns a single `broadcast(event)` you call from any mutation. Fans the event out to SSE, the database, and the notification system in parallel via Promise.allSettled — one sink failing doesn't block the others.",
+      "description": "Server-side helper. `defineActivityBroadcaster({ publish, persist, notify, onError })` returns a single `broadcast(event)` you call from any mutation. Fans the event out to SSE, the database, and the notification system in parallel via Promise.allSettled: one sink failing doesn't block the others.",
       "files": [
         {
           "path": "activity-broadcast.ts",

@@ -75,7 +75,7 @@ export function useSseChannel(
         backoff = initialBackoffMs;
       });
 
-      // Generic event listener — captures every typed event the server emits
+      // Generic event listener: captures every typed event the server emits
       const handler = (e: Event) => {
         const me = e as MessageEvent;
         // Ignore the heartbeat

@@ -49,7 +49,7 @@ interface DataTableToolbarProps {
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
 
-  /** Faceted filter buttons — each opens a multi-select dropdown. */
+  /** Faceted filter buttons: each opens a multi-select dropdown. */
   facets?: ToolbarFacet[];
 
   /** Column-visibility toggles. */
@@ -58,7 +58,7 @@ interface DataTableToolbarProps {
   /** Called when the export button is clicked. Omit to hide the button. */
   onExport?: () => void;
 
-  /** Called when the user clicks "Reset" — visible when any filter is active. */
+  /** Called when the user clicks "Reset": visible when any filter is active. */
   onReset?: () => void;
 
   /** Additional action buttons (e.g. "New invoice"). Rendered on the right. */

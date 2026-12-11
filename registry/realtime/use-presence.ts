@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 /**
- * "Who's looking at this record right now?" — Upstash-Redis-backed
+ * "Who's looking at this record right now?": Upstash-Redis-backed
  * presence. Pair with two trivial API routes you supply:
  *
  *   POST /api/presence/heartbeat → upserts `<channel>:<userId>` with a TTL
@@ -22,10 +22,10 @@ import { useQuery } from "@tanstack/react-query";
  * presence events into your existing SSE channel and skip polling
  * (`enablePolling: false`).
  *
- * SERVER ROUTE SKETCHES (your impl details — Redis key pattern below):
+ * SERVER ROUTE SKETCHES (your impl details: Redis key pattern below):
  *
  *   // POST /api/presence/heartbeat
- *   const ttl = 30; // seconds — should be 2x heartbeatMs
+ *   const ttl = 30; // seconds: should be 2x heartbeatMs
  *   await redis.set(`presence:${channel}:${me.id}`, JSON.stringify(me), { ex: ttl });
  *
  *   // GET /api/presence?channel=...
@@ -43,7 +43,7 @@ export interface PresenceUser {
 interface UsePresenceOptions {
   /** Unique channel id (e.g. `invoice:${id}`). */
   channel: string;
-  /** This user — sent on every heartbeat. Pass `null` to observe without joining. */
+  /** This user: sent on every heartbeat. Pass `null` to observe without joining. */
   me: PresenceUser | null;
   /** Heartbeat endpoint. Default: "/api/presence/heartbeat". */
   heartbeatEndpoint?: string;
@@ -53,7 +53,7 @@ interface UsePresenceOptions {
   heartbeatMs?: number;
   /** Member-list poll interval (ms). Default: 5000. */
   pollMs?: number;
-  /** Disable polling — use this if you push presence over SSE/WebSocket. */
+  /** Disable polling: use this if you push presence over SSE/WebSocket. */
   enablePolling?: boolean;
 }
 
@@ -69,7 +69,7 @@ export function usePresence(options: UsePresenceOptions) {
   } = options;
 
   // Callers pass `me` as an inline object literal, so it's a new identity every
-  // render. Keep it in a ref and depend on its primitive fields (below) —
+  // render. Keep it in a ref and depend on its primitive fields (below): 
   // otherwise the heartbeat effect tears down and re-runs on every render,
   // firing a POST per render instead of one every `heartbeatMs`.
   const meRef = useRef(me);
@@ -77,7 +77,7 @@ export function usePresence(options: UsePresenceOptions) {
   const meId = me?.id;
   const meName = me?.name;
 
-  // Heartbeat — fires immediately on mount, then on an interval, and on focus
+  // Heartbeat: fires immediately on mount, then on an interval, and on focus
   useEffect(() => {
     if (!meId) return;
 
@@ -112,7 +112,7 @@ export function usePresence(options: UsePresenceOptions) {
     // object from meRef so a changed avatar still ships on the next beat.
   }, [channel, meId, meName, heartbeatEndpoint, heartbeatMs]);
 
-  // Member list — React Query so it integrates with the rest of the cache.
+  // Member list: React Query so it integrates with the rest of the cache.
   // WHY a stable key + refetchInterval: keying on a ticking counter minted a
   // brand-new cache entry every poll, so `data` was undefined on each new key
   // (the avatar list blanked and refilled every 5s) and the cache grew forever.

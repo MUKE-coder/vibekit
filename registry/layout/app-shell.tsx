@@ -76,7 +76,7 @@ export function AppShell({
 
   // useMediaQuery returns `false` on the server and on the first client render,
   // so branching on it directly rendered the DESKTOP sidebar on mobile's first
-  // paint — i.e. no nav at all, since that <aside> is `hidden md:block`. Until
+  // paint: i.e. no nav at all, since that <aside> is `hidden md:block`. Until
   // the query resolves, `isMobile` is undefined and we render BOTH shells; their
   // existing `md:block` / `md:hidden` classes pick the right one with zero JS,
   // so the markup is identical on server and client (no hydration mismatch).
@@ -86,7 +86,7 @@ export function AppShell({
   }, []);
   const isMobile = resolved ? matchesMobile : undefined;
 
-  // Close mobile drawer on route changes (best-effort — listens for popstate + clicks)
+  // Close mobile drawer on route changes (best-effort: listens for popstate + clicks)
   React.useEffect(() => {
     if (!mobileOpen) return;
     const close = () => setMobileOpen(false);
@@ -107,7 +107,7 @@ export function AppShell({
       }}
     >
       <div className={cn("flex min-h-screen w-full bg-background", className)}>
-        {/* Desktop sidebar — also rendered while isMobile is unknown (CSS hides it under md) */}
+        {/* Desktop sidebar: also rendered while isMobile is unknown (CSS hides it under md) */}
         {isMobile !== true && (
           <aside
             style={{ width: sidebarWidth }}
@@ -117,7 +117,7 @@ export function AppShell({
           </aside>
         )}
 
-        {/* Mobile drawer — also rendered while isMobile is unknown (CSS hides it at md+) */}
+        {/* Mobile drawer: also rendered while isMobile is unknown (CSS hides it at md+) */}
         {isMobile !== false && (
           <>
             {mobileOpen && (

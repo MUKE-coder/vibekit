@@ -3,12 +3,12 @@ import { ZodError, type ZodSchema, type z } from "zod";
 
 /**
  * Server-side helper to validate a request body against a Zod schema. Returns
- * either typed data OR a 422 NextResponse with field errors — caller picks
+ * either typed data OR a 422 NextResponse with field errors: caller picks
  * the branch that matches its routing style.
  *
  * Two usage patterns:
  *
- * 1) Throw-on-error style (preferred — pair with a route-level error handler):
+ * 1) Throw-on-error style (preferred: pair with a route-level error handler):
  *
  *      const body = await parseRequestBody(req, ContactSchema);
  *      // body is fully typed here

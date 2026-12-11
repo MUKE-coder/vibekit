@@ -33,7 +33,7 @@ interface UsePaginatedQueryOptions<T> {
   queryFn: () => Promise<Page<T>>;
   /** Current page (1-indexed). */
   page: number;
-  /** Page size — informational here; the queryFn is responsible for it. */
+  /** Page size: informational here; the queryFn is responsible for it. */
   pageSize: number;
   /** Called by `setPage` / `nextPage` / `prevPage` so the caller can update URL state. */
   onPageChange: (page: number) => void;

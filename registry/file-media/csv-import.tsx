@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils";
  *     }}
  *   />
  *
- * The wizard runs in the browser — no upload until the user clicks
+ * The wizard runs in the browser: no upload until the user clicks
  * "Import N rows". Rejects with row + error info per bad row so the
  * user can re-export and re-try.
  */
@@ -179,7 +179,7 @@ export function CsvImport({ fields, onImport, ignoreExtraColumns = true, classNa
                     <SelectValue placeholder="Choose column…" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="__none__">— don&apos;t import —</SelectItem>
+                    <SelectItem value="__none__">: don&apos;t import: </SelectItem>
                     {headers.map((h) => (
                       <SelectItem key={h} value={h}>
                         {h}
@@ -362,7 +362,7 @@ function UploadZone({ file, onFile }: { file: File | null; onFile: (f: File) => 
 }
 
 /**
- * Minimal CSV parser — handles quoted fields, embedded quotes (`""`),
+ * Minimal CSV parser: handles quoted fields, embedded quotes (`""`),
  * and Windows line endings. For most realistic exports this is fine;
  * upgrade to `papaparse` if you need RFC 4180 edge cases.
  */

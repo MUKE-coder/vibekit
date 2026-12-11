@@ -17,7 +17,7 @@ interface RoleGateProps {
  * - Returns `fallback` (or null) while loading / unauthenticated / unauthorised
  * - Empty `roles` array means "any signed-in user"
  *
- * Server-side gating should still happen in API routes / server components —
+ * Server-side gating should still happen in API routes / server components: 
  * this is a UI affordance, not a security boundary.
  */
 export function RoleGate({ roles, fallback = null, children }: RoleGateProps) {

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Throttle a value — emits the latest `value` at most once per `interval` ms.
+ * Throttle a value: emits the latest `value` at most once per `interval` ms.
  * Useful for animation-frame–rate measurements (scroll position, mouse coords).
  */
 export function useThrottle<T>(value: T, interval = 100): T {
@@ -35,7 +35,7 @@ export function useThrottle<T>(value: T, interval = 100): T {
 }
 
 /**
- * Throttle a callback — invoked at most once per `interval` ms.
+ * Throttle a callback: invoked at most once per `interval` ms.
  * Leading-edge by default (fires immediately on first call).
  */
 export function useThrottledCallback<Args extends unknown[]>(

@@ -25,7 +25,7 @@ interface SearchInputProps extends Omit<React.InputHTMLAttributes<HTMLInputEleme
 
 /**
  * Standardised search box with a leading icon, optional spinner, clear
- * button, and a keyboard-shortcut hint slot. Pure UI — pair with your
+ * button, and a keyboard-shortcut hint slot. Pure UI: pair with your
  * own debounced state or `useDebouncedQuery` for the fetch.
  *
  *   <SearchInput

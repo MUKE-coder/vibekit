@@ -98,7 +98,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
   } as never);
 
   if (error) {
-    throw new Error(`sendEmail failed: ${error.name} — ${error.message}`);
+    throw new Error(`sendEmail failed: ${error.name}: ${error.message}`);
   }
 
   return { id: data?.id ?? null, sent: true };

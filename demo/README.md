@@ -1,4 +1,4 @@
-# VibeKit Demo — Smoke Test App
+# VibeKit Demo: Smoke Test App
 
 A Next.js 16 app that **installs and exercises every VibeKit primitive** so we can catch install-time / runtime breakage before users do.
 
@@ -8,7 +8,7 @@ A Next.js 16 app that **installs and exercises every VibeKit primitive** so we c
 
 The audit pass found 22 bugs that only show up at install time / first render. Going forward, every primitive change should pass through this app before we tag a release.
 
-## Pages — what each one exercises
+## Pages: what each one exercises
 
 | Page | Route | Primitives exercised |
 |---|---|---|
@@ -20,9 +20,9 @@ The audit pass found 22 bugs that only show up at install time / first render. G
 | **Invoices** | `/invoices` | `export-to-csv`, `export-to-excel`, `print-button`, `invoice-pdf` (download route), `report-builder` (download route), `stripe-webhook-handler`, `billing-portal` |
 | **Realtime room** | `/room/[id]` | `sse-channel`, `use-channel`, `use-presence`, `typing-indicator`, `collaborative-lock`, `live-cursors`, `comments-thread`, `activity-broadcast` |
 | **⌘K palette** | global | `global-search`, `use-keyboard-shortcuts`, `command-palette` (legacy) |
-| **Settings — profile** | `/settings/profile` | `field`, `form-combobox`, `form-date-picker`, all `zod-schemas`, `feature-flags` + `flags-provider` |
-| **Settings — security** | `/settings/security` | `two-factor-setup`, `device-list`, `impersonation` (admin), `data-export`, `account-deletion` |
-| **Settings — notifications** | `/settings/notifications` | `notification-preferences`, `digest-scheduler` (queue) |
+| **Settings: profile** | `/settings/profile` | `field`, `form-combobox`, `form-date-picker`, all `zod-schemas`, `feature-flags` + `flags-provider` |
+| **Settings: security** | `/settings/security` | `two-factor-setup`, `device-list`, `impersonation` (admin), `data-export`, `account-deletion` |
+| **Settings: notifications** | `/settings/notifications` | `notification-preferences`, `digest-scheduler` (queue) |
 | **Auth flows** | `/sign-in`, `/sign-up`, `/verify` | `auth-guard`, `role-gate`, `require-auth`, `require-role`, `use-current-user`, `use-permissions`, `use-session-refresh`, `email-verification`, `reset-password-email`, `invoice-email`, `react-email-templates`, `send-email` |
 | **Maintenance** | `/_maintenance` | `maintenance-mode` |
 | **API: healthz/readyz** | `/api/healthz`, `/api/readyz` | `health-endpoints`, `rate-limit`, `idempotency`, `webhook-verifier`, `security-headers`, `monitoring`, `env-validator`, `db`, `tenant-scope`, `audit-log`, `soft-delete`, `cache-redis`, `use-swr-cache`, `notify`, `background-jobs`, `seed-factory`, `input-sanitizer`, `api-client`, `query-keys`, `use-optimistic-mutation`, `use-polling`, `prefetch-on-hover` |
@@ -56,10 +56,10 @@ When all six pass on `main`, tag a release.
 
 ## Not in scope for the smoke test
 
-- Visual polish — pages can be ugly, just functional.
-- Real auth — Better Auth is mocked with a static user.
-- Real Stripe — webhooks are mocked with the signature verifier.
-- Real Upstash — uses a mock client when env vars are missing.
+- Visual polish: pages can be ugly, just functional.
+- Real auth: Better Auth is mocked with a static user.
+- Real Stripe: webhooks are mocked with the signature verifier.
+- Real Upstash: uses a mock client when env vars are missing.
 
 ## Phased build
 
