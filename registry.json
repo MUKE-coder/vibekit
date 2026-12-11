@@ -19,6 +19,7 @@
     "registry/charts/registry.json",
     "registry/notifications/registry.json",
     "registry/payments/registry.json",
-    "registry/realtime/registry.json"
+    "registry/realtime/registry.json",
+    "registry/ai/registry.json"
   ]
 }

@@ -32,7 +32,13 @@ import { randomBytes, randomUUID } from "node:crypto";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 
-import { parseExample, parseEnvFile, isUnset, DEPLOY_MODES } from "./setup-env.mjs";
+import {
+  parseExample,
+  parseEnvFile,
+  isUnset,
+  looksLikePlaceholder,
+  DEPLOY_MODES,
+} from "./setup-env.mjs";
 
 const CWD = process.cwd();
 const EXAMPLE = path.join(CWD, ".env.example");
@@ -341,6 +347,19 @@ function buildPlan(state, overrides = {}) {
       if (s.deploy === "generate") {
         return { name: s.name, mode: "generate", shown: "a new random secret", note: "fresh for production" };
       }
+      // Not in .env.local, but .env.example ships a real default. That default
+      // IS the intended production value, so push it. Skipping it was a bug:
+      // a variable like AI_DEFAULT_MODEL has a default in the example file and
+      // throws when absent, so the app built fine and failed on first use.
+      if (!set && s.example && !looksLikePlaceholder(s.example)) {
+        return {
+          name: s.name,
+          mode: "default",
+          shown: s.secret ? "hidden" : preview(s.example),
+          note: "default from .env.example",
+        };
+      }
+
       if (!set) {
         return { name: s.name, mode: "absent", shown: "not set locally", note: s.required ? "required" : "optional" };
       }
@@ -456,7 +475,9 @@ async function orchestrate(plan, state, emit) {
     let value;
     if (item.mode === "url") value = plan.productionUrl;
     else if (item.mode === "generate") value = randomBytes(32).toString("base64");
-    else value = state.current[item.name];
+    else if (item.mode === "default") {
+      value = state.specs.find((s) => s.name === item.name)?.example;
+    } else value = state.current[item.name];
 
     if (value === undefined || value === "") {
       skipped.push(item.name);

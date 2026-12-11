@@ -126,6 +126,19 @@
       ]
     },
     {
+      "name": "db-provider",
+      "type": "registry:lib",
+      "title": "resolveDatabaseUrls + auditDatabaseConfig",
+      "description": "Resolves the Postgres connection strings for Neon, Vercel Postgres, Supabase or plain Postgres, chosen by DATABASE_PROVIDER, and refuses the two configurations that break: a direct connection at runtime, which exhausts the connection limit under serverless load, and a pooled connection for migrations, which cannot hold the advisory lock so migrations half-apply. Names the variable to set and where to find it.",
+      "files": [
+        {
+          "path": "db-provider.ts",
+          "type": "registry:lib",
+          "target": "~/lib/db-provider.ts"
+        }
+      ]
+    },
+    {
       "name": "tenant-scope",
       "type": "registry:lib",
       "title": "scopedDb (multi-tenant Prisma extension)",

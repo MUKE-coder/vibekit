@@ -369,7 +369,9 @@ describe("vibekit CLI", () => {
         cwd: d,
         env: { ...process.env, NO_COLOR: "1" },
       });
-      assert.match(res.stdout, /8 variables annotated/);
+      // Asserting the behaviour, not the count: the template grows as providers
+      // are added, and a hardcoded number just breaks this test when it does.
+      assert.match(res.stdout, /^ok .env\.example: \d+ variables annotated/m);
     } finally {
       await rm(d, { recursive: true, force: true });
     }

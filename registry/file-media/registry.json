@@ -113,6 +113,111 @@
           "target": "~/components/dropzone.tsx"
         }
       ]
+    },
+    {
+      "name": "storage-types",
+      "type": "registry:lib",
+      "title": "Storage adapter contract",
+      "description": "The types and helpers every storage adapter implements, in their own file so an adapter can import them without a cycle back through `@/lib/storage`. Installed automatically with any storage provider.",
+      "files": [
+        {
+          "path": "storage-types.ts",
+          "type": "registry:lib",
+          "target": "~/lib/storage-types.ts"
+        }
+      ]
+    },
+    {
+      "name": "storage",
+      "type": "registry:lib",
+      "title": "put + remove + publicUrl (provider-agnostic)",
+      "description": "One upload API over UploadThing, R2, S3, Cloudinary and Vercel Blob, chosen by STORAGE_PROVIDER. Adapters are imported lazily, so you install only the SDK you use and the other four never enter the bundle. The key put() returns is authoritative: UploadThing and Cloudinary mint their own.",
+      "registryDependencies": [
+        "MUKE-coder/vibekit/storage-types",
+        "MUKE-coder/vibekit/storage-uploadthing"
+      ],
+      "files": [
+        {
+          "path": "storage.ts",
+          "type": "registry:lib",
+          "target": "~/lib/storage.ts"
+        }
+      ]
+    },
+    {
+      "name": "storage-uploadthing",
+      "type": "registry:lib",
+      "title": "UploadThing storage adapter (default)",
+      "description": "The default backend, because it needs no bucket, no CORS rules and no IAM policy: set a token and upload. Mints its own key, so the key you pass is a filename hint and the returned key is the one to persist.",
+      "dependencies": ["uploadthing"],
+      "registryDependencies": ["MUKE-coder/vibekit/storage-types"],
+      "files": [
+        {
+          "path": "storage-uploadthing.ts",
+          "type": "registry:lib",
+          "target": "~/lib/storage-uploadthing.ts"
+        }
+      ]
+    },
+    {
+      "name": "storage-r2",
+      "type": "registry:lib",
+      "title": "Cloudflare R2 storage adapter",
+      "description": "S3-compatible, with the two differences that break people: the endpoint is per-account and the region must be the literal string \"auto\". A real region produces a signature error that reads like wrong credentials. Requires R2_PUBLIC_BASE_URL, since an R2 bucket has no public URL until you attach a domain.",
+      "dependencies": ["@aws-sdk/client-s3"],
+      "registryDependencies": ["MUKE-coder/vibekit/storage-types"],
+      "files": [
+        {
+          "path": "storage-r2.ts",
+          "type": "registry:lib",
+          "target": "~/lib/storage-r2.ts"
+        }
+      ]
+    },
+    {
+      "name": "storage-s3",
+      "type": "registry:lib",
+      "title": "Amazon S3 storage adapter",
+      "description": "Honours the key you pass. Sets no ACL on purpose: public-read ACLs are rejected outright on buckets created since 2023, and setting one is the usual reason a tutorial upload fails on a new bucket. Omits credentials entirely when absent so the instance role is used.",
+      "dependencies": ["@aws-sdk/client-s3"],
+      "registryDependencies": ["MUKE-coder/vibekit/storage-types"],
+      "files": [
+        {
+          "path": "storage-s3.ts",
+          "type": "registry:lib",
+          "target": "~/lib/storage-s3.ts"
+        }
+      ]
+    },
+    {
+      "name": "storage-cloudinary",
+      "type": "registry:lib",
+      "title": "Cloudinary storage adapter",
+      "description": "The one backend here that transforms as well as stores: resize, format and quality go in the URL. Encodes the resource type into the returned key, because an image and a video sharing an id are different objects and delete has to know which.",
+      "dependencies": ["cloudinary"],
+      "registryDependencies": ["MUKE-coder/vibekit/storage-types"],
+      "files": [
+        {
+          "path": "storage-cloudinary.ts",
+          "type": "registry:lib",
+          "target": "~/lib/storage-cloudinary.ts"
+        }
+      ]
+    },
+    {
+      "name": "storage-vercel-blob",
+      "type": "registry:lib",
+      "title": "Vercel Blob storage adapter",
+      "description": "Honours the key you pass, which makes it the simplest of these to reason about. Sets addRandomSuffix false deliberately: with the default on, the stored path is not the one you asked for and two uploads to one key silently become two objects.",
+      "dependencies": ["@vercel/blob"],
+      "registryDependencies": ["MUKE-coder/vibekit/storage-types"],
+      "files": [
+        {
+          "path": "storage-vercel-blob.ts",
+          "type": "registry:lib",
+          "target": "~/lib/storage-vercel-blob.ts"
+        }
+      ]
     }
   ]
 }

@@ -41,7 +41,7 @@ ABSOLUTE RULES
 3. ONE QUESTION AT A TIME. Ask a single question, then STOP and wait for the answer. Never a numbered list of questions.
 4. NEVER truncate file contents. Every file you write must be complete, working code.
 5. NEVER use "..." or "// rest of code here". Write the FULL file.
-6. ALWAYS use Prisma v7 + PostgreSQL. Never localStorage, never JSON files.
+6. ALWAYS use Prisma v7. PostgreSQL is the default and what every rule below assumes: Neon (default host), Vercel Postgres and Supabase are the same Postgres and the same Prisma client, so switching host is a connection string, not a code change. Install `db-provider` and read its docblock: a pooled connection at runtime and a DIRECT one for migrations, because getting that backwards exhausts connections under load in one direction and half-applies migrations in the other. MongoDB is supported but is NOT a drop-in swap: it needs a different Prisma provider, ObjectId ids and `db push` instead of migrations, so if the user asks for it, say that it changes the schema rules before you start. Never localStorage, never JSON files.
 7. NEVER use Prisma v6 patterns. Follow the Prisma v7 rules below EXACTLY.
 8. CHECK jb-components.md BEFORE writing auth, file upload, data table, checkout, blog, API docs, kanban boards, org/team UI, charts dashboards, multi-step forms, rich text editors, command palettes, notification centers, file managers, printable templates, ecommerce product grids, or SaaS pricing/billing/subscription/token UIs from scratch.
 9. FOLLOW design-style-guide.md EXACTLY for all visual decisions. Its tokens override the generic design system below.

@@ -81,7 +81,7 @@
 - **banner** | `MUKE-coder/vibekit/banner` | TRIGGERS: "announcement banner", "top-of-page alert", "dismissible info bar"
 - *CommandPalette (alternative)*: install from JB legacy `vibekit.desishub.com/r/command-palette.json`: for the multi-entity ⌘K palette use `global-search` from this registry.
 
-## 6. File & Media (7 items)
+## 6. File & Media (14 items)
 
 - **upload-file** | `MUKE-coder/vibekit/upload-file` | TRIGGERS: "upload file from browser", "XHR with progress + abort", "presigned PUT helper"
 - **image-upload** | `MUKE-coder/vibekit/image-upload` | TRIGGERS: "image upload with preview", "drag-drop image", "avatar uploader"
@@ -90,6 +90,13 @@
 - **gallery** | `MUKE-coder/vibekit/gallery` | TRIGGERS: "image gallery", "lightbox", "keyboard-navigated photo grid"
 - **csv-import** | `MUKE-coder/vibekit/csv-import` | TRIGGERS: "CSV import wizard", "upload → map → validate → import", "bulk import users from CSV"
 - **dropzone** | `MUKE-coder/vibekit/dropzone` | TRIGGERS: "drag-drop zone", "generic file picker with accept + max-size", "Dropzone component"
+- **storage** | `MUKE-coder/vibekit/storage` | TRIGGERS: "upload a file", "file storage", "swap storage provider", "put/remove/publicUrl", "one upload API"
+- **storage-types** | `MUKE-coder/vibekit/storage-types` | TRIGGERS: "storage adapter contract", "write a storage adapter"
+- **storage-uploadthing** | `MUKE-coder/vibekit/storage-uploadthing` | TRIGGERS: "UploadThing", "uploads with no bucket setup", "default file storage"
+- **storage-r2** | `MUKE-coder/vibekit/storage-r2` | TRIGGERS: "Cloudflare R2", "R2 bucket upload", "S3-compatible storage"
+- **storage-s3** | `MUKE-coder/vibekit/storage-s3` | TRIGGERS: "Amazon S3 upload", "S3 bucket", "store files on AWS"
+- **storage-cloudinary** | `MUKE-coder/vibekit/storage-cloudinary` | TRIGGERS: "Cloudinary", "image transformations in the URL", "resize images on delivery"
+- **storage-vercel-blob** | `MUKE-coder/vibekit/storage-vercel-blob` | TRIGGERS: "Vercel Blob", "blob storage on Vercel"
 
 ## 7. Documents & Export (5 items)
 
@@ -133,7 +140,7 @@
 - **theme-toggle** | `MUKE-coder/vibekit/theme-toggle` | TRIGGERS: "dark mode toggle", "theme switch", "light/dark/system dropdown"
 - **org-switcher** | `MUKE-coder/vibekit/org-switcher` | TRIGGERS: "workspace switcher", "organization dropdown", "switch between orgs"
 
-## 11. Utilities & Infra (11 items)
+## 11. Utilities & Infra (12 items)
 
 - **formatters** | `MUKE-coder/vibekit/formatters` | TRIGGERS: "format currency / date / number / percent / bytes", "Intl wrappers", "consistent string format"
 - **env-validator** | `MUKE-coder/vibekit/env-validator` | TRIGGERS: "validate env vars", "Zod env schema", "fail fast on missing env"
@@ -144,6 +151,7 @@
 - **soft-delete** | `MUKE-coder/vibekit/soft-delete` | TRIGGERS: "soft delete", "deletedAt column", "Prisma extension that filters deleted"
 - **monitoring** | `MUKE-coder/vibekit/monitoring` | TRIGGERS: "captureError", "logger", "Sentry adapter", "structured JSON log"
 - **db** | `MUKE-coder/vibekit/db` | TRIGGERS: "Prisma client singleton", "lib/db.ts", "globalThis prisma in dev"
+- **db-provider** | `MUKE-coder/vibekit/db-provider` | TRIGGERS: "Neon vs Supabase vs Vercel Postgres", "pooled vs direct connection", "DATABASE_URL for migrations", "too many connections", "migrations hang or half-apply"
 - **tenant-scope** | `MUKE-coder/vibekit/tenant-scope` | TRIGGERS: "multi-tenant scope", "scopedDb(orgId)", "auto-filter by orgId", "B2B SaaS Prisma"
 - **audit-log** | `MUKE-coder/vibekit/audit-log` | TRIGGERS: "audit log", "recordAudit()", "withAudit middleware", "track who changed what"
 
@@ -214,6 +222,13 @@
 - **account-deletion** | `MUKE-coder/vibekit/account-deletion` | TRIGGERS: "delete my account", "30-day grace period", "soft-delete then purge"
 
 ---
+
+## 17. AI & Model Gateways (4 items)
+
+- **ai-provider** | `MUKE-coder/vibekit/ai-provider` | TRIGGERS: "call an LLM", "chat model", "one API key for many models", "swap AI provider", "generateText / streamText setup"
+- **ai-gateway** | `MUKE-coder/vibekit/ai-gateway` | TRIGGERS: "Vercel AI Gateway", "AI_GATEWAY_API_KEY", "default AI provider"
+- **ai-openrouter** | `MUKE-coder/vibekit/ai-openrouter` | TRIGGERS: "OpenRouter", "hundreds of models one key", "model not on Vercel gateway"
+- **ai-cloudflare** | `MUKE-coder/vibekit/ai-cloudflare` | TRIGGERS: "Cloudflare AI Gateway", "cache and rate-limit LLM calls", "LLM analytics"
 
 ## How to use this index
 

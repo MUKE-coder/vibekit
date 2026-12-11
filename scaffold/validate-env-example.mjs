@@ -106,7 +106,15 @@ for (const spec of specs) {
     }
   }
 
-  if (!spec.account && !/^(NEXT_PUBLIC_)?(APP|SITE|BETTER_AUTH)_URL$/.test(spec.name)) {
+  // A variable that already carries a working default is a choice, not a
+  // credential: nobody signs up for STORAGE_PROVIDER=uploadthing. Only ask for
+  // an `account:` where the user has to go and obtain the value.
+  const hasUsableDefault = !!spec.example && !looksLikePlaceholder(spec.example);
+  if (
+    !spec.account &&
+    !hasUsableDefault &&
+    !/^(NEXT_PUBLIC_)?(APP|SITE|BETTER_AUTH)_URL$/.test(spec.name)
+  ) {
     warn(spec, "has no `account:` URL, so step 1 cannot tell the user where to sign up");
   }
 

@@ -229,7 +229,7 @@ vibekit/
 ├── audit-log.md                 ← Hash-chained tamper-evident log (SOC2 / compliance)
 ├── ai-guide.md                  ← Vercel AI SDK + pgvector RAG + credit packs
 ├── agent-tooling.md             ← ui-ux-pro-max-skill + Playwright MCP (installed by init)
-├── vibekit-primitives.md        ← Roadmap: 150 primitives: 100% production coverage ✨ (144 via GitHub registry + 6 graduated to JB legacy)
+├── vibekit-primitives.md        ← Roadmap: 150 primitives: 100% production coverage ✨ (156 via GitHub registry + 6 graduated to JB legacy)
 ├── nextjs-reusable-library-150.md ← The 150-item source list the registry was built from
 ├── vibekit-code-review.md       ← Code-review prompt
 ├── CONTRIBUTING.md              ← How to add a primitive to the registry
@@ -341,7 +341,7 @@ pnpm dlx shadcn@latest add MUKE-coder/vibekit/empty-state
 pnpm dlx shadcn@latest add MUKE-coder/vibekit/formatters
 ```
 
-Phases 1–11 shipped (150 / 150 ✨: all sixteen categories complete). Roadmap of all 150 in [`vibekit-primitives.md`](./vibekit-primitives.md). Two install paths: GitHub registry (144 items) and JB legacy registry (6 feature units). Browse all from the CLI:
+Phases 1–11 shipped (150 / 150 ✨: all sixteen categories complete), plus the swappable provider adapters for AI gateways, file storage and Postgres hosts. Roadmap in [`vibekit-primitives.md`](./vibekit-primitives.md). Two install paths: GitHub registry (156 items) and JB legacy registry (6 feature units). Browse all from the CLI:
 
 ```bash
 pnpm dlx shadcn@latest list MUKE-coder/vibekit
