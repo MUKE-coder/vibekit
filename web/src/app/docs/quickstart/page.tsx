@@ -165,6 +165,7 @@ export default function Quickstart() {
                         filename="terminal"
                         label="Run in your project root"
                         code={"npx vibekit-framework init"}
+                        trackAs="install_copy"
                       />
 
                       <p className="text-[13px] text-[color:var(--text-tertiary)]">

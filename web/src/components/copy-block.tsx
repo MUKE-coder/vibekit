@@ -2,6 +2,7 @@
 
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
+import { track } from "zenith-analytics/client";
 import { cn } from "@/lib/utils";
 
 type CopyBlockProps = {
@@ -10,6 +11,13 @@ type CopyBlockProps = {
   code: string;
   className?: string;
   filename?: string;
+  /**
+   * Opt in to analytics for this block. When set, a successful copy fires a
+   * Zenith event of this name. Left undefined on purpose for ordinary code
+   * samples - only the blocks whose copy means something (the install command)
+   * should report, so the event stream stays worth reading.
+   */
+  trackAs?: string;
 };
 
 export function CopyBlock({
@@ -18,6 +26,7 @@ export function CopyBlock({
   code,
   className,
   filename,
+  trackAs,
 }: CopyBlockProps) {
   const [copied, setCopied] = useState(false);
 
@@ -38,6 +47,9 @@ export function CopyBlock({
       }
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
+      // After the copy succeeded, so a clipboard failure reports nothing.
+      // track() never throws, so it cannot break the copy it measures.
+      if (trackAs) track(trackAs);
     } catch {
       // ignore clipboard errors silently
     }

@@ -1,4 +1,5 @@
-import { BookOpen, Download } from "lucide-react";
+import { BookOpen } from "lucide-react";
+import { GuideDownloadButton } from "./guide-download-button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -8,7 +9,9 @@ import { cn } from "@/lib/utils";
  * internal hrefs through next/link, which tries to client-navigate to a static
  * asset. A direct anchor lets the browser download the file cleanly.
  *
- * Server component - a download link needs no client JS.
+ * Server component - the heading, copy and gradient need no client JS. Only the
+ * download anchor is a client component (<GuideDownloadButton />), so it can
+ * report a guide_download event without sending this whole band to the browser.
  */
 
 const PDF_PATH = "/vibekit-beginners-guide.pdf";
@@ -51,14 +54,13 @@ export function GuideDownload({ variant = "inline", className }: GuideDownloadPr
                 needed. Download it, keep it beside your editor, and build along.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <a
+                <GuideDownloadButton
                   href={PDF_PATH}
                   download={PDF_NAME}
+                  label="Download the guide"
+                  variant="band"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[color:var(--accent)] px-7 text-base font-medium text-[color:var(--accent-fg)] shadow-[var(--shadow-glow)] transition-[filter,transform] duration-150 hover:brightness-110 active:brightness-95"
-                >
-                  <Download className="h-4 w-4" />
-                  Download the guide
-                </a>
+                />
                 <a
                   href={PDF_PATH}
                   target="_blank"
@@ -102,14 +104,13 @@ export function GuideDownload({ variant = "inline", className }: GuideDownloadPr
           </p>
         </div>
       </div>
-      <a
+      <GuideDownloadButton
         href={PDF_PATH}
         download={PDF_NAME}
+        label="Download"
+        variant="inline"
         className="inline-flex h-10 shrink-0 items-center justify-center gap-2 self-start rounded-[var(--radius-full)] bg-[color:var(--accent)] px-5 text-sm font-medium text-[color:var(--accent-fg)] shadow-[var(--shadow-glow)] transition-[filter] duration-150 hover:brightness-110 active:brightness-95 sm:self-center"
-      >
-        <Download className="h-4 w-4" />
-        Download
-      </a>
+      />
     </div>
   );
 }

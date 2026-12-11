@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Coffee, Heart, Loader2, Sparkles, Star } from "lucide-react";
+import { track } from "zenith-analytics/client";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { cn, SITE } from "@/lib/utils";
@@ -58,6 +59,14 @@ export default function SponsorPage() {
         setError(data.error || "Something went wrong.");
         return;
       }
+      // Fired once the Stripe session exists, so it counts real checkout
+      // starts rather than clicks that failed validation. Not a completed
+      // purchase - /sponsor/success is the pageview that marks that.
+      track("sponsor_checkout", {
+        interval,
+        amount_usd: amountUsd,
+        tier: interval === "month" ? selectedTier.name : "one-time",
+      });
       window.location.href = data.url;
     } catch {
       setError("Failed to connect. Please try again.");
