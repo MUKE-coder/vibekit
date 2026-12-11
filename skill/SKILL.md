@@ -40,6 +40,7 @@ back. `references/README.md` is the index.
 | Reviewing something that was called done | `review-evidence.md` |
 | The user overruled you, gave a reference, or stated a rule | `design-journal.md` |
 | You hand-wrote something the registry should have given you | `framework-feedback.md` |
+| Deciding what goes on a screen, or what the user does next | `ux-laws.md` |
 | Changing a registry primitive | `registry-laws.md` |
 
 Three rules out of them are non-negotiable and apply always, so they are

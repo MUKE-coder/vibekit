@@ -36,6 +36,7 @@ export const REFERENCE_FILES = [
   { name: "references/framework-feedback.md", purpose: "Filing registry gaps and bugs while you work" },
   { name: "references/nextjs-16.md", purpose: "Stable Next.js 16 features, and the experimental ones to refuse" },
   { name: "references/registry-laws.md", purpose: "Catching what the typecheck cannot see" },
+  { name: "references/ux-laws.md", purpose: "The UX laws as build rules you can check" },
 ];
 
 /**

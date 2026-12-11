@@ -23,7 +23,7 @@ It installs:
 | `jb-components.md` | project root: component registry reference |
 | `pre-deploy-review.md` | project root: the pre-deploy security + performance audit prompt |
 | `pre-design-review.md` | project root: the UI/UX design audit prompt (against your style guide) |
-| `references/` (10 files) | project root: on-demand references: the stable Next.js 16 feature set, token efficiency, verification, the design-skill index, git workflow, the learning loop, registry laws |
+| `references/` (11 files) | project root: on-demand references: the stable Next.js 16 feature set, the UX laws as build rules, token efficiency, verification, the design-skill index, git workflow, the learning loop, registry laws |
 | `scripts/setup-env.mjs` | project root: stops `pnpm dev` with a setup form when an env var is missing, and adds the `predev` hook to package.json |
 | `scripts/validate-env-example.mjs` | project root: checks `.env.example` is annotated well enough for that form, and adds the `env:check` script |
 | `scripts/deploy.mjs` | project root: the one-click deploy page (repo, Vercel project, env vars, deploy), and adds the `deploy` script |

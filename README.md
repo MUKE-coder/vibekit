@@ -171,7 +171,7 @@ One command installs everything you'd otherwise copy by hand:
 | [`jb-components.md`](./jb-components.md) | JB component registry reference (when to use each) |
 | [`pre-deploy-review.md`](./pre-deploy-review.md) | The pre-deploy security + performance audit prompt |
 | [`pre-design-review.md`](./pre-design-review.md) | The UI/UX design audit prompt (checks the app against your style guide) |
-| [`references/`](./references) | Ten on-demand references: the stable Next.js 16 feature set, token efficiency, verification, the design-skill index, git workflow, the learning loop |
+| [`references/`](./references) | Eleven on-demand references: the stable Next.js 16 feature set, the UX laws as build rules, token efficiency, verification, the design-skill index, git workflow, the learning loop |
 | `scripts/setup-env.mjs` | The env setup form, wired to `predev` so `pnpm dev` catches a missing key |
 | `scripts/validate-env-example.mjs` | Checks the `.env.example` annotations that form is built from, wired as `env:check` |
 | `scripts/deploy.mjs` | One-click deploy: repo, Vercel project, env vars and deploy, wired as `deploy` |
@@ -243,7 +243,8 @@ vibekit/
 │   ├── design-journal.md        ← How a correction becomes a framework rule
 │   ├── framework-feedback.md    ← Filing registry gaps and bugs while you work
 │   ├── registry-laws.md         ← Catching what the typecheck cannot see
-│   └── nextjs-16.md             ← Stable Next.js 16 features; the experimental list to refuse
+│   ├── nextjs-16.md             ← Stable Next.js 16 features; the experimental list to refuse
+│   └── ux-laws.md               ← The UX laws as build rules you can check
 ├── scaffold/                    ← Code `init` installs into your project
 │   ├── setup-env.mjs            ← The env setup form, run by `predev`
 │   ├── validate-env-example.mjs ← Checks the annotations it reads

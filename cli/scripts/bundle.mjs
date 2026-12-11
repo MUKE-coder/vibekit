@@ -53,6 +53,7 @@ const SOURCES = [
   ["references/framework-feedback.md", "references/framework-feedback.md"],
   ["references/nextjs-16.md", "references/nextjs-16.md"],
   ["references/registry-laws.md", "references/registry-laws.md"],
+  ["references/ux-laws.md", "references/ux-laws.md"],
   // Project scaffolding: code the CLI drops into a user project, not a prompt.
   ["scaffold/setup-env.mjs", "scaffold/setup-env.mjs"],
   ["scaffold/validate-env-example.mjs", "scaffold/validate-env-example.mjs"],

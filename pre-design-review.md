@@ -173,6 +173,31 @@ On marketing surfaces, flag each:
   Also: more than one marquee per page, and any `window.addEventListener("scroll", …)`: use
   `IntersectionObserver` / GSAP ScrollTrigger instead.
 
+### Q. UX laws (behaviour and structure, not styling)
+Full set with code in `references/ux-laws.md`. Section K already covers the 44px target;
+these are the ones nothing else here checks.
+- **One filled button per screen.** Count them. Two primary actions means the screen has no
+  primary action (Hick).
+- The primary action on mobile is reachable by thumb at the bottom of the viewport, not
+  stranded above the fold of a long scroll (Fitts).
+- Destructive and primary actions are not adjacent.
+- Squinting at the screen, the first thing visible is the thing that should be remembered,
+  and only one element breaks the pattern (Von Restorff).
+- Every press changes something visible within 100ms WITHOUT waiting for the network:
+  pressed state, optimistic update, or an in-button spinner. Test with the network throttled
+  (Doherty).
+- Page-level loads use skeletons shaped like the final layout, not a centred spinner. Every
+  dynamic route segment has a `loading.tsx`.
+- No form has more than 7 fields without being split into steps with labelled groups
+  (Miller).
+- Multi-step progress indicators never start at zero, and read "2 of 4" rather than "step 2"
+  (goal gradient).
+- **The last screen of every flow is designed.** Signup, payment, and onboarding each end on
+  the user's own result plus one next action, never a toast and a redirect to an empty list.
+  Deletions offer undo (peak end).
+- Nav, tables, auth and checkout follow the conventional pattern. If you cannot name an app
+  this pattern came from, it was invented (Jakob).
+
 ## SEVERITY RUBRIC
 
 - **Critical**: breaks usability or ships a falsehood: fabricated claims; body text failing
