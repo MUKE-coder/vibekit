@@ -58,7 +58,7 @@ const steps: Step[] = [
     n: "03",
     eyebrow: "SHIP",
     title: "Audit, then deploy.",
-    body: "Before going live, paste the pre-deploy review prompt. Your agent runs a senior-level audit covering security, performance, and resource usage. Fix every Critical. Push to Vercel. Point a domain. Done.",
+    body: "Before going live, paste the pre-deploy review prompt. Your agent runs a senior-level audit covering security, performance, and resource usage. Fix every Critical, then run pnpm run deploy: it creates the repo, pushes, sets your production env vars and ships to Vercel from one page.",
     icons: [
       { Icon: ShieldCheck, label: "Critical / High / Medium" },
       { Icon: Rocket, label: "Vercel + Cloudflare" },

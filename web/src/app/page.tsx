@@ -17,26 +17,33 @@ import { PreDeploy } from "@/components/pre-deploy";
 import { Problems } from "@/components/problems";
 import { Stack } from "@/components/stack";
 import { Testimonials } from "@/components/testimonials";
+import { readPrompt } from "@/lib/read-prompt";
 
 export default function HomePage() {
+  // Read at build time so the hero's Copy button hands over the real planning
+  // prompt with no network round trip. readPrompt throws in production when the
+  // file is missing, which is what we want: a hero whose one action is dead is
+  // worse than a failed build.
+  const planningPrompt = readPrompt("CLAUDE_PROMPT.md");
+
   return (
     <>
       <Nav />
       <main>
-        <Hero />
+        <Hero prompt={planningPrompt} />
         <AgentsStrip />
         <HowItWorksFlow />
-        <LaptopMockup />
-        <Problems />
-        <HowItWorks />
         <FourFiles />
-        <GuideDownload variant="band" />
+        <LaptopMockup />
         <Stack />
+        <JBRegistry />
         <FrameworkFiles />
         <PreDeploy />
-        <JBRegistry />
-        <ContributeBanner />
+        <Problems />
+        <HowItWorks />
+        <GuideDownload variant="band" />
         <Testimonials />
+        <ContributeBanner />
         <Creator />
         <CommunityBanner />
         <CTA />

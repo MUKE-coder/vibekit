@@ -153,6 +153,7 @@ html, body { overflow-x: clip; }
   [class*="-eyebrow"], [class*="-headline"], [class*="-sub"], [class*="-bio"],
   [class*="-photo"], [class*="-orbit"], [class*="-stat"], [class*="-link"],
   [class*="-step"], [class*="-arrow"], [class*="-cell"], [class*="-chip"],
+  [class*="-composer"],
   [class*="hero-cta"], [class*="testimonials-header"] {
     opacity: 1 !important;
     transform: none !important;

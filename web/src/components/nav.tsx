@@ -58,7 +58,12 @@ export function Nav() {
       <header
         className={cn(
           "fixed top-0 inset-x-0 z-50 transition duration-300",
-          scrolled ? "py-2 sm:py-3" : "py-3 sm:py-5",
+          // Once the page scrolls, the bar needs a surface of its own. Without
+          // one, headlines and the hero's prompt card slide under a
+          // transparent header and read as overlapping text.
+          scrolled
+            ? "py-2 sm:py-3 border-b border-[color:var(--border)] bg-[color:var(--bg)]/80 backdrop-blur-md"
+            : "py-3 sm:py-5",
         )}
       >
         <div className="mx-auto max-w-6xl px-3 sm:px-6">
