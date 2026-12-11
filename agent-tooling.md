@@ -1,6 +1,6 @@
 # Agent Tooling: Skills & MCPs that Make VibeKit Builds Better
 
-> Two tools that compound the framework's value: a **UI/UX skill** that locks design quality into every conversation, and an **MCP server** that gives the agent a real browser to verify its own work.
+> Two tools that compound the framework's value: a **UI/UX skill** that locks design quality into every conversation, and an **MCP server** that gives the agent a real browser to verify its own work. Plus **T3 Code**, a harness that runs other agents' CLIs, which earns a section because it is the one setup where the rules can silently fail to load.
 >
 > **`npx vibekit-framework init` installs both for you**: it registers the Playwright MCP in your project's `.mcp.json` and clones the ui-ux-pro-max-skill into your Claude Code config. This guide is the manual / other-agent fallback and the rationale behind them.
 
@@ -107,6 +107,127 @@ VibeKit's **Component Registry** gives the agent battle-tested structural primit
 ### Security note
 
 The standard config above is safe to commit. One aside: the server also exposes a `browser_run_code_unsafe` tool that is RCE-equivalent: the standard config does **not** enable it, so leave it off unless you fully understand the risk.
+
+---
+
+## 3. T3 Code (a harness, not an agent)
+
+> This section is kept in step with the same section in
+> [`skill/README.md`](./skill/README.md). Both exist on purpose: this file is the
+> tooling rationale, that one is the install guide. Edit both or neither.
+
+T3 Code is a control panel. It starts the official CLIs you already have
+installed and signed in, gives them one interface, and lets you switch model
+per thread, each in its own git worktree. It drives Claude Code, Codex, Cursor,
+OpenCode, Grok Build and Gemini through Antigravity.
+
+It belongs in this guide for the same reason the other two do: it changes what
+the agent can see. A shared workspace with a collaborative browser preview
+means the agent can inspect the rendered page the way Playwright MCP does,
+except a person is looking at the same screen.
+
+### The one thing that breaks VibeKit in it
+
+**T3 Code reads no rules file of its own.** Whichever agent it starts reads
+that agent's file. Install the rules for Claude Code only, switch the thread to
+Codex, and Codex begins with none of them: Next 15 patterns, a `src/` folder,
+an unannotated `.env.example`.
+
+```bash
+npx vibekit-framework init --agent t3
+```
+
+That writes `.claude/skills/vibekit/SKILL.md`, `AGENTS.md` (shared by Codex and
+OpenCode), `.cursor/rules/vibekit.mdc` and `GEMINI.md`, so the rules follow you
+whichever model the thread is on. The underlying CLIs still have to be installed
+and signed in: T3 Code is the panel, not the engine.
+
+### The workflow, start to finish
+
+The thing worth avoiding is planning in one place and building in another:
+generating the four files in a browser chat, then rebuilding the project by
+hand inside the workspace. The files are the contract, so they belong in the
+repository the agent is editing.
+
+**1. Start from the workspace, not from a chat.** Open or create the T3 Code
+workspace first. It is a git repository per thread, which is what makes the
+rest of this work.
+
+**2. Install the rules before the first prompt.** `init --agent t3`, above. An
+agent that has already written a `src/` folder has to be talked out of it, and
+the rules exist to prevent the first version rather than to fix it.
+
+**3. Plan in the workspace.** Paste `CLAUDE_PROMPT.md` into the thread and
+answer the interview there. The agent writes `project-description.md`,
+`project-phases.md`, `design-style-guide.md` and `prompt.md` straight into the
+project root, because it has file access. Nothing is copied by hand.
+
+**4. Check the plan before any code.**
+
+```bash
+pnpm run plan:check
+```
+
+The step that pays for itself. It finds the contradictions between the four
+files: an integration decided in one and absent from the other, a
+`[placeholder]` the interview did not replace, a dark mode decision the phase
+plan contradicts. Fix those while they are still markdown.
+
+**5. Let the agent read the plan rather than re-derive it.**
+
+```bash
+pnpm run plan:manifest
+```
+
+Writes `.vibekit/plan.json`: the integrations in play, the entities, the pages,
+the phase list and which phase is current. An incoming agent reads one JSON
+file instead of re-interpreting a few thousand words of prose, and two agents
+reading it reach the same answer. Regenerate after editing the plan: it is
+derived, and editing it does nothing.
+
+**6. Build one phase, then stop.** `project-phases.md` has checkpoints for a
+reason. Stopping at one is also what makes switching model safe: the next agent
+starts from a checkpoint, not from the middle of a half-written feature.
+
+**7. Verify in the preview, not in the transcript.** Start the dev server, open
+the page the phase was about, click the main flow, look at the empty and error
+states. This is the same discipline Playwright MCP enforces for a solo agent. A
+phase is done when it has been run: `references/verification.md` is the
+contract.
+
+**8. Run the checks before marking the phase complete.**
+
+```bash
+pnpm build
+pnpm run plan:check
+pnpm run env:check
+```
+
+Then the review prompts: `pre-design-review.md` against the style guide, and
+`pre-deploy-review.md` before going live. Fix every Critical.
+
+**9. Report what is actually true.** Which tasks are done, which need
+credentials nobody has provided, and which are not started. Three groups, not
+one claim of completion.
+
+### Switching model mid-project
+
+The rules follow you, because step 2 wrote the file every agent reads. Two
+things still need care:
+
+- **Stop at a phase checkpoint first.** Handing a half-finished feature to a
+  different model is how two implementations of the same thing end up in one
+  codebase.
+- **Regenerate the manifest** if the plan changed, so the incoming agent reads
+  the current state rather than the one from two phases ago.
+
+### If the workspace has no credentials
+
+Usually it has none on the first day, and that is not a reason to stop
+building. Set `DATA_MODE=local` and the optional integrations stand in for
+themselves: uploads go to disk, the cache lives in memory, email is logged.
+`references/local-first.md` covers it, including why the database stays
+Postgres.
 
 ---
 

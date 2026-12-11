@@ -126,6 +126,10 @@ subscription leaks pass a typecheck. Re-read those by hand.
   for the same reason the env pair does: two parsers drift, and then the
   validator passes a plan the manifest cannot describe. Keep `main()` behind
   its entry-module guard, or importing the parser writes a manifest.
+- Changed the T3 Code workflow? It is stated in full in TWO files by a
+  deliberate decision: `agent-tooling.md` (the rationale) and
+  `skill/README.md` (the install guide). Each carries a note naming the other.
+  Nothing enforces that they agree, so edit both or neither.
 - Changed a doc? Check whether the same fact is stated in another doc, and
   whether any relative link you touched still resolves.
 - Changed anything in `references/`? It ships to user projects, so

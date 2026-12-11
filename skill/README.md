@@ -195,6 +195,10 @@ provide models of its own: it is the panel, not the engine.
 
 ### The workflow, start to finish
 
+> Kept in step with the same section in
+> [`agent-tooling.md`](../agent-tooling.md). Both exist on purpose: this is the
+> install guide, that is the tooling rationale. Edit both or neither.
+
 The thing worth avoiding is planning in one place and building in another:
 generating the four files in a browser chat, then rebuilding the project by
 hand inside the workspace. The files are the contract, so they belong in the
