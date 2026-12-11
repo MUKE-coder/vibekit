@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { AGENTS, AGENT_KEYS, detectAgent } from "./agents.mjs";
+import { AGENTS, AGENT_KEYS, detectAgent, isMetaAgent, resolveTargets } from "./agents.mjs";
 import { FRAMEWORK_FILES, REFERENCE_FILES, SCAFFOLD_FILES, displayPath, readTemplate, writeFileSafe } from "./files.mjs";
 import { installPlaywrightMcp } from "./mcp.mjs";
 import { installUiUxSkill, UIUX_MANUAL_CMD } from "./skills.mjs";
@@ -37,6 +37,7 @@ async function wirePredev(cwd) {
 
   const HOOK = "node scripts/setup-env.mjs";
   const LINT = "node scripts/validate-env-example.mjs";
+  const SHIP = "node scripts/deploy.mjs";
   pkg.scripts ??= {};
   let changed = false;
 
@@ -61,6 +62,19 @@ async function wirePredev(cwd) {
     pkg.scripts["env:check"] = LINT;
     changed = true;
     ok("package.json: env:check validates the .env.example annotations");
+  }
+
+  // Named "deploy" because that is what people look for, but note that
+  // `pnpm deploy` is one of pnpm's own builtins and will NOT run this: it has
+  // to be `pnpm run deploy`. npm and yarn have no such conflict.
+  if (pkg.scripts.deploy === SHIP) {
+    skip("deploy already wired");
+  } else if (pkg.scripts.deploy) {
+    warn(`deploy is already "${pkg.scripts.deploy}", leaving it alone`);
+  } else {
+    pkg.scripts.deploy = SHIP;
+    changed = true;
+    ok("package.json: deploy opens the one-click deploy page");
   }
 
   if (changed) {
@@ -116,7 +130,11 @@ export async function init(options) {
           ...AGENT_KEYS.map((k) => ({
             value: k,
             label: AGENTS[k].label,
-            hint: k === detected ? "detected in this project" : undefined,
+            hint: isMetaAgent(k)
+              ? `drives ${AGENTS[k].drives.length} agents: writes all their rules`
+              : k === detected
+                ? "detected in this project"
+                : undefined,
           })),
           { value: "all", label: "All of them", hint: "writes every rules file" },
         ],
@@ -125,7 +143,7 @@ export async function init(options) {
     }
   }
 
-  const targets = agentKey === "all" ? AGENT_KEYS : [agentKey];
+  const targets = resolveTargets(agentKey);
 
   // ── Scope for Claude Code ───────────────────────────────────────────────
   let useGlobal = options.global ?? false;
@@ -183,7 +201,7 @@ export async function init(options) {
 
   // ── 3. Project scaffolding ──────────────────────────────────
   log();
-  step(`Env setup ${dim("\u2192 scripts/")}`);
+  step(`Project scripts ${dim("\u2192 scripts/")}`);
   for (const { from, to, purpose } of SCAFFOLD_FILES) {
     const content = await readTemplate(from);
     const result = await writeFileSafe(path.join(cwd, to), content, { force: options.force });

@@ -51,6 +51,19 @@ const c = process.env.NO_COLOR
       cyan: (s) => `\x1b[36m${s}\x1b[0m`,
     };
 
+/**
+ * What `# deploy:` in .env.example means. A local value is often wrong in
+ * production, and that mismatch is one of the most common ways a first deploy
+ * fails: BETTER_AUTH_URL still says http://localhost:3000, so every redirect
+ * goes to a machine nobody else can reach.
+ */
+export const DEPLOY_MODES = {
+  same: "Push the local value unchanged. The default, and right for API keys.",
+  url: "Replace with the deployment's own URL, which is not known until the project exists.",
+  generate: "Mint a fresh secret for production, so a leaked dev secret is not also the live one.",
+  skip: "Never push this one. For local-only switches.",
+};
+
 /* ------------------------------------------------------------------ parsing */
 
 /**
@@ -95,6 +108,7 @@ export function parseExample(text) {
       required: true,
       secret: false,
       match: null,
+      deploy: "same",
     };
 
     let mode = null;
@@ -108,6 +122,10 @@ export function parseExample(text) {
         mode = "steps";
       } else if (low.startsWith("match:")) {
         spec.match = cl.slice(6).trim();
+        mode = null;
+      } else if (low.startsWith("deploy:")) {
+        // What happens to this variable in production. See DEPLOY_MODES.
+        spec.deploy = cl.slice(7).trim().toLowerCase();
         mode = null;
       } else if (low === "optional") {
         spec.required = false;

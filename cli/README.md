@@ -23,9 +23,10 @@ It installs:
 | `jb-components.md` | project root: component registry reference |
 | `pre-deploy-review.md` | project root: the pre-deploy security + performance audit prompt |
 | `pre-design-review.md` | project root: the UI/UX design audit prompt (against your style guide) |
-| `references/` (9 files) | project root: on-demand references: token efficiency, verification, the design-skill index, git workflow, the learning loop, registry laws |
+| `references/` (10 files) | project root: on-demand references: the stable Next.js 16 feature set, token efficiency, verification, the design-skill index, git workflow, the learning loop, registry laws |
 | `scripts/setup-env.mjs` | project root: stops `pnpm dev` with a setup form when an env var is missing, and adds the `predev` hook to package.json |
 | `scripts/validate-env-example.mjs` | project root: checks `.env.example` is annotated well enough for that form, and adds the `env:check` script |
+| `scripts/deploy.mjs` | project root: the one-click deploy page (repo, Vercel project, env vars, deploy), and adds the `deploy` script |
 | Agent rules | your agent's auto-loaded path (see below) |
 | **Playwright MCP** | `.mcp.json` (+ `.cursor/mcp.json`): a real browser so your agent can verify its own UI |
 | **ui-ux-pro-max skill** | `~/.claude/skills/`: senior-designer rules for Claude Code (best-effort clone) |
@@ -75,6 +76,8 @@ npx vibekit-framework init --skills           # install the skill even in CI
 | Gemini CLI | `GEMINI.md` |
 | Cody | `.cody/instructions.md` |
 | Junie | `.junie/guidelines.md` |
+| OpenCode | `AGENTS.md` |
+| **T3 Code** | no file of its own: writes the rules for all five agents it drives |
 
 Claude Code gets `SKILL.md` (YAML frontmatter, registers the `/vibekit` slash
 command). Everything else gets `AGENTS.md`: the same rules, no frontmatter.

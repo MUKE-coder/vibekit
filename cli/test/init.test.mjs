@@ -26,6 +26,23 @@ async function vibekit(args, options = {}) {
   }
 }
 
+/**
+ * Removes a temp dir, retrying briefly. On Windows a child process that was
+ * spawned with its cwd inside the directory keeps a handle on it for a moment
+ * after exit, and rmdir fails with EBUSY. The assertions have already run by
+ * then, so a leftover temp dir is not worth failing a test over.
+ */
+async function rmQuiet(d) {
+  for (let i = 0; i < 5; i += 1) {
+    try {
+      await rm(d, { recursive: true, force: true });
+      return;
+    } catch {
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  }
+}
+
 let dir;
 
 before(async () => {
@@ -224,6 +241,34 @@ describe("vibekit CLI", () => {
     }
   });
 
+  it("--agent t3 writes the rules for every agent it drives, AGENTS.md once", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-t3-"));
+    try {
+      const { stdout } = await vibekit(["init", "--dir", d, "--agent", "t3", "--yes", "--no-mcp"]);
+
+      // T3 Code reads no rules file of its own: it starts the agent's own CLI.
+      // So switching model mid-task only keeps the rules if all of these exist.
+      assert.ok(existsSync(path.join(d, ".claude", "skills", "vibekit", "SKILL.md")));
+      assert.ok(existsSync(path.join(d, "AGENTS.md")));
+      assert.ok(existsSync(path.join(d, ".cursor", "rules", "vibekit.mdc")));
+      assert.ok(existsSync(path.join(d, "GEMINI.md")));
+
+      // Codex and OpenCode share AGENTS.md, so it must be written once, not twice.
+      assert.equal(stdout.match(/→ AGENTS\.md/g)?.length, 1);
+      assert.match(stdout, /OpenCode: uses AGENTS\.md, already written/);
+    } finally {
+      await rm(d, { recursive: true, force: true });
+    }
+  });
+
+  it("--agent all skips the harness, which has no rules file of its own", async () => {
+    const { resolveTargets, isMetaAgent } = await import("../src/agents.mjs");
+    assert.ok(isMetaAgent("t3"));
+    assert.ok(!resolveTargets("all").includes("t3"));
+    assert.deepEqual(resolveTargets("t3"), ["claude", "codex", "cursor", "gemini", "opencode"]);
+    assert.deepEqual(resolveTargets("claude"), ["claude"]);
+  });
+
   it("installs the env scripts and wires both package.json hooks", async () => {
     const d = await mkdtemp(path.join(tmpdir(), "vibekit-env-"));
     try {
@@ -243,6 +288,46 @@ describe("vibekit CLI", () => {
       assert.equal(pkg.scripts.dev, "next dev", "must not touch the dev script");
     } finally {
       await rm(d, { recursive: true, force: true });
+    }
+  });
+
+  it("wires the deploy script and installs deploy.mjs", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-ship-"));
+    try {
+      await writeFile(
+        path.join(d, "package.json"),
+        JSON.stringify({ name: "t", scripts: {} }, null, 2),
+      );
+      await vibekit(["init", "--dir", d, "--agent", "claude", "--yes", "--no-mcp"]);
+
+      assert.ok(existsSync(path.join(d, "scripts", "deploy.mjs")));
+      const pkg = JSON.parse(await readFile(path.join(d, "package.json"), "utf8"));
+      assert.equal(pkg.scripts.deploy, "node scripts/deploy.mjs");
+    } finally {
+      await rm(d, { recursive: true, force: true });
+    }
+  });
+
+  it("deploy.mjs refuses to run anything when the preflight fails", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-preflight-"));
+    try {
+      await vibekit(["init", "--dir", d, "--agent", "claude", "--yes", "--no-mcp"]);
+
+      // No git repo, no .env.example: --check must report not-ready and exit 1
+      // rather than starting a sequence it cannot finish.
+      const res = await run(process.execPath, [path.join(d, "scripts", "deploy.mjs"), "--check"], {
+        cwd: d,
+        env: { ...process.env, NO_COLOR: "1" },
+      }).then(
+        (r) => ({ code: 0, ...r }),
+        (e) => ({ code: e.code ?? 1, stdout: e.stdout ?? "", stderr: e.stderr ?? "" }),
+      );
+
+      assert.equal(res.code, 1, "an unready project must exit non-zero");
+      assert.match(res.stdout, /Deployment plan/);
+      assert.match(res.stdout, /not a git repository/);
+    } finally {
+      await rmQuiet(d);
     }
   });
 

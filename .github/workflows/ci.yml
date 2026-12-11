@@ -61,8 +61,34 @@ jobs:
         with:
           node-version: 22
 
+      # These ship to user projects and run on a machine where `pnpm install`
+      # may not have finished, so they must parse on a bare Node with no deps.
+      - name: Syntax-check the scaffold scripts
+        run: |
+          node --check scaffold/setup-env.mjs
+          node --check scaffold/validate-env-example.mjs
+          node --check scaffold/deploy.mjs
+
       - name: Validate the annotated env template
         run: node scaffold/validate-env-example.mjs --file scaffold/env.example.annotated --strict
+
+      # deploy.mjs imports the parser from setup-env.mjs. If that import ever
+      # started the env form's web server, every deploy would hang instead.
+      - name: Importing the parser must not start a server
+        run: |
+          node -e "
+            const t = setTimeout(() => { console.error('import hung: a server is listening'); process.exit(1); }, 5000);
+            Promise.all([
+              import('./scaffold/setup-env.mjs'),
+              import('./scaffold/deploy.mjs'),
+            ]).then(([env, dep]) => {
+              clearTimeout(t);
+              if (typeof env.parseExample !== 'function') { console.error('parseExample missing'); process.exit(1); }
+              if (typeof dep.buildPlan !== 'function') { console.error('buildPlan missing'); process.exit(1); }
+              console.log('ok: both import cleanly and export their API');
+              process.exit(0);
+            }).catch((e) => { console.error(e); process.exit(1); });
+          "
 
   cli:
     name: CLI tests

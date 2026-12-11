@@ -32,6 +32,7 @@ back. `references/README.md` is the index.
 | Read it when | File |
 |---|---|
 | Starting a long session, or the context is filling up | `token-efficiency.md` |
+| Caching, prefetching, a `<Link>`, or a page transition | `nextjs-16.md` |
 | Writing `.env.example`, or a user is stuck on a key | `env.example.annotated`, then `node scripts/validate-env-example.mjs --strict` |
 | **About to report a phase done** | `verification.md` |
 | Any design or UI work, before picking an approach | `ui-skill-registry.md` |

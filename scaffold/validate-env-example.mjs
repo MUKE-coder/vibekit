@@ -16,12 +16,15 @@
  *   node scripts/validate-env-example.mjs --file p   validate another file
  *   node scripts/validate-env-example.mjs --no-scan  skip the process.env sweep
  *
+ * It also checks the `# deploy:` annotation that scripts/deploy.mjs reads, since
+ * a wrong one there is only discovered in production.
+ *
  * Exit code 0 when it passes, 1 when it does not.
  */
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
-import { parseExample, parseEnvFile, looksLikePlaceholder } from "./setup-env.mjs";
+import { parseExample, parseEnvFile, looksLikePlaceholder, DEPLOY_MODES } from "./setup-env.mjs";
 
 const CWD = process.cwd();
 const argv = process.argv.slice(2);
@@ -123,6 +126,43 @@ for (const spec of specs) {
       spec,
       "is marked `secret` but its value in this file looks real, not a placeholder: " +
         "rotate it and commit a placeholder",
+    );
+  }
+
+  // An unknown `deploy:` mode fails silently at the worst moment: deploy.mjs
+  // would fall through to pushing the local value, which for a URL means every
+  // production redirect points at the developer's laptop.
+  if (!Object.hasOwn(DEPLOY_MODES, spec.deploy)) {
+    fail(
+      spec,
+      `has an unknown \`deploy: ${spec.deploy}\`. Use one of: ` +
+        Object.keys(DEPLOY_MODES).join(", "),
+    );
+  }
+
+  // A localhost value that is pushed unchanged is a broken production app.
+  if (spec.deploy === "same" && /localhost|127\.0\.0\.1/i.test(spec.example)) {
+    warn(
+      spec,
+      "has a localhost value and no `deploy:` line, so it would be pushed to " +
+        "production as localhost. Add `# deploy: url`",
+    );
+  }
+
+  // Reusing one secret in dev and production means a leaked dev secret is a
+  // production compromise. Only self-issued secrets can be regenerated though:
+  // a Stripe key is issued by Stripe, so `deploy: generate` would replace a
+  // working key with noise. The steps say which kind it is, so read those
+  // rather than guessing from the name.
+  const selfIssued =
+    /openssl\s+rand|randombytes|uuidgen|generate\s+(one|it|a\s+\w+)\s+yourself|rand\s+-base64/i.test(
+      spec.steps.join(" "),
+    );
+  if (spec.secret && spec.deploy === "same" && selfIssued) {
+    warn(
+      spec,
+      "is a secret you generate yourself, pushed unchanged to production. " +
+        "Add `# deploy: generate` so production gets its own",
     );
   }
 

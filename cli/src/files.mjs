@@ -34,6 +34,7 @@ export const REFERENCE_FILES = [
   { name: "references/ui-skill-registry.md", purpose: "Index to the installed design skills" },
   { name: "references/design-journal.md", purpose: "How a correction becomes a framework rule" },
   { name: "references/framework-feedback.md", purpose: "Filing registry gaps and bugs while you work" },
+  { name: "references/nextjs-16.md", purpose: "Stable Next.js 16 features, and the experimental ones to refuse" },
   { name: "references/registry-laws.md", purpose: "Catching what the typecheck cannot see" },
 ];
 
@@ -55,6 +56,11 @@ export const SCAFFOLD_FILES = [
     from: "scaffold/validate-env-example.mjs",
     to: "scripts/validate-env-example.mjs",
     purpose: "Checks .env.example is annotated well enough to generate the form",
+  },
+  {
+    from: "scaffold/deploy.mjs",
+    to: "scripts/deploy.mjs",
+    purpose: "Takes the project live: repo, Vercel project, env vars, deploy",
   },
   {
     from: "scaffold/env.example.annotated",

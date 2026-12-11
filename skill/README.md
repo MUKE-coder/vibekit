@@ -10,7 +10,7 @@ This folder ships TWO files that contain the same rules in two formats:
 | File | For | Format |
 |---|---|---|
 | [`SKILL.md`](./SKILL.md) | **Claude Code** | YAML frontmatter (`name`, `description`): registers as the `/vibekit` slash-command skill |
-| [`AGENTS.md`](./AGENTS.md) | **Every other agent** (Cursor, Codex CLI, Cline, Windsurf, Gemini CLI, Aider, Continue, Cody, Junie) | Plain markdown: drop into the agent's auto-loaded rules path |
+| [`AGENTS.md`](./AGENTS.md) | **Every other agent** (Cursor, Codex CLI, Cline, Windsurf, Gemini CLI, Aider, Continue, Cody, Junie, OpenCode) | Plain markdown: drop into the agent's auto-loaded rules path |
 
 Pick the install for your agent below. All commands assume you're at the root of your VibeKit project.
 
@@ -164,6 +164,34 @@ mkdir -p .junie
 curl -fsSL https://raw.githubusercontent.com/MUKE-coder/vibekit/main/skill/AGENTS.md \
   -o .junie/guidelines.md
 ```
+
+---
+
+## T3 Code (recommended, if you switch models)
+
+T3 Code is a control panel, not an agent. It starts the official CLIs you
+already have installed and signed in, gives them one interface, and lets you
+switch model per thread, each running in its own git worktree. It drives Claude
+Code, Codex, Cursor, OpenCode, Grok Build and Gemini through Antigravity.
+
+That matters for VibeKit in one specific way: **T3 Code reads no rules file of
+its own.** Whichever agent it starts reads that agent's own file. So if you
+install the rules for Claude Code only, then switch the thread to Codex, Codex
+starts with none of the VibeKit rules and will happily write Next 15 patterns,
+a `src/` folder and an unannotated `.env.example`.
+
+One command writes all of them:
+
+```bash
+npx vibekit-framework init --agent t3
+```
+
+That installs `.claude/skills/vibekit/SKILL.md`, `AGENTS.md` (shared by Codex
+and OpenCode), `.cursor/rules/vibekit.mdc` and `GEMINI.md`, so the rules follow
+you whichever model you switch to.
+
+You still need each underlying CLI installed and signed in. T3 Code does not
+provide models of its own: it is the panel, not the engine.
 
 ---
 

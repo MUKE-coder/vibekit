@@ -17,7 +17,7 @@ important thing to know before changing anything.
 | `scaffold/` | Code the CLI installs into user projects, not prompts | `node --check`, then run it. `scaffold/validate-env-example.mjs` gates the template in CI. Bundled by `cli/scripts/bundle.mjs`. |
 | `registry/` | 144 shadcn-installable primitives in 17 categories | `typecheck/` + `scripts/validate-registry.mjs` |
 | `web/` | Next 16 + React 19 + Tailwind v4 marketing/docs site | `pnpm build` (must stay green) |
-| `cli/` | `npx vibekit-framework init` | `npm test` in `cli/` (20 tests) |
+| `cli/` | `npx vibekit-framework init` | `npm test` in `cli/` (24 tests) |
 | `typecheck/` | Compiles every primitive against shims of a real app | `npm run typecheck` |
 | `public-templates/` | 14 starter templates | Not built here |
 
@@ -83,6 +83,10 @@ subscription leaks pass a typecheck. Re-read those by hand.
 - Adding an agent means editing `src/agents.mjs`, `cli/README.md` **and**
   `skill/README.md`: those three drifting apart is the problem the CLI exists
   to solve.
+- An agent entry with `drives` instead of `project` is a harness, not an agent:
+  it runs other agents' CLIs and reads no rules file of its own, so it expands
+  to the agents it drives. `--agent all` must never include one. T3 Code is the
+  only one so far.
 
 ## Before you finish
 
@@ -94,22 +98,34 @@ subscription leaks pass a typecheck. Re-read those by hand.
   TRIGGERS, and the section count. `validate-registry.mjs` enforces this.
 - Changed anything in `web/`? `cd web && pnpm build`.
 - Changed anything in `cli/` or a file it bundles? `cd cli && npm test`.
-- Changed `scaffold/env.example.annotated` or either env script?
+- Changed `scaffold/env.example.annotated` or any scaffold script?
   `node scaffold/validate-env-example.mjs --file scaffold/env.example.annotated --strict`
   must stay green: CI runs exactly that. The two scripts share one parser,
   exported from `setup-env.mjs`, so that what the validator checks is what the
   form will show. Do not give the validator a parser of its own, and keep
   `main()` in `setup-env.mjs` behind its entry-module guard: without it,
-  importing the parser starts a web server.
+  importing the parser starts a web server. `deploy.mjs` imports that parser
+  too, so CI asserts the import does not hang.
+- `scaffold/deploy.mjs` creates a GitHub repository and deploys. Three things
+  in it are load-bearing and must not be relaxed: it binds to `127.0.0.1` and
+  checks the `Host` header, the execute endpoint needs a per-run token, and it
+  refuses to start when the preflight failed (a disabled button is not
+  enforcement). Its `run()` prefers spawning without a shell and only falls
+  back to one for `.cmd` shims such as the Vercel CLI, where it refuses any
+  argument holding a shell metacharacter: one of those arguments is a project
+  name typed into a web form.
 - Changed a doc? Check whether the same fact is stated in another doc, and
   whether any relative link you touched still resolves.
 - Changed anything in `references/`? It ships to user projects, so
   `cd cli && npm test` must pass and the file must stay free of em dashes.
   Adding or removing one means editing `cli/src/files.mjs` (`REFERENCE_FILES`),
   `cli/scripts/bundle.mjs` (`SOURCES`), `references/README.md`, `README.md`'s
-  file tree, and the table in both `skill/SKILL.md` and `skill/AGENTS.md`.
-  Six places: that is the cost of a new reference, so add one only when it
-  earns it.
+  file tree, `README.md`'s `references/` table row and `cli/README.md`'s
+  installed-files row (both state a count, which goes stale silently), and the
+  table in both `skill/SKILL.md` and `skill/AGENTS.md`.
+  Eight places: that is the cost of a new reference, so add one only when it
+  earns it. `master_prompt.md` also states the count in its conditional
+  references line.
 
 **House style: no em dashes.** Not in the root prompts, not in `references/`,
 not in registry docblocks, not in commit messages, not in UI copy on the site.

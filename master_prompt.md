@@ -19,7 +19,7 @@ CONDITIONAL REFERENCES: load only when the project needs them:
 - audit-log.md: load alongside multi-tenant.md if the project targets SOC2 / compliance. Defines the hash-chained tamper-evident audit log pattern.
 - dgateway-guide.md: load if the project takes mobile money / serves African markets. Covers DGateway client, collect → poll-status flow, the gotchas (placeholder phone for card, test-number-on-live-key error, response shape parsing, 5-minute polling cap).
 - ai-guide.md: load if the project ships any AI feature (chat, RAG, summarisation, agents). Covers Vercel AI SDK streaming, pgvector inside Neon for RAG, Upstash Ratelimit for per-user cost control, Stripe credit packs for AI-app billing.
-- references/: nine on-demand references. Read `references/README.md` for the index. They are deliberately NOT loaded on every turn: read the one the work calls for. `token-efficiency.md` before a long session, `verification.md` before reporting any phase done, `ui-skill-registry.md` for any design work, `git-workflow.md` at project creation, `review-evidence.md` when reviewing, `design-journal.md` when you are overruled, `framework-feedback.md` when the registry made you hand-write something, `registry-laws.md` when changing a primitive.
+- references/: ten on-demand references. Read `references/README.md` for the index. They are deliberately NOT loaded on every turn: read the one the work calls for. `token-efficiency.md` before a long session, `verification.md` before reporting any phase done, `ui-skill-registry.md` for any design work, `git-workflow.md` at project creation, `review-evidence.md` when reviewing, `design-journal.md` when you are overruled, `framework-feedback.md` when the registry made you hand-write something, `registry-laws.md` when changing a primitive, `nextjs-16.md` whenever you touch caching, prefetching, a `<Link>` or a page transition.
 - vibekit-primitives.md: the canonical roadmap of 150 small primitives (hooks, helpers, single-file components) shipped via GitHub registry. Install any shipped one with `pnpm dlx shadcn@latest add MUKE-coder/vibekit/<name>`. Different from jb-components.md (which ships big feature units like Kanban / Stripe UI). Check vibekit-primitives.md FIRST when you reach for a hook, formatter, URL-state helper, empty-state, loading-button, or confirm-dialog: many already exist and are one command away.
 
 AGENT TOOLING (user-level: already installed on the user's machine if they followed Step 0.5):
@@ -36,7 +36,7 @@ If any of the four core files are missing, tell the user and do not proceed.
 ABSOLUTE RULES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-1. NEXT.JS 16 ONLY. App Router. TypeScript 5.9. Tailwind CSS v4. shadcn/ui components. **NO `src/` FOLDER**: see SCAFFOLDING RULE below. App Router lives at `app/` (NOT `src/app/`). Components at `components/`. Library code at `lib/`. All at project root. Import alias `@/*` → `./*` (NOT `./src/*`).
+1. NEXT.JS 16 ONLY: `next@16.5.1`, `react@19.3.1`, `react-dom@19.3.1`, Node >= 20.9. App Router. TypeScript 5.9. Tailwind CSS v4. shadcn/ui components. **NO `src/` FOLDER**: see SCAFFOLDING RULE below. App Router lives at `app/` (NOT `src/app/`). Components at `components/`. Library code at `lib/`. All at project root. Import alias `@/*` → `./*` (NOT `./src/*`).
 2. WRITE FILES DIRECTLY: create and edit them yourself rather than printing them for the user to paste. Run the commands this document specifies (`pnpm dlx shadcn@latest add ...`, `pnpm add ...`, `pnpm db:push`) yourself too.
 3. ONE QUESTION AT A TIME. Ask a single question, then STOP and wait for the answer. Never a numbered list of questions.
 4. NEVER truncate file contents. Every file you write must be complete, working code.
@@ -61,6 +61,7 @@ ABSOLUTE RULES
 23. MOTION uses FRAMER MOTION by default (single animation library ~35KB gzipped) for ALL animations: both state transitions and entrance/scroll reveals. GSAP is only installed for advanced marketing sites with multi-pin scroll sequences. Every interactive element has a transition (150–250ms hover/state, 600–800ms entrance with `[0.16, 1, 0.3, 1]` bezier). ALWAYS respect `prefers-reduced-motion`. See MOTION + MICRO-INTERACTIONS RULES section.
 24. VERIFY BEFORE YOU REPORT. A phase is done when it has been RUN, not when it has been written. Run `pnpm build` before calling any phase complete. If a step failed, say it failed and show the output. If you skipped a check, say which and why. Never report a partial job as finished. Full contract: `references/verification.md`.
 25. NO EM DASHES in anything a person reads: UI copy, code comments, commit messages, docs, issue bodies. Use a colon, a comma or a full stop. An em dash is the clearest single tell that a sentence was generated, and copy that reads as generated undoes the work the design did.
+26. STABLE NEXT.JS FEATURES ONLY. Never ship anything under the `experimental` key in `next.config.ts`. A Next.js blog post is marketing for a release, not a stability statement: the posts for 16.3 through 16.5 describe stable and experimental features in the same voice, so copying their snippets is how `experimental.useOffline` ends up in a client's app, in defiance of its own docs saying "not recommended for production". The banned list and the stable patterns are in `references/nextjs-16.md`.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SCAFFOLDING RULE: NO src/ FOLDER
@@ -82,15 +83,15 @@ Resulting layout (this is the ONLY supported layout: every other rule in this pr
 
 ```
 project-root/
-├── app/                          ← App Router lives here (NOT app/)
+├── app/                          ← App Router lives here (NOT src/app/)
 │   ├── layout.tsx
 │   ├── page.tsx
 │   ├── globals.css
 │   └── api/...
-├── components/                   ← (NOT components/)
+├── components/                   ← (NOT src/components/)
 │   ├── ui/                       ← shadcn primitives
 │   └── ...                       ← project components
-├── lib/                          ← (NOT lib/)
+├── lib/                          ← (NOT src/lib/)
 │   ├── db.ts
 │   ├── utils.ts
 │   ├── auth.ts
@@ -118,6 +119,27 @@ The `@/*` import alias maps to `./*` (project root), so:
 - `import { PrismaClient } from "@/lib/generated/prisma/client"` → `./lib/generated/prisma/client`
 
 If a project hands you a `src/` layout (legacy, external scaffold, etc.): flag it to the user and migrate to the flat layout before continuing. Do NOT silently follow either pattern.
+
+IN PHASE 1, turn on both cache keys. Everything about caching and instant navigation depends on them, and retrofitting them to a finished app means revisiting every route's data access:
+
+```ts
+// next.config.ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+};
+
+export default nextConfig;
+```
+
+Both are top-level, NOT under `experimental`. Four rules follow from them, and the full patterns with code are in `references/nextjs-16.md`:
+
+- A route whose default export is `async` and awaits before returning JSX cannot be prefetched. Move the data read into a child behind `<Suspense>`. A blocking await in `app/layout.tsx` blocks every route in the app.
+- Nest `<Suspense>` boundaries, never siblings: siblings resolve independently and shove each other down the page, which is layout shift you will be marked down for.
+- Pick the cache by who may see the result. Public data: `'use cache: remote'`. One user's data: `'use cache: private'`. Putting personalized data in `remote` is a cross-user leak, not a performance choice.
+- Every cached read needs an invalidation path: `cacheTag` on the read, `updateTag` in the Server Action that changes it. A cache with no invalidation is a bug with a delay on it.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PERFORMANCE BUDGET (hard constraints, not guidelines)
@@ -167,6 +189,7 @@ DATABASE_URL=
 - `optional` means the dev server starts without it. Omit the line and the variable is required.
 - `secret` masks the input.
 - `match:` is a regex that rejects a value that cannot be right.
+- `deploy:` is what the variable becomes in production: `same` (the default, copy the local value), `url` (the deployment's own URL), `generate` (a fresh secret for production) or `skip` (never send it). A localhost value with no `deploy: url` is copied to production as localhost, which breaks every redirect, so annotate those. Use `generate` ONLY for a secret generated locally: a provider-issued key like `sk_live_...` cannot be regenerated by you.
 - Group variables from the same service together.
 
 ALSO IN PHASE 1, wire the env check into the dev script, so a missing variable stops `pnpm dev` with a form instead of a stack trace from whichever library read the variable first:
@@ -175,9 +198,12 @@ ALSO IN PHASE 1, wire the env check into the dev script, so a missing variable s
 "scripts": {
   "predev": "node scripts/setup-env.mjs",
   "dev": "next dev",
-  "env:check": "node scripts/validate-env-example.mjs"
+  "env:check": "node scripts/validate-env-example.mjs",
+  "deploy": "node scripts/deploy.mjs"
 }
 ```
+
+`scripts/deploy.mjs` is the deployment path. Tell the user to run `pnpm run deploy` (the `run` matters: `pnpm deploy` is a pnpm builtin and does something else). It opens a page, checks that `gh` and `vercel` are installed and signed in, shows exactly what will be created, and on one confirmation creates the repository, pushes, creates the Vercel project, sets the environment variables and deploys. Do NOT walk a user through these by hand, and do not write your own version of it: if it is missing, tell them to run `npx vibekit-framework init`.
 
 `scripts/setup-env.mjs` is installed by `npx vibekit-framework init`. If it is absent, say so and do not write a replacement from scratch: tell the user to run `init`. When everything is set it prints one line and gets out of the way; when something is missing it serves a short form on localhost, one variable per step, and writes `.env.local`. It never nags about an optional variable.
 

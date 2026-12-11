@@ -5,8 +5,13 @@
  *   - "skill"  → skill/SKILL.md  (YAML frontmatter; registers the /vibekit skill)
  *   - "agents" → skill/AGENTS.md (plain markdown; same rules, no frontmatter)
  *
- * Keep this table in sync with skill/README.md: it is the same mapping, and the
- * two drifting apart is exactly the manual-copy problem this CLI removes.
+ * An entry with `drives` instead of `project` is a harness rather than an agent:
+ * it runs other agents' CLIs, so it reads no rules file of its own and expands
+ * to the agents it drives.
+ *
+ * Keep this table in sync with skill/README.md and cli/README.md: it is the same
+ * mapping, and the three drifting apart is exactly the manual-copy problem this
+ * CLI removes.
  */
 export const AGENTS = {
   claude: {
@@ -61,7 +66,39 @@ export const AGENTS = {
     source: "agents",
     project: ".junie/guidelines.md",
   },
+  opencode: {
+    label: "OpenCode",
+    source: "agents",
+    project: "AGENTS.md",
+  },
+
+  // A control panel, not an agent. It starts the official CLIs you already have
+  // installed and signed in, each in its own git worktree, and lets you switch
+  // model per thread. So it has no rules file: it inherits whichever file the
+  // underlying agent reads. Writing all of them is what makes switching model
+  // mid-task keep the VibeKit rules.
+  t3: {
+    label: "T3 Code",
+    drives: ["claude", "codex", "cursor", "gemini", "opencode"],
+    note: "Writes the rules for every agent T3 Code can drive, so switching model keeps them.",
+  },
 };
+
+/** True for a harness that expands to other agents rather than writing a file. */
+export function isMetaAgent(key) {
+  return Array.isArray(AGENTS[key]?.drives);
+}
+
+/**
+ * Turns an `--agent` value into the list of agents whose rules files to write.
+ * "all" means every real agent, never a harness: a harness has no file of its
+ * own, and expanding it would just duplicate what "all" already covers.
+ */
+export function resolveTargets(key) {
+  if (key === "all") return AGENT_KEYS.filter((k) => !isMetaAgent(k));
+  if (isMetaAgent(key)) return AGENTS[key].drives;
+  return [key];
+}
 
 /**
  * Markers we can look for in a project to guess which agent is already in use.

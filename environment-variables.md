@@ -88,12 +88,48 @@ DATABASE_URL=
 | `optional` | The dev server starts without it. Omit the line and it is required |
 | `secret` | Masks the input |
 | `match:` | A regex that rejects a value that cannot be right |
+| `deploy:` | What this becomes in production: `same` (default), `url`, `generate` or `skip` |
 
 `references/env.example.annotated` is the full worked example, with entries for
 Neon, Better Auth, Upstash Redis, Resend and Stripe you can copy from.
 
 Add a variable to `.env.example` with these comments and the setup form picks it
 up with no other change.
+
+### What changes when you deploy
+
+A value that is right locally is often wrong in production. `BETTER_AUTH_URL`
+is the usual casualty: it says `http://localhost:3000`, that value gets copied
+to production, and every sign-in redirects to a machine nobody else can reach.
+
+`# deploy:` says what should happen to each variable instead, and
+`scripts/deploy.mjs` does it for you:
+
+| Mode | What happens at deploy |
+|---|---|
+| `same` | The local value is copied. The default, and right for an API key |
+| `url` | Replaced with the deployment's own URL, which nothing knows until the project exists |
+| `generate` | A fresh random secret, so a leaked dev secret is not also the live one |
+| `skip` | Never sent. For local-only switches |
+
+```ini
+# Better Auth: the URL the app is served from
+# steps: Use http://localhost:3000 locally. On deploy this is set for you.
+# match: ^https?://
+# deploy: url
+BETTER_AUTH_URL=http://localhost:3000
+
+# Better Auth: signs and encrypts session cookies
+# steps: Generate one yourself: openssl rand -base64 32
+# secret
+# deploy: generate
+BETTER_AUTH_SECRET=
+```
+
+Use `generate` only for a secret you mint yourself. A Stripe key is issued by
+Stripe, so regenerating it would replace a working key with noise. The validator
+checks this by reading your `steps:`, so it will not suggest `generate` for a
+key you copy from a dashboard.
 
 ### Checking your annotations
 
@@ -129,6 +165,47 @@ And it warns about:
 
 Add `--strict` to make the warnings fatal, which is what CI should run. Add
 `--no-scan` to skip reading your source for `process.env` references.
+
+---
+
+## Going live
+
+```bash
+pnpm run deploy        # or: npm run deploy
+```
+
+Note the `run`. `pnpm deploy` on its own is one of pnpm's own builtin commands
+and will not start this.
+
+It checks that everything needed is in place, then opens a page showing exactly
+what it is about to create: the repository name and whether it is private, which
+GitHub and Vercel account it will use, your live URL, and what each environment
+variable becomes in production. Secret values are shown as `hidden`, never
+printed, so the page is safe to have on screen while somebody is watching.
+
+One button then does all five steps and reports each as it finishes: create the
+GitHub repository, push, create the Vercel project, set the environment
+variables, deploy.
+
+Nothing happens before that button. If a check fails the button stays disabled,
+and the script refuses to start the sequence even if something else asks it to:
+a created repository with no deployment is worse than not having started.
+
+The checks it will not let you past:
+
+- `gh` and `vercel` installed **and signed in**. A logged-out CLI is the most
+  common reason a first deploy fails, and it looks nothing like the real cause.
+- `.env.local` is gitignored. Without this, pushing publishes every key you own.
+- `.env.local` is not already in your git history. If it is, ignoring it now
+  changes nothing: the keys are in a past commit and have to be rotated.
+- Every required variable is set, except the ones marked `deploy: url` or
+  `deploy: generate`, which are filled in at deploy time by definition.
+
+To see the plan without opening anything:
+
+```bash
+node scripts/deploy.mjs --dry-run
+```
 
 ---
 
