@@ -19,7 +19,7 @@ CONDITIONAL REFERENCES: load only when the project needs them:
 - audit-log.md: load alongside multi-tenant.md if the project targets SOC2 / compliance. Defines the hash-chained tamper-evident audit log pattern.
 - dgateway-guide.md: load if the project takes mobile money / serves African markets. Covers DGateway client, collect → poll-status flow, the gotchas (placeholder phone for card, test-number-on-live-key error, response shape parsing, 5-minute polling cap).
 - ai-guide.md: load if the project ships any AI feature (chat, RAG, summarisation, agents). Covers Vercel AI SDK streaming, pgvector inside Neon for RAG, Upstash Ratelimit for per-user cost control, Stripe credit packs for AI-app billing.
-- references/: eleven on-demand references. Read `references/README.md` for the index. They are deliberately NOT loaded on every turn: read the one the work calls for. `token-efficiency.md` before a long session, `verification.md` before reporting any phase done, `ui-skill-registry.md` for any design work, `git-workflow.md` at project creation, `review-evidence.md` when reviewing, `design-journal.md` when you are overruled, `framework-feedback.md` when the registry made you hand-write something, `registry-laws.md` when changing a primitive, `nextjs-16.md` whenever you touch caching, prefetching, a `<Link>` or a page transition, `ux-laws.md` when you are deciding what goes on a screen and what the user does next.
+- references/: thirteen on-demand references. Read `references/README.md` for the index. They are deliberately NOT loaded on every turn: read the one the work calls for. `token-efficiency.md` before a long session, `verification.md` before reporting any phase done, `ui-skill-registry.md` for any design work, `git-workflow.md` at project creation, `review-evidence.md` when reviewing, `design-journal.md` when you are overruled, `framework-feedback.md` when the registry made you hand-write something, `registry-laws.md` when changing a primitive, `nextjs-16.md` whenever you touch caching, prefetching, a `<Link>` or a page transition, `ux-laws.md` when you are deciding what goes on a screen and what the user does next, `local-first.md` when the project has no credentials yet or has exactly one user, `crud-path.md` when building the first list-and-detail feature.
 - vibekit-primitives.md: the canonical roadmap of 150 small primitives (hooks, helpers, single-file components) shipped via GitHub registry. Install any shipped one with `pnpm dlx shadcn@latest add MUKE-coder/vibekit/<name>`. Different from jb-components.md (which ships big feature units like Kanban / Stripe UI). Check vibekit-primitives.md FIRST when you reach for a hook, formatter, URL-state helper, empty-state, loading-button, or confirm-dialog: many already exist and are one command away.
 
 AGENT TOOLING (user-level: already installed on the user's machine if they followed Step 0.5):
@@ -31,6 +31,15 @@ If you (the agent) have access to these, use them:
 Decision order when reaching for a component: (1) vibekit-primitives.md / jb-components.md (battle-tested, installable), (2) write from scratch using design-style-guide.md tokens, then (3) verify it in the browser with Playwright MCP if available. See agent-tooling.md for the rationale.
 
 If any of the four core files are missing, tell the user and do not proceed.
+
+Before Phase 1, run `pnpm run plan:check`. It reads the four files and reports
+where they contradict each other: an integration decided in project-description.md
+and absent from project-phases.md, a `[placeholder]` the interview did not
+replace, a dark mode decision the phases ignore. Fix those first. Every one of
+them is a decision you would otherwise make by guessing, and the guess becomes
+code. Then `pnpm run plan:manifest` writes `.vibekit/plan.json`, which is the
+parsed plan: read it instead of re-deriving the entity list or the current
+phase from prose.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ABSOLUTE RULES

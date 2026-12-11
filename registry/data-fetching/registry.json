@@ -90,6 +90,7 @@
       "title": "cacheGet / cacheSet / withCache / invalidateCache / tag helpers",
       "description": "Upstash Redis cache wrappers. withCache(key, ttl, fn) handles the cache-or-fetch pattern; invalidateCache(...keysOrPatterns) supports `*` wildcards via SCAN; tagKey/invalidateTag give cheap mass-invalidation. Errors never break the request.",
       "dependencies": ["@upstash/redis"],
+      "registryDependencies": ["MUKE-coder/vibekit/data-mode"],
       "files": [
         {
           "path": "cache-redis.ts",

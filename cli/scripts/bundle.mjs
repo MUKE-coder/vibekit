@@ -54,11 +54,15 @@ const SOURCES = [
   ["references/nextjs-16.md", "references/nextjs-16.md"],
   ["references/registry-laws.md", "references/registry-laws.md"],
   ["references/ux-laws.md", "references/ux-laws.md"],
+  ["references/local-first.md", "references/local-first.md"],
+  ["references/crud-path.md", "references/crud-path.md"],
   // Project scaffolding: code the CLI drops into a user project, not a prompt.
   ["scaffold/setup-env.mjs", "scaffold/setup-env.mjs"],
   ["scaffold/validate-env-example.mjs", "scaffold/validate-env-example.mjs"],
   ["scaffold/deploy.mjs", "scaffold/deploy.mjs"],
   ["scaffold/env.example.annotated", "scaffold/env.example.annotated"],
+  ["scaffold/plan-manifest.mjs", "scaffold/plan-manifest.mjs"],
+  ["scaffold/validate-plan.mjs", "scaffold/validate-plan.mjs"],
 ];
 
 const missing = SOURCES.filter(([src]) => !existsSync(path.join(repoRoot, src)));

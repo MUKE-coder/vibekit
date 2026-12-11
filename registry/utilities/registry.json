@@ -168,6 +168,19 @@
           "target": "~/lib/audit-log.ts"
         }
       ]
+    },
+    {
+      "name": "data-mode",
+      "type": "registry:lib",
+      "title": "dataMode + isLocalMode + requireRealService",
+      "description": "One switch, DATA_MODE=local|production, that says whether the optional integrations talk to real services. Storage, cache and email stand in for themselves in local mode so a project runs before anyone signs up for a bucket. Refuses local mode in a production build, where the instance filesystem is discarded between deploys. Deliberately does NOT swap the database: Prisma's SQLite provider has no enums or scalar lists, so that would fork the schema.",
+      "files": [
+        {
+          "path": "data-mode.ts",
+          "type": "registry:lib",
+          "target": "~/lib/data-mode.ts"
+        }
+      ]
     }
   ]
 }

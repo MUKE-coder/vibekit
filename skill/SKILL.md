@@ -41,6 +41,8 @@ back. `references/README.md` is the index.
 | The user overruled you, gave a reference, or stated a rule | `design-journal.md` |
 | You hand-wrote something the registry should have given you | `framework-feedback.md` |
 | Deciding what goes on a screen, or what the user does next | `ux-laws.md` |
+| A project with no credentials yet, or an app with one user | `local-first.md` |
+| Building the first list-and-detail feature | `crud-path.md` |
 | Changing a registry primitive | `registry-laws.md` |
 
 Three rules out of them are non-negotiable and apply always, so they are

@@ -41,7 +41,9 @@ different and much worse job than not committing it.
 - `lib/generated/prisma`, the Prisma v7 client output
 - `node_modules`, `.next`, `dist`, `tmp`, `.vercel`
 - A database file, unless it is a fixture somebody chose to commit
-- `.vibekit/token-usage.json`, which holds one machine's usage history
+- `.vibekit/`, all of it. Everything in there is derived or local: one
+  machine's token usage, the generated `plan.json`, and in `DATA_MODE=local`
+  whatever you uploaded while testing
 
 Read the generated `.gitignore` rather than assuming, and add what the project
 adds. Prisma v7's custom output path is the one most often missing.

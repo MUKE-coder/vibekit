@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Auth & Session (10 items)
+## 1. Auth & Session (11 items)
 
 - **use-current-user** | `MUKE-coder/vibekit/use-current-user` | TRIGGERS: "current user", "logged-in user", "user session", "useUser hook", "get the user", "is user authenticated client-side"
 - **role-gate** | `MUKE-coder/vibekit/role-gate` | TRIGGERS: "show this only to admins", "hide for free users", "conditionally render by role", "<RoleGate>"
@@ -20,6 +20,7 @@
 - **two-factor-setup** | `MUKE-coder/vibekit/two-factor-setup` | TRIGGERS: "2FA setup", "TOTP enrollment", "QR code authenticator", "backup codes"
 - **device-list** | `MUKE-coder/vibekit/device-list` | TRIGGERS: "active sessions", "manage devices", "sign out all devices", "session management UI"
 - **impersonation** | `MUKE-coder/vibekit/impersonation` | TRIGGERS: "log in as user", "admin impersonation", "support agent view as customer", "act as user"
+- **pin-gate** | `MUKE-coder/vibekit/pin-gate` | TRIGGERS: "single user app", "personal app with no accounts", "PIN lock", "passcode gate", "just me using it", "protect my own data", "no sign up needed", "password protect the whole app", "requirePin()"
 
 ## 2. Data Fetching & Caching (10 items)
 
@@ -81,7 +82,7 @@
 - **banner** | `MUKE-coder/vibekit/banner` | TRIGGERS: "announcement banner", "top-of-page alert", "dismissible info bar"
 - *CommandPalette (alternative)*: install from JB legacy `vibekit.desishub.com/r/command-palette.json`: for the multi-entity ⌘K palette use `global-search` from this registry.
 
-## 6. File & Media (14 items)
+## 6. File & Media (16 items)
 
 - **upload-file** | `MUKE-coder/vibekit/upload-file` | TRIGGERS: "upload file from browser", "XHR with progress + abort", "presigned PUT helper"
 - **image-upload** | `MUKE-coder/vibekit/image-upload` | TRIGGERS: "image upload with preview", "drag-drop image", "avatar uploader"
@@ -97,6 +98,8 @@
 - **storage-s3** | `MUKE-coder/vibekit/storage-s3` | TRIGGERS: "Amazon S3 upload", "S3 bucket", "store files on AWS"
 - **storage-cloudinary** | `MUKE-coder/vibekit/storage-cloudinary` | TRIGGERS: "Cloudinary", "image transformations in the URL", "resize images on delivery"
 - **storage-vercel-blob** | `MUKE-coder/vibekit/storage-vercel-blob` | TRIGGERS: "Vercel Blob", "blob storage on Vercel"
+- **storage-local** | `MUKE-coder/vibekit/storage-local` | TRIGGERS: "uploads without a bucket", "local file storage", "test uploads with no credentials", "DATA_MODE=local storage", "save files to disk in dev"
+- **local-uploads-route** | `MUKE-coder/vibekit/local-uploads-route` | TRIGGERS: "serve locally uploaded files", "local upload URL 404s", "render an image uploaded in local mode"
 
 ## 7. Documents & Export (5 items)
 
@@ -140,7 +143,7 @@
 - **theme-toggle** | `MUKE-coder/vibekit/theme-toggle` | TRIGGERS: "dark mode toggle", "theme switch", "light/dark/system dropdown"
 - **org-switcher** | `MUKE-coder/vibekit/org-switcher` | TRIGGERS: "workspace switcher", "organization dropdown", "switch between orgs"
 
-## 11. Utilities & Infra (12 items)
+## 11. Utilities & Infra (13 items)
 
 - **formatters** | `MUKE-coder/vibekit/formatters` | TRIGGERS: "format currency / date / number / percent / bytes", "Intl wrappers", "consistent string format"
 - **env-validator** | `MUKE-coder/vibekit/env-validator` | TRIGGERS: "validate env vars", "Zod env schema", "fail fast on missing env"
@@ -154,6 +157,7 @@
 - **db-provider** | `MUKE-coder/vibekit/db-provider` | TRIGGERS: "Neon vs Supabase vs Vercel Postgres", "pooled vs direct connection", "DATABASE_URL for migrations", "too many connections", "migrations hang or half-apply"
 - **tenant-scope** | `MUKE-coder/vibekit/tenant-scope` | TRIGGERS: "multi-tenant scope", "scopedDb(orgId)", "auto-filter by orgId", "B2B SaaS Prisma"
 - **audit-log** | `MUKE-coder/vibekit/audit-log` | TRIGGERS: "audit log", "recordAudit()", "withAudit middleware", "track who changed what"
+- **data-mode** | `MUKE-coder/vibekit/data-mode` | TRIGGERS: "run without credentials", "local-first mode", "DATA_MODE", "skip Neon and Upstash for now", "no API keys yet", "offline development", "run the app before signing up for anything"
 
 ## 12. State, Hooks & DX (12 items)
 

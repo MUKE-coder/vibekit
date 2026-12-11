@@ -14,17 +14,31 @@ import { Resend } from "resend";
  *     // text/html alternatives also supported
  *   });
  *
- * Dev-mode preview: if RESEND_DEV_PREVIEW=true (or NODE_ENV=development
- * with no RESEND_API_KEY), payloads are logged instead of sent. Useful
- * for local development without burning a free-tier send.
+ * Dev-mode preview: if RESEND_DEV_PREVIEW=true, DATA_MODE=local, or
+ * NODE_ENV=development with no RESEND_API_KEY, payloads are logged instead of
+ * sent. Useful for local development without burning a free-tier send, and it
+ * is what makes DATA_MODE a single switch rather than one more variable to
+ * remember alongside it.
  */
+
+import { isLocalMode } from "@/lib/data-mode";
 
 const apiKey = process.env.RESEND_API_KEY;
 const fromAddress = process.env.RESEND_FROM_EMAIL;
 
-const isDevPreview =
-  process.env.RESEND_DEV_PREVIEW === "true" ||
-  (process.env.NODE_ENV !== "production" && !apiKey);
+/**
+ * Evaluated per send rather than once at module load. isLocalMode() throws on
+ * a malformed DATA_MODE, and at module scope that would be an import-time
+ * crash somewhere up the tree with no obvious connection to the real cause.
+ * Inside the function the same mistake surfaces on the send that provoked it.
+ */
+function isDevPreview(): boolean {
+  return (
+    process.env.RESEND_DEV_PREVIEW === "true" ||
+    isLocalMode() ||
+    (process.env.NODE_ENV !== "production" && !apiKey)
+  );
+}
 
 const client = apiKey ? new Resend(apiKey) : null;
 
@@ -69,7 +83,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
     throw new Error("sendEmail: RESEND_FROM_EMAIL is not set and no `from` override passed");
   }
 
-  if (isDevPreview) {
+  if (isDevPreview()) {
     console.log("[sendEmail · dev preview]", {
       from,
       to: input.to,

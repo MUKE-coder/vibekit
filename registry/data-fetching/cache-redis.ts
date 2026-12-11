@@ -19,7 +19,17 @@ import { Redis } from "@upstash/redis";
  * Uses the standard Upstash env (`UPSTASH_REDIS_REST_URL` +
  * `UPSTASH_REDIS_REST_TOKEN`). Lazy-initialised so the file is safe to
  * import from server components.
+ *
+ * With DATA_MODE=local there is no Upstash at all and the cache is a Map in
+ * this process. Without that branch the calls below still "work", because
+ * every one of them catches and returns a miss, but each request then pays a
+ * failed Redis attempt to learn nothing: correct, and slower than no cache.
+ * A Map is only valid because local mode is single-process by definition;
+ * `dataMode()` refuses local mode in a production build, where per-instance
+ * memory would mean every instance disagreeing about what is cached.
  */
+
+import { isLocalMode } from "@/lib/data-mode";
 
 let _redis: Redis | null = null;
 function getClient(): Redis {
@@ -30,9 +40,27 @@ function getClient(): Redis {
 
 const DEFAULT_TTL_SECONDS = 60;
 
+/** The local-mode store. Values hold their own expiry, checked on read. */
+const memory = new Map<string, { value: unknown; expiresAt: number }>();
+
+function memoryGet<T>(key: string): T | null {
+  const hit = memory.get(key);
+  if (!hit) return null;
+  if (hit.expiresAt <= Date.now()) {
+    memory.delete(key);
+    return null;
+  }
+  return hit.value as T;
+}
+
 /** Read a JSON-serialised value from cache. Returns null on miss. */
 export async function cacheGet<T>(key: string): Promise<T | null> {
   try {
+    // Inside the try, not before it. isLocalMode() throws on a malformed
+    // DATA_MODE, and this file's contract is that nothing in the cache layer
+    // breaks a request: a config typo here becomes a miss, and the loud error
+    // still comes from storage, email or data-mode's own callers.
+    if (isLocalMode()) return memoryGet<T>(key);
     const value = await getClient().get<T>(key);
     return value ?? null;
   } catch {
@@ -43,6 +71,10 @@ export async function cacheGet<T>(key: string): Promise<T | null> {
 /** Write a value to cache with TTL (seconds). */
 export async function cacheSet<T>(key: string, value: T, ttlSeconds: number = DEFAULT_TTL_SECONDS): Promise<void> {
   try {
+    if (isLocalMode()) {
+      memory.set(key, { value, expiresAt: Date.now() + ttlSeconds * 1000 });
+      return;
+    }
     await getClient().set(key, value, { ex: ttlSeconds });
   } catch {
     /* best-effort */

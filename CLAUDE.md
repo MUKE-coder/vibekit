@@ -119,6 +119,13 @@ subscription leaks pass a typecheck. Re-read those by hand.
   back to one for `.cmd` shims such as the Vercel CLI, where it refuses any
   argument holding a shell metacharacter: one of those arguments is a project
   name typed into a web form.
+- Changed `scaffold/plan-manifest.mjs` or `scaffold/validate-plan.mjs`? Run
+  them: `node scaffold/validate-plan.mjs --dir <a project>` must fail on a
+  contradictory plan and pass on a fixed one, and `cd cli && npm test` covers
+  both directions. They share one parser, exported from `plan-manifest.mjs`,
+  for the same reason the env pair does: two parsers drift, and then the
+  validator passes a plan the manifest cannot describe. Keep `main()` behind
+  its entry-module guard, or importing the parser writes a manifest.
 - Changed a doc? Check whether the same fact is stated in another doc, and
   whether any relative link you touched still resolves.
 - Changed anything in `references/`? It ships to user projects, so

@@ -19,17 +19,31 @@
  *   await remove(stored.key);
  *
  * Env:
- *   STORAGE_PROVIDER   uploadthing | r2 | s3 | cloudinary | vercel-blob
- *                      (default: uploadthing)
+ *   STORAGE_PROVIDER   local | uploadthing | r2 | s3 | cloudinary | vercel-blob
+ *                      (default: local when DATA_MODE=local, else uploadthing)
+ *   DATA_MODE          local | production
+ *
+ * `local` writes to disk instead of a bucket, so the upload flow can be built
+ * and seen working before anyone signs up for storage. It is selected
+ * automatically in local mode, which is what makes DATA_MODE a single switch
+ * rather than a variable you then have to remember to pair with this one.
  */
 
+import { isLocalMode } from "@/lib/data-mode";
 import type { PutInput, StorageAdapter, StoredObject } from "@/lib/storage-types";
 
 export type { PutInput, StorageAdapter, StoredObject };
 
-export type StorageProvider = "uploadthing" | "r2" | "s3" | "cloudinary" | "vercel-blob";
+export type StorageProvider =
+  | "local"
+  | "uploadthing"
+  | "r2"
+  | "s3"
+  | "cloudinary"
+  | "vercel-blob";
 
 const LOADERS: Record<StorageProvider, () => Promise<StorageAdapter>> = {
+  local: async () => (await import("@/lib/storage-local")).adapter,
   uploadthing: async () => (await import("@/lib/storage-uploadthing")).adapter,
   r2: async () => (await import("@/lib/storage-r2")).adapter,
   s3: async () => (await import("@/lib/storage-s3")).adapter,
@@ -38,7 +52,10 @@ const LOADERS: Record<StorageProvider, () => Promise<StorageAdapter>> = {
 };
 
 function selected(): StorageProvider {
-  const raw = (process.env.STORAGE_PROVIDER ?? "uploadthing").trim().toLowerCase();
+  // An explicit STORAGE_PROVIDER always wins, so local mode can still be
+  // pointed at a real bucket when that is what you are testing.
+  const fallback = isLocalMode() ? "local" : "uploadthing";
+  const raw = (process.env.STORAGE_PROVIDER ?? fallback).trim().toLowerCase();
   if (raw in LOADERS) return raw as StorageProvider;
   throw new Error(
     `STORAGE_PROVIDER is "${raw}", which is not one of: ${Object.keys(LOADERS).join(", ")}`,

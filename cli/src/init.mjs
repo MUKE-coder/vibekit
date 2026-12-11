@@ -9,8 +9,9 @@ import { installUiUxSkill, UIUX_MANUAL_CMD } from "./skills.mjs";
 import { bold, confirm, cyan, dim, fail, green, log, ok, select, skip, step, warn, isInteractive } from "./ui.mjs";
 
 /**
-* Adds `"predev": "node scripts/setup-env.mjs"` to the project's package.json,
- * so a missing environment variable is caught by `pnpm dev` itself.
+ * Wires the project's package.json scripts: `predev` so a missing environment
+ * variable is caught by `pnpm dev` itself, plus `env:check`, `deploy`,
+ * `plan:check` and `plan:manifest`.
  *
  * Only when package.json exists: `init` is often run before the Next app is
  * scaffolded, and writing one here would fight create-next-app. When it is
@@ -35,47 +36,63 @@ async function wirePredev(cwd) {
     return;
   }
 
-  const HOOK = "node scripts/setup-env.mjs";
-  const LINT = "node scripts/validate-env-example.mjs";
-  const SHIP = "node scripts/deploy.mjs";
   pkg.scripts ??= {};
   let changed = false;
 
-  if (pkg.scripts.predev === HOOK) {
-    skip("predev already wired");
-  } else if (pkg.scripts.predev) {
-    // Someone else's predev is theirs. Clobbering it would break their build
-    // to fix a problem they have not got.
-    warn(`predev is already "${pkg.scripts.predev}", leaving it alone`);
-    log(dim(`     Add this yourself to enable the env form: ${HOOK}`));
-  } else {
-    pkg.scripts.predev = HOOK;
+  /**
+   * Claims one script name, and never takes one that is already somebody
+   * else's: clobbering it would break their build to fix a problem they have
+   * not got. `hint` is printed in that case, for the hooks where losing the
+   * wiring costs the user a feature rather than a convenience.
+   */
+  const claim = (name, command, done, hint) => {
+    if (pkg.scripts[name] === command) {
+      skip(`${name} already wired`);
+      return;
+    }
+    if (pkg.scripts[name]) {
+      warn(`${name} is already "${pkg.scripts[name]}", leaving it alone`);
+      if (hint) log(dim(`     ${hint}: ${command}`));
+      return;
+    }
+    pkg.scripts[name] = command;
     changed = true;
-    ok("package.json: predev runs the env check before dev");
-  }
+    ok(`package.json: ${done}`);
+  };
 
-  if (pkg.scripts["env:check"] === LINT) {
-    skip("env:check already wired");
-  } else if (pkg.scripts["env:check"]) {
-    warn(`env:check is already "${pkg.scripts["env:check"]}", leaving it alone`);
-  } else {
-    pkg.scripts["env:check"] = LINT;
-    changed = true;
-    ok("package.json: env:check validates the .env.example annotations");
-  }
+  claim(
+    "predev",
+    "node scripts/setup-env.mjs",
+    "predev runs the env check before dev",
+    "Add this yourself to enable the env form",
+  );
+
+  claim(
+    "env:check",
+    "node scripts/validate-env-example.mjs",
+    "env:check validates the .env.example annotations",
+  );
 
   // Named "deploy" because that is what people look for, but note that
   // `pnpm deploy` is one of pnpm's own builtins and will NOT run this: it has
   // to be `pnpm run deploy`. npm and yarn have no such conflict.
-  if (pkg.scripts.deploy === SHIP) {
-    skip("deploy already wired");
-  } else if (pkg.scripts.deploy) {
-    warn(`deploy is already "${pkg.scripts.deploy}", leaving it alone`);
-  } else {
-    pkg.scripts.deploy = SHIP;
-    changed = true;
-    ok("package.json: deploy opens the one-click deploy page");
-  }
+  claim(
+    "deploy",
+    "node scripts/deploy.mjs",
+    "deploy opens the one-click deploy page",
+  );
+
+  claim(
+    "plan:check",
+    "node scripts/validate-plan.mjs",
+    "plan:check looks for contradictions in the four planning files",
+  );
+
+  claim(
+    "plan:manifest",
+    "node scripts/plan-manifest.mjs",
+    "plan:manifest writes .vibekit/plan.json for agents to read",
+  );
 
   if (changed) {
     // Two spaces and a trailing newline: what npm itself writes.
@@ -315,8 +332,9 @@ export async function init(options) {
   log(bold("  Next"));
   log(`  ${dim("1.")} Add your generated ${cyan("project-description.md")}, ${cyan("project-phases.md")},`);
   log(`     ${cyan("design-style-guide.md")} and ${cyan("prompt.md")} to this folder.`);
-  log(`  ${dim("2.")} Open your agent and paste ${cyan("prompt.md")} to start Phase 1.`);
-  log(`  ${dim("3.")} Before deploying, run ${cyan("pre-deploy-review.md")}.`);
+  log(`  ${dim("2.")} Run ${cyan("pnpm run plan:check")} to find contradictions between them.`);
+  log(`  ${dim("3.")} Open your agent and paste ${cyan("prompt.md")} to start Phase 1.`);
+  log(`  ${dim("4.")} Before deploying, run ${cyan("pre-deploy-review.md")}.`);
   log();
   log(dim("  Docs: https://vibekit.desishub.com/docs/quickstart"));
   log();

@@ -37,6 +37,8 @@ export const REFERENCE_FILES = [
   { name: "references/nextjs-16.md", purpose: "Stable Next.js 16 features, and the experimental ones to refuse" },
   { name: "references/registry-laws.md", purpose: "Catching what the typecheck cannot see" },
   { name: "references/ux-laws.md", purpose: "The UX laws as build rules you can check" },
+  { name: "references/local-first.md", purpose: "Running with no credentials, and apps with one user" },
+  { name: "references/crud-path.md", purpose: "One entity wired end to end, every layer" },
 ];
 
 /**
@@ -67,6 +69,16 @@ export const SCAFFOLD_FILES = [
     from: "scaffold/env.example.annotated",
     to: "references/env.example.annotated",
     purpose: "The annotated .env.example the setup form reads",
+  },
+  {
+    from: "scaffold/plan-manifest.mjs",
+    to: "scripts/plan-manifest.mjs",
+    purpose: "Turns the four planning files into .vibekit/plan.json",
+  },
+  {
+    from: "scaffold/validate-plan.mjs",
+    to: "scripts/validate-plan.mjs",
+    purpose: "Finds contradictions between the four planning files",
   },
 ];
 

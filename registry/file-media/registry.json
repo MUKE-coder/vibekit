@@ -131,10 +131,11 @@
       "name": "storage",
       "type": "registry:lib",
       "title": "put + remove + publicUrl (provider-agnostic)",
-      "description": "One upload API over UploadThing, R2, S3, Cloudinary and Vercel Blob, chosen by STORAGE_PROVIDER. Adapters are imported lazily, so you install only the SDK you use and the other four never enter the bundle. The key put() returns is authoritative: UploadThing and Cloudinary mint their own.",
+      "description": "One upload API over the local filesystem, UploadThing, R2, S3, Cloudinary and Vercel Blob, chosen by STORAGE_PROVIDER and defaulting to local when DATA_MODE=local. Adapters are imported lazily, so you install only the SDK you use and the others never enter the bundle. The key put() returns is authoritative: UploadThing and Cloudinary mint their own.",
       "registryDependencies": [
         "MUKE-coder/vibekit/storage-types",
-        "MUKE-coder/vibekit/storage-uploadthing"
+        "MUKE-coder/vibekit/storage-uploadthing",
+        "MUKE-coder/vibekit/data-mode"
       ],
       "files": [
         {
@@ -216,6 +217,34 @@
           "path": "storage-vercel-blob.ts",
           "type": "registry:lib",
           "target": "~/lib/storage-vercel-blob.ts"
+        }
+      ]
+    },
+    {
+      "name": "storage-local",
+      "type": "registry:lib",
+      "title": "Local filesystem storage adapter",
+      "description": "The sixth storage backend: writes to .vibekit/local/uploads instead of a bucket, so the whole upload flow can be built and seen working with no credentials. Selected automatically when DATA_MODE=local. Resolves every key under the uploads directory and refuses one that escapes it, because keys arrive from URLs. Install local-uploads-route alongside it or the URLs it returns will 404.",
+      "registryDependencies": ["MUKE-coder/vibekit/storage-types", "MUKE-coder/vibekit/data-mode"],
+      "files": [
+        {
+          "path": "storage-local.ts",
+          "type": "registry:lib",
+          "target": "~/lib/storage-local.ts"
+        }
+      ]
+    },
+    {
+      "name": "local-uploads-route",
+      "type": "registry:lib",
+      "title": "GET /api/local-uploads/[...key]",
+      "description": "Serves the files storage-local wrote, so a locally uploaded image renders. Answers 404 outside DATA_MODE=local, so it cannot hand out instance filesystem bytes in production. Serves anything that is not an image, video, audio or PDF as an octet-stream attachment with nosniff: an uploaded SVG served inline from the app's own origin is stored XSS.",
+      "registryDependencies": ["MUKE-coder/vibekit/storage-local", "MUKE-coder/vibekit/data-mode"],
+      "files": [
+        {
+          "path": "local-uploads-route.ts",
+          "type": "registry:lib",
+          "target": "~/app/api/local-uploads/[...key]/route.ts"
         }
       ]
     }

@@ -376,4 +376,113 @@ describe("vibekit CLI", () => {
       await rm(d, { recursive: true, force: true });
     }
   });
+
+  it("installs the plan scripts and wires both package.json hooks", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-plan-"));
+    try {
+      await writeFile(
+        path.join(d, "package.json"),
+        JSON.stringify({ name: "t", scripts: {} }, null, 2),
+      );
+      await vibekit(["init", "--dir", d, "--agent", "claude", "--yes", "--no-mcp"]);
+
+      assert.ok(existsSync(path.join(d, "scripts", "plan-manifest.mjs")));
+      assert.ok(existsSync(path.join(d, "scripts", "validate-plan.mjs")));
+
+      const pkg = JSON.parse(await readFile(path.join(d, "package.json"), "utf8"));
+      assert.equal(pkg.scripts["plan:check"], "node scripts/validate-plan.mjs");
+      assert.equal(pkg.scripts["plan:manifest"], "node scripts/plan-manifest.mjs");
+    } finally {
+      await rmQuiet(d);
+    }
+  });
+
+  it("the installed plan scripts catch a contradiction and agree on a fixed plan", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-plan-run-"));
+    try {
+      await vibekit(["init", "--dir", d, "--agent", "claude", "--yes", "--no-mcp"]);
+
+      // A plan that contradicts itself twice: an unreplaced placeholder, and
+      // a dark mode decision the phases ignore.
+      const description = [
+        "# Demo: Project Description",
+        "",
+        "## What This App Does",
+        "A demo.",
+        "",
+        "## Features: Complete List",
+        "1. Notes: write a note",
+        "",
+        "## Data Model",
+        "- **Note:** id, body",
+        "",
+        "## Pages / Screens",
+        "1. `/notes`: the list",
+        "",
+        "## Integrations",
+        "- **Auth:** Better Auth",
+        "- **Email:** [Resend / None]",
+        "- **Payments:** None",
+        "- **File uploads:** None",
+        "- **AI features:** None",
+        "- **Dark mode:** No",
+        "",
+      ].join("\n");
+
+      const phases = [
+        "# Demo: Build Phases",
+        "",
+        "## Phase 1: Foundation",
+        "### Tasks",
+        "- [ ] Add the Note model and build `/notes`",
+        "- [ ] Add next-themes ThemeProvider",
+        "",
+      ].join("\n");
+
+      await writeFile(path.join(d, "project-description.md"), description);
+      await writeFile(path.join(d, "project-phases.md"), phases);
+      await writeFile(path.join(d, "design-style-guide.md"), "# Demo: Style\n");
+      await writeFile(path.join(d, "prompt.md"), "# Build\n");
+
+      const validator = path.join(d, "scripts", "validate-plan.mjs");
+      const env = { ...process.env, NO_COLOR: "1" };
+
+      const bad = await run(process.execPath, [validator], { cwd: d, env }).then(
+        (r) => ({ code: 0, ...r }),
+        (e) => ({ code: e.code ?? 1, stdout: e.stdout ?? "", stderr: e.stderr ?? "" }),
+      );
+      assert.equal(bad.code, 1, "a contradictory plan must fail");
+      assert.match(bad.stderr, /unreplaced template text/);
+      assert.match(bad.stderr, /Dark mode: No/);
+
+      // Fix both and it passes, which is the half that proves the validator is
+      // not simply always failing.
+      await writeFile(
+        path.join(d, "project-description.md"),
+        description.replace("[Resend / None]", "None"),
+      );
+      await writeFile(
+        path.join(d, "project-phases.md"),
+        phases.replace("- [ ] Add next-themes ThemeProvider", "- [ ] Hardcode the light palette"),
+      );
+
+      const good = await run(process.execPath, [validator], { cwd: d, env });
+      assert.match(good.stdout, /^ok /m);
+
+      // And the manifest the agents read is generated from the same parse.
+      await run(process.execPath, [path.join(d, "scripts", "plan-manifest.mjs")], {
+        cwd: d,
+        env,
+      });
+      const manifest = JSON.parse(
+        await readFile(path.join(d, ".vibekit", "plan.json"), "utf8"),
+      );
+      assert.equal(manifest.appName, "Demo");
+      assert.deepEqual(manifest.entities, ["Note"]);
+      assert.equal(manifest.integrations.darkMode.enabled, false);
+      assert.equal(manifest.unresolvedPlaceholders, 0);
+    } finally {
+      await rmQuiet(d);
+    }
+  });
 });

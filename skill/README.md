@@ -193,6 +193,99 @@ you whichever model you switch to.
 You still need each underlying CLI installed and signed in. T3 Code does not
 provide models of its own: it is the panel, not the engine.
 
+### The workflow, start to finish
+
+The thing worth avoiding is planning in one place and building in another:
+generating the four files in a browser chat, then rebuilding the project by
+hand inside the workspace. The files are the contract, so they belong in the
+repository the agent is editing.
+
+**1. Start from the workspace, not from a chat.** Open or create the T3 Code
+workspace for the project first. It is a git repository per thread, which is
+what makes the rest of this work.
+
+**2. Install the rules before the first prompt.**
+
+```bash
+npx vibekit-framework init --agent t3
+```
+
+Do this before asking for any code. An agent that has already written a `src/`
+folder has to be talked out of it, and the rules exist to prevent the first
+version rather than to fix it.
+
+**3. Plan in the workspace.** Paste `CLAUDE_PROMPT.md` into the thread and
+answer the interview there. The agent writes `project-description.md`,
+`project-phases.md`, `design-style-guide.md` and `prompt.md` straight into the
+project root, because it has file access. Nothing is copied by hand.
+
+**4. Check the plan before any code.**
+
+```bash
+pnpm run plan:check
+```
+
+This is the step that pays for itself. It finds the contradictions between the
+four files: an integration decided in one and absent from the other, a
+`[placeholder]` the interview did not replace, a dark mode decision the phase
+plan contradicts. Fix those while they are still markdown.
+
+**5. Let the agent read the plan rather than re-derive it.**
+
+```bash
+pnpm run plan:manifest
+```
+
+Writes `.vibekit/plan.json`: the integrations in play, the entities, the pages,
+the phase list and which phase is current. An agent switching into the thread
+reads one JSON file instead of re-interpreting a few thousand words of prose,
+and two agents reading it reach the same answer. Regenerate it after editing
+the plan: it is derived, and editing it does nothing.
+
+**6. Build one phase, then stop.** `project-phases.md` has checkpoints for a
+reason. Stopping at one is also what makes switching model safe: the next
+agent starts from a checkpoint, not from the middle of a half-written feature.
+
+**7. Verify in the preview, not in the transcript.** T3 Code gives you a
+collaborative browser preview, so use it: start the dev server, open the page
+the phase was about, click the main flow, and look at the empty and error
+states. A phase is done when it has been run. `references/verification.md` is
+the full contract.
+
+**8. Run the checks before marking the phase complete.**
+
+```bash
+pnpm build
+pnpm run plan:check
+pnpm run env:check
+```
+
+Then the review prompts: `pre-design-review.md` against the style guide, and
+`pre-deploy-review.md` before going live. Fix every Critical.
+
+**9. Report what is actually true.** Which tasks are done, which need
+credentials nobody has provided yet, and which are not started. Say it in those
+three groups rather than as one claim of completion.
+
+### Switching model mid-project
+
+The rules follow you, because step 2 wrote the file every agent reads. Two
+things still need care:
+
+- **Stop at a phase checkpoint first.** Handing a half-finished feature to a
+  different model is how two implementations of the same thing end up in one
+  codebase.
+- **Regenerate the manifest** if the plan changed, so the incoming agent reads
+  the current state and not the one from two phases ago.
+
+### If credentials are missing
+
+A workspace usually has no Neon, Upstash or R2 credentials on the first day,
+and that is not a reason to stop building. Set `DATA_MODE=local` and the
+optional integrations stand in for themselves: uploads go to disk, the cache
+lives in memory, email is logged. `references/local-first.md` covers it,
+including why the database stays Postgres.
+
 ---
 
 ## Multi-agent setup (use VibeKit with multiple agents)

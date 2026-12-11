@@ -22,6 +22,8 @@ Read the one you need, in full, and come back.
 | `framework-feedback.md` | When you hand-write something the registry should have given you, or hit a bug in the framework itself. File it while you are there |
 | `nextjs-16.md` | Caching, prefetching, a `<Link>`, a page transition, or any `next.config.ts` change. The stable feature set with code, and the experimental list to refuse. Next.js blog posts do not state stability, so this is where that judgement lives |
 | `ux-laws.md` | Deciding what goes on a screen, in what order, and what the user does next. The nine UX laws turned into rules you can check: one filled button, 44px targets, 100ms feedback, and the last screen of every flow |
+| `local-first.md` | A project with no credentials yet, or an app whose only user is its owner. `DATA_MODE=local` so storage, cache and email stand in for themselves, why the database stays Postgres, and the single-owner PIN gate |
+| `crud-path.md` | Building the first list-and-detail feature, or a second one that should match the first. One entity wired end to end: schema, shared Zod, paginated handler, cached GET, React Query hooks, optimistic edit, the eight states, the seed |
 | `registry-laws.md` | Changing a registry primitive. The typecheck cannot see runtime behaviour; this is how you catch what it misses |
 | `env.example.annotated` | Writing the project's `.env.example`. The annotation format `scripts/setup-env.mjs` reads to build the setup form, with worked entries for Neon, Better Auth, Upstash, Resend and Stripe. Check your own with `node scripts/validate-env-example.mjs --strict` |
 

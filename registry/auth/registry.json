@@ -142,6 +142,20 @@
           "target": "~/lib/impersonation.ts"
         }
       ]
+    },
+    {
+      "name": "pin-gate",
+      "type": "registry:lib",
+      "title": "requirePin + verifyPin + changePin (single-owner lock)",
+      "description": "A lock on the front door of a one-user app, for personal tools that need no accounts or roles. scrypt-hashed PIN in APP_PIN_HASH, HMAC-signed httpOnly session cookie carrying its own expiry, constant-time compares, and a failure counter in Postgres rather than in memory so a cold start does not reset the lockout. NOT user authentication: it identifies nobody, so every route that touches data must call requirePin. Move to Better Auth the moment rows belong to different people.",
+      "registryDependencies": ["MUKE-coder/vibekit/db"],
+      "files": [
+        {
+          "path": "pin-gate.ts",
+          "type": "registry:lib",
+          "target": "~/lib/pin-gate.ts"
+        }
+      ]
     }
   ]
 }
