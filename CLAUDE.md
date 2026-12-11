@@ -106,6 +106,11 @@ subscription leaks pass a typecheck. Re-read those by hand.
   `main()` in `setup-env.mjs` behind its entry-module guard: without it,
   importing the parser starts a web server. `deploy.mjs` imports that parser
   too, so CI asserts the import does not hang.
+- The three `.env.example` annotations the scripts read (`match:`, `deploy:`,
+  `autofill:`) all have their allowed values exported from `setup-env.mjs`
+  (`DEPLOY_MODES`, `AUTOFILL_MODES`) and validated against those exports. Add a
+  mode in one place only, or the validator and the script disagree about what
+  is legal.
 - `scaffold/deploy.mjs` creates a GitHub repository and deploys. Three things
   in it are load-bearing and must not be relaxed: it binds to `127.0.0.1` and
   checks the `Host` header, the execute endpoint needs a per-run token, and it

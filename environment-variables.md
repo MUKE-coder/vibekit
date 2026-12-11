@@ -89,12 +89,51 @@ DATABASE_URL=
 | `secret` | Masks the input |
 | `match:` | A regex that rejects a value that cannot be right |
 | `deploy:` | What this becomes in production: `same` (default), `url`, `generate` or `skip` |
+| `autofill:` | How to obtain it without asking: `generate`, `vercel-pull` or `neon` |
 
 `references/env.example.annotated` is the full worked example, with entries for
 Neon, Better Auth, Upstash Redis, Resend and Stripe you can copy from.
 
 Add a variable to `.env.example` with these comments and the setup form picks it
 up with no other change.
+
+### Values you never have to type
+
+Some values nobody should be asked for. A signing secret is 32 random bytes:
+there is no dashboard to visit and no way for a person to produce a better one
+than the machine can. `# autofill:` says so, and setup fills it in before it
+asks you anything.
+
+| Mode | Where the value comes from |
+|---|---|
+| `generate` | 32 random bytes, locally. No account, no network, nothing to fail |
+| `vercel-pull` | The linked Vercel project, via `vercel env pull` |
+| `neon` | The Neon project already in your CLI context, pooled connection string |
+
+```ini
+# Better Auth: signs and encrypts session cookies
+# steps: Generated for you. Nothing to do.
+# secret
+# autofill: generate
+# deploy: generate
+BETTER_AUTH_SECRET=
+```
+
+On the annotated template this takes the questions a new project asks from five
+down to three, and the three that remain are the ones that genuinely need you
+to open a provider's dashboard.
+
+All of it is best effort. A missing CLI or a logged-out one is not an error: the
+variable just goes back to being a question in the form, which is where it was
+headed anyway. Nothing here blocks `pnpm dev`.
+
+Two deliberate limits:
+
+- `--check` never autofills, because it must report the state rather than change
+  it. A CI run that writes a fresh secret into `.env.local` is a surprise.
+- `neon` reuses the project your CLI already points at and never creates one.
+  Creating a cloud resource on your account as a side effect of `pnpm dev` is
+  not a decision a dev-server hook gets to take.
 
 ### What changes when you deploy
 

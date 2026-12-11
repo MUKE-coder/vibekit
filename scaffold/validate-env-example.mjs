@@ -24,7 +24,13 @@
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
-import { parseExample, parseEnvFile, looksLikePlaceholder, DEPLOY_MODES } from "./setup-env.mjs";
+import {
+  parseExample,
+  parseEnvFile,
+  looksLikePlaceholder,
+  DEPLOY_MODES,
+  AUTOFILL_MODES,
+} from "./setup-env.mjs";
 
 const CWD = process.cwd();
 const argv = process.argv.slice(2);
@@ -54,6 +60,17 @@ const rel = (p) => path.relative(CWD, p).split(path.sep).join("/") || p;
 const at = (spec) => c.dim(`${rel(EXAMPLE)}:${spec.line}`);
 const fail = (spec, msg) => errors.push(`${spec.name} ${msg}\n      ${at(spec)}`);
 const warn = (spec, msg) => warnings.push(`${spec.name} ${msg}\n      ${at(spec)}`);
+
+/**
+ * True when the steps describe generating the value locally, which means the
+ * project can mint it rather than fetch it. A Stripe key is issued by Stripe,
+ * so the name is not the signal: the instructions are.
+ */
+function selfIssuedSecret(spec) {
+  return /openssl\s+rand|randombytes|uuidgen|generate\s+(one|it|a\s+\w+)\s+yourself|rand\s+-base64/i.test(
+    spec.steps.join(" "),
+  );
+}
 
 /* -------------------------------------------------------------- the variables */
 
@@ -148,6 +165,25 @@ for (const spec of specs) {
     );
   }
 
+  // An unknown autofill mode means the value is silently never filled, and the
+  // user is asked for something the project could have obtained for them.
+  if (spec.autofill && !Object.hasOwn(AUTOFILL_MODES, spec.autofill)) {
+    fail(
+      spec,
+      `has an unknown \`autofill: ${spec.autofill}\`. Use one of: ` +
+        Object.keys(AUTOFILL_MODES).join(", "),
+    );
+  }
+
+  // A secret the project mints itself never needs to be asked for at all.
+  if (spec.secret && !spec.autofill && selfIssuedSecret(spec)) {
+    warn(
+      spec,
+      "is generated locally, so `# autofill: generate` would fill it in without " +
+        "asking. Every question removed is one the user cannot get wrong",
+    );
+  }
+
   // A localhost value that is pushed unchanged is a broken production app.
   if (spec.deploy === "same" && /localhost|127\.0\.0\.1/i.test(spec.example)) {
     warn(
@@ -162,11 +198,7 @@ for (const spec of specs) {
   // a Stripe key is issued by Stripe, so `deploy: generate` would replace a
   // working key with noise. The steps say which kind it is, so read those
   // rather than guessing from the name.
-  const selfIssued =
-    /openssl\s+rand|randombytes|uuidgen|generate\s+(one|it|a\s+\w+)\s+yourself|rand\s+-base64/i.test(
-      spec.steps.join(" "),
-    );
-  if (spec.secret && spec.deploy === "same" && selfIssued) {
+  if (spec.secret && spec.deploy === "same" && selfIssuedSecret(spec)) {
     warn(
       spec,
       "is a secret you generate yourself, pushed unchanged to production. " +

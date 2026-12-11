@@ -19,10 +19,21 @@
  *   node scripts/setup-env.mjs --check    report and exit 1, for CI
  *   node scripts/setup-env.mjs --all      revisit every variable, not just missing
  *   node scripts/setup-env.mjs --ui       serve the form even without a TTY
+ *
+ * Variables annotated `# autofill:` are obtained without asking first: see
+ * AUTOFILL_MODES. --check never writes, so it does not autofill either.
  */
 
 import { createServer } from "node:http";
-import { existsSync, readFileSync, writeFileSync, copyFileSync, realpathSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  writeFileSync,
+  copyFileSync,
+  realpathSync,
+  unlinkSync,
+} from "node:fs";
+import { randomBytes } from "node:crypto";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
@@ -62,6 +73,21 @@ export const DEPLOY_MODES = {
   url: "Replace with the deployment's own URL, which is not known until the project exists.",
   generate: "Mint a fresh secret for production, so a leaked dev secret is not also the live one.",
   skip: "Never push this one. For local-only switches.",
+};
+
+/**
+ * What `# autofill:` in .env.example means: a value this script can obtain
+ * rather than asking a person for it.
+ *
+ * Every question removed from the form is a question a non-technical user
+ * cannot get wrong. `generate` needs nothing at all and should be used for
+ * every self-issued secret. The others need their CLI installed and signed in,
+ * which is why nothing here is fatal when it fails: it falls back to asking.
+ */
+export const AUTOFILL_MODES = {
+  generate: "Mint it locally with crypto.randomBytes. Needs no account and no network.",
+  "vercel-pull": "Read it from the linked Vercel project with `vercel env pull`.",
+  neon: "Create or reuse a Neon project with the Neon CLI and take its pooled connection string.",
 };
 
 /* ------------------------------------------------------------------ parsing */
@@ -109,6 +135,7 @@ export function parseExample(text) {
       secret: false,
       match: null,
       deploy: "same",
+      autofill: "",
     };
 
     let mode = null;
@@ -122,6 +149,10 @@ export function parseExample(text) {
         mode = "steps";
       } else if (low.startsWith("match:")) {
         spec.match = cl.slice(6).trim();
+        mode = null;
+      } else if (low.startsWith("autofill:")) {
+        // How this value can be obtained without asking. See AUTOFILL_MODES.
+        spec.autofill = cl.slice(9).trim().toLowerCase();
         mode = null;
       } else if (low.startsWith("deploy:")) {
         // What happens to this variable in production. See DEPLOY_MODES.
@@ -198,6 +229,136 @@ export function looksLikePlaceholder(v) {
     s.includes("...") ||
     s.endsWith("_here")
   );
+}
+
+/* ------------------------------------------------------------------ autofill */
+
+/**
+ * Runs a command, resolving with its output. Spawned without a shell where
+ * that works and only falling back to one for a .cmd shim, which is what the
+ * Vercel and Neon CLIs are on Windows. Nothing user-supplied reaches these
+ * argument lists, but keeping the shell out of the common path costs nothing.
+ */
+function exec(cmd, args) {
+  return new Promise((resolve) => {
+    const attempt = (useShell) => {
+      let child;
+      try {
+        child = spawn(useShell ? [cmd, ...args].join(" ") : cmd, useShell ? [] : args, {
+          cwd: CWD,
+          shell: useShell,
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+      } catch {
+        resolve({ code: -1, stdout: "", stderr: "" });
+        return;
+      }
+
+      let stdout = "";
+      let stderr = "";
+      let settled = false;
+      child.stdout?.on("data", (d) => (stdout += d));
+      child.stderr?.on("data", (d) => (stderr += d));
+      child.on("error", (err) => {
+        if (settled) return;
+        settled = true;
+        if (!useShell && (err?.code === "ENOENT" || err?.code === "EINVAL")) {
+          attempt(true);
+          return;
+        }
+        resolve({ code: -1, stdout, stderr });
+      });
+      child.on("close", (code) => {
+        if (settled) return;
+        settled = true;
+        resolve({ code: code ?? -1, stdout, stderr });
+      });
+    };
+    attempt(false);
+  });
+}
+
+/**
+ * Fills in what can be obtained without asking, and returns what it managed.
+ *
+ * Deliberately best effort. A failure here is not an error: it means the user
+ * answers that question in the form instead, which is where they were headed
+ * anyway. So nothing in here throws, and nothing blocks on a missing CLI.
+ */
+async function autofill(specs, current) {
+  const filled = new Map();
+  const wanted = specs.filter((s) => s.autofill && isUnset(current[s.name], s));
+  if (wanted.length === 0) return filled;
+
+  // ── generate: no account, no network, nothing to go wrong ────────────────
+  for (const s of wanted.filter((v) => v.autofill === "generate")) {
+    filled.set(s.name, randomBytes(32).toString("base64"));
+  }
+
+  // ── vercel-pull: one call covers every variable the project already has ──
+  if (wanted.some((v) => v.autofill === "vercel-pull")) {
+    const pulled = await pullFromVercel();
+    for (const s of wanted.filter((v) => v.autofill === "vercel-pull")) {
+      const value = pulled[s.name];
+      if (value && !isUnset(value, s)) filled.set(s.name, value);
+    }
+  }
+
+  // ── neon: only with the CLI installed and signed in ──────────────────────
+  for (const s of wanted.filter((v) => v.autofill === "neon")) {
+    const url = await neonConnectionString();
+    if (url) filled.set(s.name, url);
+  }
+
+  return filled;
+}
+
+/**
+ * `vercel env pull` writes a file rather than printing, so it goes to a temp
+ * path and is parsed. Pulling straight onto .env.local would be wrong: that
+ * file is the user's, and this script is not entitled to rewrite the parts it
+ * was not asked about.
+ */
+async function pullFromVercel() {
+  if (!existsSync(path.join(CWD, ".vercel", "project.json"))) return {};
+
+  const tmp = path.join(CWD, ".env.vercel.tmp");
+  const res = await exec("vercel", ["env", "pull", tmp, "--environment", "development", "--yes"]);
+  if (res.code !== 0 || !existsSync(tmp)) return {};
+
+  try {
+    return parseEnvFile(tmp);
+  } finally {
+    try {
+      unlinkSync(tmp);
+    } catch {
+      // A leftover temp file is untidy, not harmful.
+    }
+  }
+}
+
+/**
+ * Asks the Neon CLI for a POOLED connection string for the project in context.
+ *
+ * Pooled on purpose: an app serving traffic on a direct connection exhausts
+ * the connection limit, which is the failure `db-provider` exists to describe.
+ *
+ * Only reuses a project that the CLI already has context for, and never
+ * creates one: making a cloud resource on somebody's account as a side effect
+ * of running `pnpm dev` is not this script's decision to take.
+ */
+async function neonConnectionString() {
+  const probe = await exec("neonctl", ["--version"]);
+  if (probe.code !== 0) return null;
+
+  const res = await exec("neonctl", ["connection-string", "--pooled"]);
+  if (res.code !== 0) return null;
+
+  const line = res.stdout
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .find((l) => /^postgres(ql)?:\/\//.test(l));
+  return line ?? null;
 }
 
 /* ------------------------------------------------- writing back to .env.local */
@@ -463,7 +624,35 @@ async function main() {
   }
 
   const spec = parseExample(readFileSync(EXAMPLE, "utf8"));
-  const current = { ...parseEnvFile(path.join(CWD, ".env")), ...parseEnvFile(LOCAL) };
+  let current = { ...parseEnvFile(path.join(CWD, ".env")), ...parseEnvFile(LOCAL) };
+
+  // Fill in what can be obtained without asking, before deciding what to ask.
+  // Every question removed here is a question a non-technical user cannot get
+  // wrong. Skipped under --check, which must report the state rather than
+  // change it: a CI run that writes a secret into .env.local is a surprise.
+  if (!CHECK_ONLY) {
+    const filled = await autofill(spec, current);
+    if (filled.size > 0) {
+      writeLocal(Object.fromEntries(filled));
+
+      // Re-read rather than merging the filled values in: writeLocal seeds a
+      // missing .env.local from .env.example, so the file now also carries the
+      // defaults the example declared. Merging only what was filled would
+      // report those defaults as still missing and ask for them again.
+      current = { ...parseEnvFile(path.join(CWD, ".env")), ...parseEnvFile(LOCAL) };
+
+      const names = [...filled.keys()];
+      console.log();
+      console.log(
+        `  ${c.green("Filled in for you")} ${c.dim(`(${names.length} of ${spec.length})`)}`,
+      );
+      for (const name of names) {
+        const how = spec.find((v) => v.name === name)?.autofill;
+        const label = how === "generate" ? "generated" : how === "neon" ? "from Neon" : "from Vercel";
+        console.log(`    ${c.green("ok")}  ${name} ${c.dim(label)}`);
+      }
+    }
+  }
 
   const missing = spec.filter((s) => {
     const value = process.env[s.name] ?? current[s.name];

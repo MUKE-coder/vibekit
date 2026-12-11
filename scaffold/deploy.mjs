@@ -484,10 +484,15 @@ async function orchestrate(plan, state, emit) {
       continue;
     }
 
-    // Replacing rather than adding, so re-running does not fail on every
-    // variable that already exists.
-    await run("vercel", ["env", "rm", item.name, "production", "--yes"]);
-    const res = await run("vercel", ["env", "add", item.name, "production"], { input: value });
+    // --force overwrites an existing variable for the same target, so this is
+    // idempotent in one command. The obvious alternative, removing first, is
+    // worse in three ways: it is two round trips, it leaves a window where the
+    // variable does not exist, and `vercel env remove --yes` is deprecated and
+    // is refused outright for agents on current CLI versions. --force is
+    // accepted by both the version installed here and current ones.
+    const res = await run("vercel", ["env", "add", item.name, "production", "--force", "--yes"], {
+      input: value,
+    });
     if (res.code !== 0) {
       // Never echo the value into the log, even on failure.
       failed("env", `could not set ${item.name}`);
