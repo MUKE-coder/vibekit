@@ -25,6 +25,7 @@ It installs:
 | `pre-design-review.md` | project root: the UI/UX design audit prompt (against your style guide) |
 | `references/` (9 files) | project root: on-demand references: token efficiency, verification, the design-skill index, git workflow, the learning loop, registry laws |
 | `scripts/setup-env.mjs` | project root: stops `pnpm dev` with a setup form when an env var is missing, and adds the `predev` hook to package.json |
+| `scripts/validate-env-example.mjs` | project root: checks `.env.example` is annotated well enough for that form, and adds the `env:check` script |
 | Agent rules | your agent's auto-loaded path (see below) |
 | **Playwright MCP** | `.mcp.json` (+ `.cursor/mcp.json`): a real browser so your agent can verify its own UI |
 | **ui-ux-pro-max skill** | `~/.claude/skills/`: senior-designer rules for Claude Code (best-effort clone) |

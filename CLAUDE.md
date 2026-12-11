@@ -14,10 +14,10 @@ important thing to know before changing anything.
 |---|---|---|
 | Root `*.md` | **The actual product**: prompts consumed by LLM agents | Nothing automatic. Read carefully. |
 | `references/` | On-demand references the CLI installs into user projects | Nothing automatic. Bundled by `cli/scripts/bundle.mjs`. |
-| `scaffold/` | Code the CLI installs into user projects, not prompts | `node --check`, then run it. Bundled by `cli/scripts/bundle.mjs`. |
+| `scaffold/` | Code the CLI installs into user projects, not prompts | `node --check`, then run it. `scaffold/validate-env-example.mjs` gates the template in CI. Bundled by `cli/scripts/bundle.mjs`. |
 | `registry/` | 144 shadcn-installable primitives in 17 categories | `typecheck/` + `scripts/validate-registry.mjs` |
 | `web/` | Next 16 + React 19 + Tailwind v4 marketing/docs site | `pnpm build` (must stay green) |
-| `cli/` | `npx vibekit-framework init` | `npm test` in `cli/` (17 tests) |
+| `cli/` | `npx vibekit-framework init` | `npm test` in `cli/` (20 tests) |
 | `typecheck/` | Compiles every primitive against shims of a real app | `npm run typecheck` |
 | `public-templates/` | 14 starter templates | Not built here |
 
@@ -94,6 +94,13 @@ subscription leaks pass a typecheck. Re-read those by hand.
   TRIGGERS, and the section count. `validate-registry.mjs` enforces this.
 - Changed anything in `web/`? `cd web && pnpm build`.
 - Changed anything in `cli/` or a file it bundles? `cd cli && npm test`.
+- Changed `scaffold/env.example.annotated` or either env script?
+  `node scaffold/validate-env-example.mjs --file scaffold/env.example.annotated --strict`
+  must stay green: CI runs exactly that. The two scripts share one parser,
+  exported from `setup-env.mjs`, so that what the validator checks is what the
+  form will show. Do not give the validator a parser of its own, and keep
+  `main()` in `setup-env.mjs` behind its entry-module guard: without it,
+  importing the parser starts a web server.
 - Changed a doc? Check whether the same fact is stated in another doc, and
   whether any relative link you touched still resolves.
 - Changed anything in `references/`? It ships to user projects, so

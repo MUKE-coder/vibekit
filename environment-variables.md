@@ -95,6 +95,41 @@ Neon, Better Auth, Upstash Redis, Resend and Stripe you can copy from.
 Add a variable to `.env.example` with these comments and the setup form picks it
 up with no other change.
 
+### Checking your annotations
+
+The annotations are load-bearing. A variable with no comments above it gets a
+form step with no instructions, which is the dead end the form was built to
+remove. Nothing else notices that, so there is a check:
+
+```bash
+npm run env:check          # or: node scripts/validate-env-example.mjs
+```
+
+It reads `.env.example` with the same parser the form uses, so what it validates
+is what the form will actually show. It fails on:
+
+- a variable with no description line
+- a variable with no `steps:`
+- a `match:` that is not a valid regex, or one the file's own example value fails
+- a `secret` whose committed value looks real rather than a placeholder, which
+  means a live key is in git
+- `secret` on a `NEXT_PUBLIC_` name, which is a contradiction: that prefix ships
+  the value to the browser
+- the same variable declared twice, where dotenv takes the last and the form
+  shows the first
+
+And it warns about:
+
+- a variable with no `account:`, so step 1 cannot say where to sign up
+- a title with no colon, so step 1 has no service name to group under
+- a key set in your `.env.local` that `.env.example` never declares, which is
+  the next person to clone the repo getting a green setup and a broken app
+- a `process.env` variable your code reads that `.env.example` never declares,
+  which is the same failure from the other direction
+
+Add `--strict` to make the warnings fatal, which is what CI should run. Add
+`--no-scan` to skip reading your source for `process.env` references.
+
 ---
 
 ## What Are Environment Variables?

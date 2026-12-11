@@ -158,6 +158,21 @@ For each issue:
 - Missing rate limiting
 - Unprotected admin interfaces
 
+### Environment Variables:
+Run `node scripts/validate-env-example.mjs --strict` and report what it says. It
+catches, among other things, a live secret committed to `.env.example` and a
+secret on a `NEXT_PUBLIC_` name, which puts it in the browser bundle. Treat both
+as Critical: the key has to be rotated, not just moved.
+
+Then check by hand what it cannot:
+- A non-`NEXT_PUBLIC_` variable read from a `"use client"` module. It inlines as
+  `undefined` in the client bundle, so the feature silently never runs.
+- A variable set in Vercel but absent from `.env.example`, which means the next
+  developer's local build is broken and nothing says why.
+- A fallback that papers over a missing variable (`process.env.X || "dev-key"`).
+  In production that is a real request served with a fake credential. Fail closed
+  and throw at startup instead.
+
 ### Other:
 - Mass assignment vulnerabilities
 - Insecure deserialization

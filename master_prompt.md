@@ -174,11 +174,14 @@ ALSO IN PHASE 1, wire the env check into the dev script, so a missing variable s
 ```json
 "scripts": {
   "predev": "node scripts/setup-env.mjs",
-  "dev": "next dev"
+  "dev": "next dev",
+  "env:check": "node scripts/validate-env-example.mjs"
 }
 ```
 
 `scripts/setup-env.mjs` is installed by `npx vibekit-framework init`. If it is absent, say so and do not write a replacement from scratch: tell the user to run `init`. When everything is set it prints one line and gets out of the way; when something is missing it serves a short form on localhost, one variable per step, and writes `.env.local`. It never nags about an optional variable.
+
+VERIFY YOUR OWN ANNOTATIONS before you call Phase 1 done. Run `node scripts/validate-env-example.mjs --strict` and fix what it reports. It fails on a variable with no description, a variable with no `steps:`, a `match:` that does not compile, a `secret` whose committed value looks real rather than placeholder, a `secret` on a `NEXT_PUBLIC_` name, and a variable declared twice. It warns when a variable has no `account:`, when a title has no colon, and when the code reads a `process.env` variable that `.env.example` never declares, which is the failure this whole convention exists to prevent: setup reports everything is fine and the app throws on the first request that touches the undeclared one.
 
 Include EVERY env var required by the project's integrations. Read project-description.md → "Integrations" section and jb-components.md → "Environment variables" for each installed component. Minimum:
 

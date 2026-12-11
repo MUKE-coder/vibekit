@@ -23,7 +23,7 @@ jobs:
           cache-dependency-path: typecheck/package-lock.json
 
       # `npm ci` so CI compiles against the exact dependency versions the
-      # harness was verified with — a silent minor bump in a typings package
+      # harness was verified with: a silent minor bump in a typings package
       # would otherwise show up as phantom registry errors.
       - name: Install
         working-directory: typecheck
@@ -31,8 +31,8 @@ jobs:
 
       # The registry is shipped as copy-paste files that live outside any
       # TypeScript project, so nothing used to compile them. Every bug in the
-      # last audit — an unsigned auth cookie, three render loops, two data
-      # leaks — reached main because of that. This job is the compiler.
+      # last audit, an unsigned auth cookie, three render loops and two data
+      # leaks, reached main because of that. This job is the compiler.
       - name: Typecheck every primitive
         working-directory: typecheck
         run: npm run typecheck
@@ -48,6 +48,21 @@ jobs:
 
       - name: Validate registry manifests and INDEX.md
         run: node scripts/validate-registry.mjs
+
+  # The .env.example annotations are load-bearing: scripts/setup-env.mjs turns
+  # each comment block into one step of the setup form. The template shipped to
+  # user projects is the worked example of that convention, so it has to hold.
+  scaffold-env:
+    name: Env template annotations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate the annotated env template
+        run: node scaffold/validate-env-example.mjs --file scaffold/env.example.annotated --strict
 
   cli:
     name: CLI tests
@@ -67,7 +82,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # No version pin here on purpose — action-setup reads `packageManager`
+      # No version pin here on purpose: action-setup reads `packageManager`
       # from web/package.json, so CI uses the same pnpm as local and Vercel.
       # Pinning a different major here would break the sharp allowBuilds key.
       - uses: pnpm/action-setup@v4

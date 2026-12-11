@@ -173,6 +173,7 @@ One command installs everything you'd otherwise copy by hand:
 | [`pre-design-review.md`](./pre-design-review.md) | The UI/UX design audit prompt (checks the app against your style guide) |
 | [`references/`](./references) | Nine on-demand references: token efficiency, verification, the design-skill index, git workflow, the learning loop |
 | `scripts/setup-env.mjs` | The env setup form, wired to `predev` so `pnpm dev` catches a missing key |
+| `scripts/validate-env-example.mjs` | Checks the `.env.example` annotations that form is built from, wired as `env:check` |
 | Your agent's rules file | Auto-loads the framework rules every session |
 
 It detects your agent (Claude Code, Cursor, Codex, Cline, Windsurf, Gemini CLI,
@@ -243,6 +244,7 @@ vibekit/
 │   └── registry-laws.md         ← Catching what the typecheck cannot see
 ├── scaffold/                    ← Code `init` installs into your project
 │   ├── setup-env.mjs            ← The env setup form, run by `predev`
+│   ├── validate-env-example.mjs ← Checks the annotations it reads
 │   └── env.example.annotated    ← The annotation format it reads
 ├── scripts/                     ← validate-registry.mjs + token-report.py
 │

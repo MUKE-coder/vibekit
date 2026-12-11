@@ -54,6 +54,7 @@ const SOURCES = [
   ["references/registry-laws.md", "references/registry-laws.md"],
   // Project scaffolding: code the CLI drops into a user project, not a prompt.
   ["scaffold/setup-env.mjs", "scaffold/setup-env.mjs"],
+  ["scaffold/validate-env-example.mjs", "scaffold/validate-env-example.mjs"],
   ["scaffold/env.example.annotated", "scaffold/env.example.annotated"],
 ];
 

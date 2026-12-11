@@ -223,4 +223,70 @@ describe("vibekit CLI", () => {
       await rm(d, { recursive: true, force: true });
     }
   });
+
+  it("installs the env scripts and wires both package.json hooks", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-env-"));
+    try {
+      await writeFile(
+        path.join(d, "package.json"),
+        JSON.stringify({ name: "t", scripts: { dev: "next dev" } }, null, 2),
+      );
+      await vibekit(["init", "--dir", d, "--agent", "claude", "--yes", "--no-mcp"]);
+
+      assert.ok(existsSync(path.join(d, "scripts", "setup-env.mjs")));
+      assert.ok(existsSync(path.join(d, "scripts", "validate-env-example.mjs")));
+      assert.ok(existsSync(path.join(d, "references", "env.example.annotated")));
+
+      const pkg = JSON.parse(await readFile(path.join(d, "package.json"), "utf8"));
+      assert.equal(pkg.scripts.predev, "node scripts/setup-env.mjs");
+      assert.equal(pkg.scripts["env:check"], "node scripts/validate-env-example.mjs");
+      assert.equal(pkg.scripts.dev, "next dev", "must not touch the dev script");
+    } finally {
+      await rm(d, { recursive: true, force: true });
+    }
+  });
+
+  it("never clobbers an existing predev or env:check", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-env-keep-"));
+    try {
+      await writeFile(
+        path.join(d, "package.json"),
+        JSON.stringify(
+          { name: "t", scripts: { predev: "node mine.mjs", "env:check": "node theirs.mjs" } },
+          null,
+          2,
+        ),
+      );
+      const { stdout } = await vibekit(["init", "--dir", d, "--agent", "claude", "--yes", "--no-mcp"]);
+
+      const pkg = JSON.parse(await readFile(path.join(d, "package.json"), "utf8"));
+      assert.equal(pkg.scripts.predev, "node mine.mjs");
+      assert.equal(pkg.scripts["env:check"], "node theirs.mjs");
+      assert.match(stdout, /predev is already/);
+      assert.match(stdout, /env:check is already/);
+    } finally {
+      await rm(d, { recursive: true, force: true });
+    }
+  });
+
+  it("the installed env scripts agree on a valid .env.example", async () => {
+    const d = await mkdtemp(path.join(tmpdir(), "vibekit-env-run-"));
+    try {
+      await vibekit(["init", "--dir", d, "--agent", "claude", "--yes", "--no-mcp"]);
+
+      // The shipped annotated template is the worked example of the convention,
+      // so the validator must pass on it even under --strict.
+      const example = path.join(d, ".env.example");
+      await writeFile(example, await readFile(path.join(d, "references", "env.example.annotated")));
+
+      const validator = path.join(d, "scripts", "validate-env-example.mjs");
+      const res = await run(process.execPath, [validator, "--strict"], {
+        cwd: d,
+        env: { ...process.env, NO_COLOR: "1" },
+      });
+      assert.match(res.stdout, /8 variables annotated/);
+    } finally {
+      await rm(d, { recursive: true, force: true });
+    }
+  });
 });

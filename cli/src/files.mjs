@@ -52,6 +52,11 @@ export const SCAFFOLD_FILES = [
     purpose: "Walks the user through missing env vars on `pnpm dev`",
   },
   {
+    from: "scaffold/validate-env-example.mjs",
+    to: "scripts/validate-env-example.mjs",
+    purpose: "Checks .env.example is annotated well enough to generate the form",
+  },
+  {
     from: "scaffold/env.example.annotated",
     to: "references/env.example.annotated",
     purpose: "The annotated .env.example the setup form reads",

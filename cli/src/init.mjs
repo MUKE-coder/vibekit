@@ -36,22 +36,37 @@ async function wirePredev(cwd) {
   }
 
   const HOOK = "node scripts/setup-env.mjs";
+  const LINT = "node scripts/validate-env-example.mjs";
   pkg.scripts ??= {};
+  let changed = false;
 
   if (pkg.scripts.predev === HOOK) {
     skip("predev already wired");
-    return;
-  }
-  if (pkg.scripts.predev) {
+  } else if (pkg.scripts.predev) {
+    // Someone else's predev is theirs. Clobbering it would break their build
+    // to fix a problem they have not got.
     warn(`predev is already "${pkg.scripts.predev}", leaving it alone`);
     log(dim(`     Add this yourself to enable the env form: ${HOOK}`));
-    return;
+  } else {
+    pkg.scripts.predev = HOOK;
+    changed = true;
+    ok("package.json: predev runs the env check before dev");
   }
 
-  pkg.scripts.predev = HOOK;
-  // Two spaces and a trailing newline: what npm itself writes.
-  await writeFile(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
-  ok("package.json: predev runs the env check before dev");
+  if (pkg.scripts["env:check"] === LINT) {
+    skip("env:check already wired");
+  } else if (pkg.scripts["env:check"]) {
+    warn(`env:check is already "${pkg.scripts["env:check"]}", leaving it alone`);
+  } else {
+    pkg.scripts["env:check"] = LINT;
+    changed = true;
+    ok("package.json: env:check validates the .env.example annotations");
+  }
+
+  if (changed) {
+    // Two spaces and a trailing newline: what npm itself writes.
+    await writeFile(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
+  }
 }
 
 /**

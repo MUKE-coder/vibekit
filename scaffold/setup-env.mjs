@@ -22,9 +22,10 @@
  */
 
 import { createServer } from "node:http";
-import { existsSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, copyFileSync, realpathSync } from "node:fs";
 import { spawn } from "node:child_process";
 import path from "node:path";
+import { pathToFileURL, fileURLToPath } from "node:url";
 
 const CWD = process.cwd();
 const EXAMPLE = path.join(CWD, ".env.example");
@@ -58,12 +59,14 @@ const c = process.env.NO_COLOR
  * convention; anything that does not follow it still parses, just with less to
  * show the user.
  */
-function parseExample(text) {
+export function parseExample(text) {
   const vars = [];
   let block = [];
+  let lineNo = 0;
 
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trimEnd();
+    lineNo += 1;
 
     if (line.startsWith("#")) {
       block.push(line.replace(/^#\s?/, ""));
@@ -83,6 +86,7 @@ function parseExample(text) {
     const [, name, rawValue] = m;
     const spec = {
       name,
+      line: lineNo,
       example: unquote(rawValue),
       title: "",
       account: "",
@@ -130,7 +134,7 @@ function parseExample(text) {
   return vars;
 }
 
-function unquote(v) {
+export function unquote(v) {
   const t = v.trim();
   if (t.length > 1 && ((t[0] === '"' && t.endsWith('"')) || (t[0] === "'" && t.endsWith("'")))) {
     return t.slice(1, -1);
@@ -139,7 +143,7 @@ function unquote(v) {
 }
 
 /** Parses a .env file into a plain object. Last assignment wins, as dotenv does. */
-function parseEnvFile(file) {
+export function parseEnvFile(file) {
   const out = {};
   if (!existsSync(file)) return out;
   for (const raw of readFileSync(file, "utf8").split(/\r?\n/)) {
@@ -155,14 +159,14 @@ function parseEnvFile(file) {
  * Deliberately conservative: a real value that merely looks odd is left alone,
  * because re-asking for something already set is worse than not asking.
  */
-function isUnset(value, spec) {
+export function isUnset(value, spec) {
   if (value === undefined || value === null || value.trim() === "") return true;
   const v = value.trim();
   if (spec.example && v === spec.example.trim() && looksLikePlaceholder(spec.example)) return true;
   return looksLikePlaceholder(v);
 }
 
-function looksLikePlaceholder(v) {
+export function looksLikePlaceholder(v) {
   const s = v.trim().toLowerCase();
   if (!s) return true;
   return (
@@ -454,6 +458,22 @@ async function main() {
     return 0;
   }
 
+  // Optional variables alone never block the dev server and never open the
+  // form. Nagging on every `pnpm dev` about a Stripe key the project does not
+  // use yet is worse than the problem this script exists to solve. `--all`
+  // is how you go back and fill them in deliberately. The header below says
+  // setup is needed, so it must not print when it is not.
+  if (missingRequired.length === 0 && !REVISIT_ALL) {
+    console.log(
+      c.dim(
+        `  env: ${spec.length} variables checked, ${missing.length} optional and unset ` +
+          `(${missing.map((s) => s.name).join(", ")}).`,
+      ),
+    );
+    console.log(c.dim("  Run `node scripts/setup-env.mjs --all` to fill them in."));
+    return 0;
+  }
+
   console.log();
   console.log(`  ${c.b("Environment setup needed")}`);
   for (const s of missingRequired) console.log(`    ${c.red("x")} ${s.name} ${c.dim(s.title)}`);
@@ -461,19 +481,6 @@ async function main() {
     console.log(`    ${c.dim("-")} ${s.name} ${c.dim("(optional) " + s.title)}`);
   }
   console.log();
-
-  // Optional variables alone never block the dev server and never open the
-  // form. Nagging on every `pnpm dev` about a Stripe key the project does not
-  // use yet is worse than the problem this script exists to solve. `--all`
-  // is how you go back and fill them in deliberately.
-  if (missingRequired.length === 0 && !REVISIT_ALL) {
-    console.log(
-      c.dim(`  Optional and unset: ${missing.map((s) => s.name).join(", ")}.`),
-    );
-    console.log(c.dim("  Run `node scripts/setup-env.mjs --all` to fill them in."));
-    console.log();
-    return 0;
-  }
 
   if (NON_INTERACTIVE) {
     console.log(`  Set them in ${c.cyan(".env.local")}, or run ${c.cyan("node scripts/setup-env.mjs")}`);
@@ -570,9 +577,37 @@ async function main() {
   });
 }
 
-main()
-  .then((code) => process.exit(code))
-  .catch((err) => {
-    console.error(`  env setup failed: ${err && err.stack ? err.stack : err}`);
-    process.exit(1);
-  });
+/**
+ * True when this file is what node was asked to run, rather than something a
+ * second script imported. validate-env-example.mjs imports the parser above,
+ * and without this guard that import would start a web server.
+ *
+ * Two comparisons, because getting this wrong in the other direction is worse:
+ * if the guard failed to match when it should, `predev` would quietly do
+ * nothing and `pnpm dev` would start with the env unset, which is the exact
+ * failure this script exists to prevent. The realpath compare catches a
+ * symlinked or differently spelled path that the URL compare would miss.
+ */
+function isEntryPoint() {
+  const invoked = process.argv[1];
+  if (!invoked) return false;
+  try {
+    if (import.meta.url === pathToFileURL(invoked).href) return true;
+  } catch {
+    // fall through to the realpath compare
+  }
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(invoked);
+  } catch {
+    return false;
+  }
+}
+
+if (isEntryPoint()) {
+  main()
+    .then((code) => process.exit(code))
+    .catch((err) => {
+      console.error(`  env setup failed: ${err && err.stack ? err.stack : err}`);
+      process.exit(1);
+    });
+}
