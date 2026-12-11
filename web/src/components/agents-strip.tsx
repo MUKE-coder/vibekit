@@ -9,22 +9,37 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-type Agent = { name: string; mark: string; tagline: string };
+/**
+ * `auto` means `init --agent <this>` writes its rules file for you, so the
+ * rules load every session without anybody pasting anything.
+ *
+ * The list had drifted away from what the CLI supports: Codex, Gemini CLI,
+ * OpenCode, Junie and T3 Code were all missing, which are precisely the ones
+ * where setup is a single command. The copy underneath still described
+ * dropping files in by hand as though that were the only route.
+ */
+type Agent = { name: string; mark: string; tagline: string; auto?: boolean };
 
 const agents: Agent[] = [
-  { name: "Claude Code", mark: "✱", tagline: "Anthropic CLI" },
-  { name: "Cursor", mark: "▸", tagline: "AI-first IDE" },
-  { name: "Kiro Code", mark: "◆", tagline: "Spec-driven IDE" },
+  { name: "Claude Code", mark: "✱", tagline: "Anthropic CLI", auto: true },
+  { name: "Cursor", mark: "▸", tagline: "AI-first IDE", auto: true },
+  { name: "Codex CLI", mark: "◈", tagline: "OpenAI CLI", auto: true },
+  { name: "Gemini CLI", mark: "◆", tagline: "Google CLI", auto: true },
+  { name: "T3 Code", mark: "⬢", tagline: "Multi-model panel", auto: true },
+  { name: "OpenCode", mark: "◉", tagline: "OSS terminal agent", auto: true },
+  { name: "Windsurf", mark: "◐", tagline: "Codeium IDE", auto: true },
+  { name: "Cline", mark: "◇", tagline: "VS Code agent", auto: true },
+  { name: "Aider", mark: "▪", tagline: "Terminal pair", auto: true },
+  { name: "Continue", mark: "▷", tagline: "OSS extension", auto: true },
+  { name: "Cody", mark: "○", tagline: "Sourcegraph", auto: true },
+  { name: "Junie", mark: "◘", tagline: "JetBrains agent", auto: true },
+  { name: "Kiro Code", mark: "▣", tagline: "Spec-driven IDE" },
   { name: "Antigravity", mark: "▲", tagline: "Multi-agent IDE" },
-  { name: "Windsurf", mark: "◐", tagline: "Codeium IDE" },
-  { name: "Cline", mark: "◇", tagline: "VS Code agent" },
-  { name: "Aider", mark: "▪", tagline: "Terminal pair" },
-  { name: "Continue", mark: "▷", tagline: "OSS extension" },
-  { name: "Cody", mark: "○", tagline: "Sourcegraph" },
   { name: "v0", mark: "/", tagline: "Vercel UI gen" },
   { name: "Lovable", mark: "♥", tagline: "Visual builder" },
-  { name: "Bolt", mark: "⚡", tagline: "StackBlitz" },
 ];
+
+const autoCount = agents.filter((a) => a.auto).length;
 
 export function AgentsStrip() {
   const root = useRef<HTMLElement>(null);
@@ -79,7 +94,7 @@ export function AgentsStrip() {
             Works with any agent that <em className="not-italic text-[color:var(--accent)]">reads files</em>.
           </h2>
           <p className="agents-sub mt-5 text-[16px] leading-relaxed text-[color:var(--text-secondary)]">
-            VibeKit's 4 generated files plus the master prompt are plain markdown - drop them into <strong className="font-medium text-[color:var(--text-primary)]">CLAUDE.md</strong>, <strong className="font-medium text-[color:var(--text-primary)]">.cursorrules</strong>, <strong className="font-medium text-[color:var(--text-primary)]">.kiro</strong>, or any other context format. The framework moves with you.
+            For <strong className="font-medium text-[color:var(--text-primary)]">{autoCount}</strong> of them, <code className="font-mono text-[14px]">npx vibekit-framework init</code> writes the rules file itself, so they load every session with nothing to paste. For anything else, the 4 generated files plus the master prompt are plain markdown: drop them into whatever context format it reads. The framework moves with you.
           </p>
         </div>
 
@@ -99,8 +114,18 @@ export function AgentsStrip() {
               </span>
 
               <div className="min-w-0 flex-1">
-                <div className="font-mono text-[12px] sm:text-[13px] font-medium uppercase tracking-tight text-[color:var(--text-primary)] truncate">
-                  {a.name}
+                <div className="flex items-center gap-1.5">
+                  <span className="font-mono text-[12px] sm:text-[13px] font-medium uppercase tracking-tight text-[color:var(--text-primary)] truncate">
+                    {a.name}
+                  </span>
+                  {/* Not colour alone: the word says it too, so the
+                      distinction survives a greyscale print and a reader who
+                      cannot tell the accent from the border. */}
+                  {a.auto ? (
+                    <span className="shrink-0 rounded-[var(--radius-full)] border border-[color:var(--accent)]/40 px-1.5 py-px font-mono text-[9px] uppercase tracking-wider text-[color:var(--accent)]">
+                      init
+                    </span>
+                  ) : null}
                 </div>
                 <div className="mt-0.5 text-[11px] sm:text-[11.5px] text-[color:var(--text-tertiary)] truncate">
                   {a.tagline}
@@ -112,7 +137,7 @@ export function AgentsStrip() {
 
         {/* Footnote */}
         <p className="mt-8 text-center font-mono text-[11px] uppercase tracking-wider text-[color:var(--text-tertiary)]">
-          Works with any agent that reads project files
+          <span className="text-[color:var(--accent)]">init</span> marks the ones set up by one command
         </p>
       </div>
     </section>

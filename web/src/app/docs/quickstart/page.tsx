@@ -12,9 +12,9 @@ import { readPrompt } from "@/lib/read-prompt";
 import { SITE } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Quickstart - set up VibeKit in 8 steps",
+  title: "Quickstart - set up VibeKit in 9 steps",
   description:
-    "Step-by-step quickstart for VibeKit: copy the planning prompt, generate 4 project files, build with any agent, then run the design and pre-deploy reviews before launch. All prompts copyable inline.",
+    "Step-by-step quickstart for VibeKit: copy the planning prompt, generate 4 project files, check them for contradictions, build with any agent, then run the design and pre-deploy reviews before launch. All prompts copyable inline.",
   alternates: { canonical: "/docs/quickstart" },
   openGraph: {
     url: `${SITE.url}/docs/quickstart`,
@@ -23,46 +23,60 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Keyed by a stable `id`, not by an ordinal.
+ *
+ * The inline prompt blocks below used to be gated on `s.n === 7`, and the prose
+ * cited "step 5" in words, so inserting a step meant hand-editing numbers in
+ * six places. It had already gone wrong: the page was titled "8 steps" and
+ * closed by calling it seven. Numbers are rendered from the array position now,
+ * and nothing refers to a step by its number.
+ */
 const steps = [
   {
-    n: 1,
+    id: "copy-prompt",
     title: "Copy the planning prompt",
     body: "Use the copy button below to grab the full CLAUDE_PROMPT.md content. No need to leave this page.",
   },
   {
-    n: 2,
+    id: "open-claude",
     title: "Open Claude (claude.ai)",
     body: "Go to claude.ai and start a new conversation. Paste the prompt as your first message, then add your app idea on a new line. Be specific about who the app is for and what it does.",
   },
   {
-    n: 3,
+    id: "interview",
     title: "Answer 6-10 questions",
-    body: "Claude will interview you about features, user roles, data model, monetization, file uploads, email, and visual design. Answer honestly - vague answers produce vague output.",
+    body: "Claude will interview you about features, user roles, data model, monetization, file uploads, email, and visual design. Answer honestly: vague answers produce vague output.",
   },
   {
-    n: 4,
+    id: "save-files",
     title: "Save the 4 generated files",
     body: "Claude produces project-description.md, project-phases.md, design-style-guide.md, and prompt.md. Save all four in your project root folder.",
   },
   {
-    n: 5,
+    id: "init",
     title: "Run npx vibekit-framework init",
-    body: "One command installs everything: master_prompt.md (the coding constitution), jb-components.md (component registry reference), pre-deploy-review.md and pre-design-review.md (the two audit prompts - embedded below), plus the rules file for your agent, so they auto-load every session. It also sets up the Playwright MCP so your agent can check its own UI in a real browser. It detects your agent, never overwrites your edits, and is safe to re-run.",
+    body: "One command installs everything: master_prompt.md (the coding constitution), jb-components.md (component registry reference), pre-design-review.md and pre-deploy-review.md (the two audit prompts, embedded below), the on-demand references, and the rules file for your agent so they auto-load every session. It also wires the project scripts and sets up the Playwright MCP so your agent can check its own UI in a real browser. It detects your agent, never overwrites your edits, and is safe to re-run.",
   },
   {
-    n: 6,
+    id: "plan-check",
+    title: "Run pnpm run plan:check",
+    body: "Your four files are the contract for the whole build, and it is easy for them to disagree. This reads all four and reports where they do: an integration decided in project-description.md and missing from project-phases.md, a [placeholder] the interview never replaced, a dark mode decision the phase plan contradicts. Fix those while they are still markdown. Every one of them is a decision your agent would otherwise make by guessing, and the guess becomes code.",
+  },
+  {
+    id: "build",
     title: "Open your coding agent & paste prompt.md",
-    body: "Works with Claude Code, Cursor, Kiro Code, Antigravity, Windsurf, Cline, Aider, or any agent that reads files. The agent will read everything and start Phase 1, stopping for your confirmation between phases.",
+    body: "Works with Claude Code, Cursor, Kiro Code, Antigravity, Windsurf, Cline, Aider, or any agent that reads files. The agent will read everything and start Phase 1, stopping for your confirmation between phases. No credentials yet? Set DATA_MODE=local and uploads, cache and email stand in for themselves so you can build before signing up for anything.",
   },
   {
-    n: 7,
+    id: "design-review",
     title: "Run the design review",
-    body: "Once the UI is built, paste the pre-design-review prompt (embedded below). It compares your app against your own design-style-guide.md plus universal design principles - hierarchy, spacing, type, color/contrast, states, accessibility - and writes a Critical / High / Medium report. With the Playwright MCP (installed in step 5) the agent reviews the rendered pages in a real browser, not just the code.",
+    body: "Once the UI is built, paste the pre-design-review prompt (embedded below). It compares your app against your own design-style-guide.md plus universal design principles: hierarchy, spacing, type, colour and contrast, states, accessibility, and writes a Critical / High / Medium report. With the Playwright MCP the agent reviews the rendered pages in a real browser, not just the code.",
   },
   {
-    n: 8,
+    id: "ship",
     title: "Run pre-deploy review, then ship",
-    body: "Before deploying, paste the pre-deploy-review prompt (embedded below) into your agent. It writes a Critical / High / Medium report on performance and security. Address every Critical issue, then deploy.",
+    body: "Paste the pre-deploy-review prompt (embedded below) into your agent. It writes a Critical / High / Medium report on performance, security and resource usage. Address every Critical issue, then run pnpm run deploy: it creates the GitHub repo, pushes, sets your production environment variables and ships to Vercel from one page.",
   },
 ];
 
@@ -87,7 +101,7 @@ export default function Quickstart() {
 
           <header className="mt-8 border-b border-[color:var(--border)] pb-10">
             <div className="font-mono text-[11px] uppercase tracking-wider text-[color:var(--accent)]">
-              Guide · 8 steps · ~12 min read
+              Guide · {steps.length} steps · ~12 min read
             </div>
             <h1 className="mt-3 font-mono text-[clamp(2rem,5vw,3.5rem)] font-bold uppercase tracking-tight text-[color:var(--text-primary)]">
               Quickstart
@@ -101,7 +115,8 @@ export default function Quickstart() {
           <GuideDownload variant="inline" className="mt-10" />
 
           {/* Step 0 - environment pre-flight. Lives on its own page because it's
-              OS-specific; linking it here stops people hitting step 6 with no pnpm. */}
+              OS-specific; linking it here stops people reaching the build step
+              with no pnpm installed. */}
           <Link
             href="/setup"
             className="mt-10 flex items-start gap-4 rounded-md border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-5 transition-colors hover:border-[color:var(--border-strong)]"
@@ -115,17 +130,17 @@ export default function Quickstart() {
                 <ArrowUpRight className="ml-1.5 inline h-3.5 w-3.5 text-[color:var(--accent)]" />
               </h2>
               <p className="mt-2 text-[14.5px] leading-relaxed text-[color:var(--text-secondary)]">
-                A one-paste prompt that scans your machine for Node, pnpm, git and gh, then tells you exactly what to install. Takes a minute and saves a broken step 6.
+                A one-paste prompt that scans your machine for Node, pnpm, git and gh, then tells you exactly what to install. Takes a minute and saves a broken install later.
               </p>
             </div>
           </Link>
 
           {/* Steps + embedded prompts */}
           <ol className="mt-10 space-y-10">
-            {steps.map((s) => (
-              <li key={s.n} className="grid gap-5 sm:grid-cols-[auto_1fr]">
+            {steps.map((s, i) => (
+              <li key={s.id} className="grid gap-5 sm:grid-cols-[auto_1fr]">
                 <div className="font-mono text-[40px] font-light leading-none text-[color:var(--accent)] tabular-nums">
-                  {String(s.n).padStart(2, "0")}
+                  {String(i + 1).padStart(2, "0")}
                 </div>
                 <div className="min-w-0">
                   <h2 className="font-mono text-[18px] uppercase tracking-tight text-[color:var(--text-primary)]">
@@ -135,8 +150,8 @@ export default function Quickstart() {
                     {s.body}
                   </p>
 
-                  {/* Inline prompt for step 1 */}
-                  {s.n === 1 ? (
+                  {/* Inline prompt for the copy step */}
+                  {s.id === "copy-prompt" ? (
                     <div className="mt-5">
                       <CopyBlock
                         filename="CLAUDE_PROMPT.md"
@@ -158,8 +173,8 @@ export default function Quickstart() {
                     </div>
                   ) : null}
 
-                  {/* Inline framework files for step 5 */}
-                  {s.n === 5 ? (
+                  {/* Inline framework files for the init step */}
+                  {s.id === "init" ? (
                     <div className="mt-5 space-y-4">
                       <CopyBlock
                         filename="terminal"
@@ -189,8 +204,8 @@ export default function Quickstart() {
                           {[
                             { file: "master_prompt.md", purpose: "Coding constitution your agent reads" },
                             { file: "jb-components.md", purpose: "When to install which JB component" },
-                            { file: "pre-design-review.md", purpose: "Design audit prompt for step 7" },
-                            { file: "pre-deploy-review.md", purpose: "Security + performance audit for step 8" },
+                            { file: "pre-design-review.md", purpose: "Design audit prompt, run once the UI is built" },
+                            { file: "pre-deploy-review.md", purpose: "Security + performance audit, run before deploying" },
                             { file: "your agent's rules file", purpose: "Auto-loads the rules every session" },
                           ].map((f) => (
                             <li key={f.file} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
@@ -263,8 +278,8 @@ export default function Quickstart() {
                     </div>
                   ) : null}
 
-                  {/* Inline pre-design prompt for step 7 */}
-                  {s.n === 7 ? (
+                  {/* Inline pre-design prompt for the design review */}
+                  {s.id === "design-review" ? (
                     <div className="mt-5">
                       <CopyBlock
                         filename="pre-design-review.md"
@@ -277,8 +292,8 @@ export default function Quickstart() {
                     </div>
                   ) : null}
 
-                  {/* Inline pre-deploy prompt for step 8 */}
-                  {s.n === 8 ? (
+                  {/* Inline pre-deploy prompt for the ship step */}
+                  {s.id === "ship" ? (
                     <div className="mt-5">
                       <CopyBlock
                         filename="pre-deploy-review.md"
@@ -300,7 +315,7 @@ export default function Quickstart() {
               That's it
             </h3>
             <p className="mt-3 text-[15px] leading-relaxed text-[color:var(--text-primary)]">
-              Seven steps from idea to production. Bookmark this page - you'll repeat the flow for every new project.
+              {steps.length} steps from idea to production. Bookmark this page: you'll repeat the flow for every new project.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="/components" variant="accent" size="md">
@@ -324,11 +339,11 @@ export default function Quickstart() {
             "@context": "https://schema.org",
             "@type": "HowTo",
             name: "Set up VibeKit",
-            description: "Set up VibeKit and build a production-grade Next.js app with any AI coding agent in 8 steps.",
+            description: `Set up VibeKit and build a production-grade Next.js app with any AI coding agent in ${steps.length} steps.`,
             totalTime: "PT15M",
-            step: steps.map((s) => ({
+            step: steps.map((s, i) => ({
               "@type": "HowToStep",
-              position: s.n,
+              position: i + 1,
               name: s.title,
               text: s.body,
             })),

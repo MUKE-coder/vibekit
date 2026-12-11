@@ -1,45 +1,81 @@
+import { frameworkFacts } from "@/lib/framework-facts";
 import { Section } from "./section";
 
-const tree = `vibekit/
+/**
+ * The repo tree, with every count interpolated from the registry rather than
+ * typed in. The previous version of this file claimed 150 primitives and 144
+ * installable ones long after both numbers had moved, and left out
+ * references/ and scaffold/ entirely, which are the two folders `init`
+ * actually installs into a project.
+ */
+function buildTree({
+  registryItems,
+  registryCategories,
+  referenceCount,
+}: {
+  registryItems: number;
+  registryCategories: number;
+  referenceCount: number;
+}) {
+  return `vibekit/
 ├── README.md                    ← Framework overview
-├── CLAUDE_PROMPT.md             ← Paste into Claude.ai to plan your project
+├── CLAUDE_PROMPT.md             ← Paste into Claude to plan your project
 │
-├── master_prompt.md             ← Coding standards for Claude Code (copy to your project)
+├── master_prompt.md             ← Coding standards your agent follows (installed)
+├── jb-components.md             ← JB component registry reference (installed)
+├── pre-design-review.md         ← Design audit prompt, against your style guide (installed)
+├── pre-deploy-review.md         ← Security + performance audit before deploy (installed)
 ├── design-style-guide.md        ← Design style guide template
-├── jb-components.md             ← JB component registry reference (copy to your project)
-├── pre-deploy-review.md         ← Paste into Claude Code before deploying - security/perf audit
 │
-├── prompt-engineering.md        ← Token economy, 5-part formula, rescue system
-├── deployment.md                ← Vercel, Netlify, Cloudflare, SSL
+├── references/                  ← ${referenceCount} on-demand references (installed)
+│   ├── ux-laws.md               ← The UX laws as rules you can check
+│   ├── nextjs-16.md             ← Stable Next.js 16 features, and what to refuse
+│   ├── local-first.md           ← Build with no credentials, and one-user apps
+│   ├── crud-path.md             ← One entity wired end to end, every layer
+│   ├── verification.md          ← A thing is done when it has been run
+│   └── ...                      ← token efficiency, git workflow, registry laws
+│
+├── scaffold/                    ← Code init installs into your project
+│   ├── setup-env.mjs            ← The env setup form, run by predev
+│   ├── deploy.mjs               ← One-click deploy: repo, env vars, live
+│   ├── validate-plan.mjs        ← Finds contradictions in your four files
+│   └── plan-manifest.mjs        ← Your plan as machine-readable JSON
+│
+├── registry/                    ← ${registryItems} installable primitives, ${registryCategories} categories
+│   └── INDEX.md                 ← Searchable index with TRIGGERS; agents grep this first
+├── cli/                         ← npx vibekit-framework init
+├── skill/                       ← Agent rules (SKILL.md, AGENTS.md)
+│
+├── database-guide.md            ← Neon, Prisma v7, schema patterns, migrations
+├── deployment.md                ← Vercel, Cloudflare DNS, SSL
 ├── environment-variables.md     ← Step-by-step for every secret
-├── database-guide.md            ← Neon, Prisma, schema patterns, migrations
-├── design-system-guide.md       ← Design principles, color palettes, component styles
-├── troubleshooting.md           ← Symptoms → fixes, AI rescue protocols
-├── monetization-guide.md        ← Stripe, webhooks, feature gating, billing
-├── dgateway-guide.md            ← Mobile Money + card checkout (African markets)
 ├── multi-tenant.md              ← Orgs + RBAC + scoped queries (B2B SaaS)
 ├── audit-log.md                 ← Hash-chained tamper-evident log (SOC2)
 ├── ai-guide.md                  ← Vercel AI SDK + pgvector RAG + credit packs
-├── agent-tooling.md             ← ui-ux-pro-max-skill + Playwright MCP (installed by init)
-├── vibekit-primitives.md        ← Roadmap: 150 primitives - 100% complete ✨ (144 GitHub + 6 JB legacy)
-├── registry.json                ← Root index for the GitHub registry
-├── registry/                    ← Source for 144 installable primitives (auth, hooks, ...)
-│   └── INDEX.md                 ← Searchable index with TRIGGERS - agents grep this before writing code
-├── skill/                       ← Agent rules (SKILL.md, AGENTS.md) - auto-discover primitives
-└── demo/                        ← Smoke-test app: installs + exercises every primitive`;
+├── dgateway-guide.md            ← Mobile Money + card checkout (African markets)
+├── monetization-guide.md        ← Stripe, webhooks, feature gating, billing
+├── troubleshooting.md           ← Symptoms → fixes, AI rescue protocols
+├── agent-tooling.md             ← ui-ux-pro-max + Playwright MCP + T3 Code
+└── demo/                        ← Smoke-test app: installs and exercises every primitive`;
+}
 
 const copyFiles = [
-  { file: "master_prompt.md", purpose: "Claude Code reads this first - tech stack + coding rules" },
-  { file: "jb-components.md", purpose: "Reference for when to install which JB component" },
-  { file: "pre-deploy-review.md", purpose: "Paste into Claude Code before deploying for an audit" },
+  { file: "master_prompt.md", purpose: "Your agent reads this first: stack plus coding rules" },
+  { file: "jb-components.md", purpose: "Reference for when to install which component" },
+  { file: "pre-design-review.md", purpose: "Design audit prompt, run once the UI is built" },
+  { file: "pre-deploy-review.md", purpose: "Security and performance audit, run before deploying" },
+  { file: "references/", purpose: "Loaded only when the work calls for one, to keep tokens down" },
+  { file: "scripts/", purpose: "Env setup, plan check and the one-click deploy page" },
 ];
 
 export function FrameworkFiles() {
+  const facts = frameworkFacts();
+
   return (
     <Section
       id="files-tree"
       title="One repo. Everything you need."
-      description="Reference guides for every layer of the stack - database, deployment, design, monetization, troubleshooting - plus the core prompts Claude Code reads while building."
+      description="Reference guides for every layer of the stack, plus the prompts your agent reads while building. One command copies the ones a project needs into it."
     >
       <div className="reveal overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--border)] bg-[color:var(--bg-elevated)]">
         <div className="flex items-center gap-2 border-b border-[color:var(--border)] bg-[color:var(--bg-subtle)] px-4 py-2.5">
@@ -51,13 +87,13 @@ export function FrameworkFiles() {
           </span>
         </div>
         <pre className="overflow-x-auto p-5 sm:p-7 font-mono text-[12.5px] leading-[1.7] text-[color:var(--text-primary)]">
-          <code>{tree}</code>
+          <code>{buildTree(facts)}</code>
         </pre>
       </div>
 
       <div className="reveal mt-10 rounded-[var(--radius-lg)] border border-[color:var(--border)] bg-[color:var(--bg-subtle)] p-6">
         <div className="text-[11px] font-mono uppercase tracking-wider text-[color:var(--text-tertiary)]">
-          Copy these into every project root
+          What `init` puts in your project
         </div>
         <ul className="mt-4 divide-y divide-[color:var(--border)]">
           {copyFiles.map((c) => (
@@ -72,7 +108,7 @@ export function FrameworkFiles() {
           ))}
         </ul>
         <p className="mt-5 text-[13px] text-[color:var(--text-tertiary)]">
-          Claude generates <code className="font-mono">project-description.md</code>, <code className="font-mono">project-phases.md</code>, <code className="font-mono">design-style-guide.md</code>, and <code className="font-mono">prompt.md</code> for you in the planning step.
+          You bring the other four. Claude writes <code className="font-mono">project-description.md</code>, <code className="font-mono">project-phases.md</code>, <code className="font-mono">design-style-guide.md</code> and <code className="font-mono">prompt.md</code> in the planning step, and <code className="font-mono">pnpm run plan:check</code> tells you where they contradict each other before your agent builds on them.
         </p>
       </div>
     </Section>

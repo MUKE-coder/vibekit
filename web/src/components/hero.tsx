@@ -19,7 +19,7 @@ const stackChips = [
   "Tailwind v4",
 ];
 
-export function Hero({ prompt }: { prompt: string }) {
+export function Hero({ prompt, version }: { prompt: string; version: string }) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -86,7 +86,7 @@ export function Hero({ prompt }: { prompt: string }) {
           className="hero-eyebrow group inline-flex items-center gap-2 rounded-[var(--radius-full)] border border-[color:var(--border)] bg-[color:var(--bg-elevated)]/70 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[color:var(--text-secondary)] backdrop-blur transition-colors hover:border-[color:var(--border-strong)] hover:text-[color:var(--text-primary)]"
         >
           <Star className="h-3 w-3 text-[color:var(--accent)]" aria-hidden />
-          Next.js 16.5 and one-click deploy are live
+          v{version}: plan checks and local-first builds
           <ArrowRight
             className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
             aria-hidden

@@ -17,6 +17,7 @@ import { PreDeploy } from "@/components/pre-deploy";
 import { Problems } from "@/components/problems";
 import { Stack } from "@/components/stack";
 import { Testimonials } from "@/components/testimonials";
+import { frameworkFacts } from "@/lib/framework-facts";
 import { readPrompt } from "@/lib/read-prompt";
 
 export default function HomePage() {
@@ -25,12 +26,15 @@ export default function HomePage() {
   // file is missing, which is what we want: a hero whose one action is dead is
   // worse than a failed build.
   const planningPrompt = readPrompt("CLAUDE_PROMPT.md");
+  // The hero is a client component, so the version is read here and passed
+  // down rather than imported there: frameworkFacts reads the filesystem.
+  const { cliVersion } = frameworkFacts();
 
   return (
     <>
       <Nav />
       <main>
-        <Hero prompt={planningPrompt} />
+        <Hero prompt={planningPrompt} version={cliVersion} />
         <AgentsStrip />
         <HowItWorksFlow />
         <FourFiles />

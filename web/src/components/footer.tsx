@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { frameworkFacts } from "@/lib/framework-facts";
 import { SITE } from "@/lib/utils";
 
 const cols = [
@@ -102,7 +103,18 @@ export function Footer() {
           </div>
 
           <p className="text-[13px] text-[color:var(--text-tertiary)]">
-            MIT licensed · Built by{" "}
+            {/* Read from cli/package.json at build time. A version typed in
+                here would be wrong by the next release and nothing would say
+                so. */}
+            <a
+              href="https://www.npmjs.com/package/vibekit-framework"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]"
+            >
+              v{frameworkFacts().cliVersion}
+            </a>{" "}
+            · MIT licensed · Built by{" "}
             <a
               href={SITE.authorUrl}
               target="_blank"
