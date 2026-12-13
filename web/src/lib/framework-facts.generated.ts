@@ -6,7 +6,7 @@
 import type { FrameworkFacts } from "./framework-facts";
 
 export const FACTS: FrameworkFacts = {
-  "cliVersion": "0.5.0",
+  "cliVersion": "0.6.0",
   "registryItems": 160,
   "registryCategories": 18,
   "referenceCount": 13

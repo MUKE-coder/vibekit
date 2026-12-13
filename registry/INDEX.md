@@ -17,8 +17,10 @@ specific ways. All three look like the registry is broken and are not.
   separate commands each succeed or fail on their own.
 - **`ERR_PNPM_IGNORED_BUILDS`** is pnpm refusing a dependency's build script, not
   a registry error. shadcn sees `pnpm add` exit non-zero and writes nothing. Put
-  the package in `onlyBuiltDependencies` in `pnpm-workspace.yaml` and run the
-  `add` again.
+  the packages it names in `onlyBuiltDependencies` in `pnpm-workspace.yaml`, not
+  in `package.json`, which pnpm 12 no longer reads for this. If they are already
+  listed there, run the `add` again anyway: the refusal is recorded per install
+  and does not always clear on the first run.
 - **A GitHub timeout** names a category you were not installing from, because
   every category is read. Retrying is the only lever: shadcn reads no token, so
   there is nothing to authenticate with and nothing to raise. On a slow link,

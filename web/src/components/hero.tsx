@@ -86,7 +86,7 @@ export function Hero({ prompt, version }: { prompt: string; version: string }) {
           className="hero-eyebrow group inline-flex items-center gap-2 rounded-[var(--radius-full)] border border-[color:var(--border)] bg-[color:var(--bg-elevated)]/70 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[color:var(--text-secondary)] backdrop-blur transition-colors hover:border-[color:var(--border-strong)] hover:text-[color:var(--text-primary)]"
         >
           <Star className="h-3 w-3 text-[color:var(--accent)]" aria-hidden />
-          v{version}: plan checks and local-first builds
+          v{version}: installs that land in src/ and plan checks that fail closed
           <ArrowRight
             className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
             aria-hidden
